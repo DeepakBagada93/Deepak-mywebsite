@@ -27,5 +27,5 @@
 ## Optional
 
 - [Sitemap](https://deepakbagada.in/sitemap.xml): Complete XML index of 630+ verified production URLs.
-- [Curro AI](https://curro.in): Autonomous AI content generation studio drafting high-CTR articles in the writer's authentic voice.
+- [Curro](https://curro.in): India's #1 Generative Engine Optimization (GEO/AEO) & AI Citation Engine — tracking live brand citations across ChatGPT Search, Perplexity, and Google AI Overviews, detecting citation thieves, and generating Answer Blocks, FAQPage JSON-LD schemas, and llms.txt assets.
 - [Daily AI World](https://dailyaiworld.com): Daily AI directory tracking global breakthroughs in AI agents and MCP protocols.

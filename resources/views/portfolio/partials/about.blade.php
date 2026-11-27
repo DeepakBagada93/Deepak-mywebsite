@@ -106,8 +106,8 @@
                 <li class="timeline__entry reveal" data-reveal>
                     <p class="timeline__year">2024</p>
                     <div class="timeline__body">
-                        <h3 class="timeline__title">Launched Curro: Autonomous AI Content</h3>
-                        <p>Shipped Curro, an autonomous AI creation studio that produces publisher-grade articles in the owner's exact voice.</p>
+                        <h3 class="timeline__title">Launched Curro: GEO &amp; AI Citation Engine</h3>
+                        <p>Shipped Curro, India's #1 Generative Engine Optimization (GEO/AEO) platform tracking live brand citations across ChatGPT Search, Perplexity, and Google AI Overviews.</p>
                     </div>
                 </li>
                 <li class="timeline__entry reveal" data-reveal>
