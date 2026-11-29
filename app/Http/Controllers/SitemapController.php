@@ -41,6 +41,7 @@ class SitemapController extends Controller
             ->map(static fn (string $category) => Str::slug($category))
             ->values();
         $products = config('products');
+        $benchmarks = array_values(config('benchmarks', []));
 
         return response()
             ->view('sitemap', compact(
@@ -54,6 +55,7 @@ class SitemapController extends Controller
                 'toolCategories',
                 'repoCategories',
                 'products',
+                'benchmarks',
             ))
             ->header('Content-Type', 'application/xml');
     }

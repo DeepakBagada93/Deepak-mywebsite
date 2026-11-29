@@ -1,31 +1,31 @@
 # Deepak Bagada
 
-> Principal AI Architect, Systems Engineer, and Creator of Production-Grade AI Toolkits & Multi-Agent Systems based in Junagadh, Gujarat, India. Architecting 24/7 autonomous agents, deterministic RAG pipelines, n8n hardening architectures, and enterprise AI automation.
+> Principal AI Architect and Systems Engineer in Junagadh, Gujarat, India. Publishes reproducible LLM latency benchmarks, vector database evaluations (pgvector vs Qdrant), Valkey 8 queue architectures, Indian AI engineering cost indexes, and 28 client-side developer utilities.
 
-## Core Pages
+## Empirical Research & Benchmarks (CC-BY-4.0 Datasets)
 
-- [Homepage](https://deepakbagada.in/): Official portfolio, production AI systems, client architectures, and founder ledger.
-- [AI Toolkits & Digital Products](https://deepakbagada.in/products): Production-tested digital toolkits, agent delivery systems, n8n hardening packs, and context kernels with commercial licenses.
-- [AI Architecture & Development Services](https://deepakbagada.in/services): Enterprise AI consulting, autonomous agent swarms, and bespoke automation systems for Indian and global enterprises.
-- [Engineering Journal & Research](https://deepakbagada.in/journal): Over 470 technical dispatches on agentic commerce, MCP servers, local LLM inference, and production postmortems.
-- [Open Source Library & MCP Directory](https://deepakbagada.in/library): Production-tested agent skills, MCP tools, and workflow automation playbooks.
-- [Free Developer Tools](https://deepakbagada.in/tools): Suite of 34 client-side utilities including PDF merge, schema generators, and token calculators.
-- [Architecture Blueprints](https://deepakbagada.in/blueprints): Visual system topologies for multi-agent loops, supervisor routing, and vector knowledge grounding.
-- [Curated Repositories](https://deepakbagada.in/repos): Vetted directory of 20+ open-source AI frameworks with deep engineering commentary.
-- [Technology Stack](https://deepakbagada.in/stack): Complete specification of the autonomous research-to-distribution production pipeline.
-- [About Deepak Bagada](https://deepakbagada.in/about): Biography, technical background, founder story from Junagadh, and engineering ethos.
-- [Contact & Consulting](https://deepakbagada.in/contact): Direct founder communication channel for architecture audits and consulting retainers.
+- [LLM Tool-Calling Latency & Cost Benchmark (India 2026)](https://deepakbagada.in/research/llm-tool-calling-latency-india-2026): Empirical benchmark of DeepSeek R1, Claude 3.7 Sonnet, and Qwen 2.5 Coder across 10,000 production tool calls from Mumbai ap-south-1. ([JSON Dataset](https://deepakbagada.in/research/llm-tool-calling-latency-india-2026.json))
+- [pgvector HNSW vs Qdrant Rust: 10M Vectors Benchmark (2026)](https://deepakbagada.in/research/pgvector-vs-qdrant-10m-vectors-benchmark-2026): Reproducible 10-million-vector (768d) benchmark comparing pgvector 0.8 HNSW and Qdrant Rust on filtered P95 latency, RAM usage, and monthly TCO. ([JSON Dataset](https://deepakbagada.in/research/pgvector-vs-qdrant-10m-vectors-benchmark-2026.json))
+- [Valkey 8 vs Redis 7: Throughput & P99 Latency Benchmark (2026)](https://deepakbagada.in/research/valkey-8-vs-redis-7-p99-latency-benchmark-2026): Production comparison of Valkey 8 multi-threaded I/O vs Redis 7 on 8KB AI agent state checkpoints, 1M+ RPS workloads, and licensing. ([JSON Dataset](https://deepakbagada.in/research/valkey-8-vs-redis-7-p99-latency-benchmark-2026.json))
+- [India AI Development & Automation Cost Index (2026)](https://deepakbagada.in/research/india-ai-development-cost-index-2026): Reference pricing and SLA index for custom AI agents, enterprise RAG, MCP servers, and workflow automation in India across 40+ production builds. ([JSON Dataset](https://deepakbagada.in/research/india-ai-development-cost-index-2026.json))
 
-## Flagship Products & Toolkits
+## Technical Reference Hubs
 
-- [n8n Production Hardening Pack](https://deepakbagada.in/products/n8n-hardening-pack): Deterministic 12-rule offline static auditor and resilience CLI that eliminates silent workflow drops and injects exponential retries.
-- [Agent Skills Master Bundle](https://deepakbagada.in/products/agent-skills-master-bundle): Complete production collection of reusable agent skills, MCP servers, and context kernels for Claude Code, Cursor, and Antigravity.
-- [Agency Delivery OS](https://deepakbagada.in/products/agency-delivery-os): Turnkey client delivery framework with scope-of-work generators, audit templates, and client onboarding workflows.
-- [Agent Context Architect](https://deepakbagada.in/products/agent-context-architect): Deterministic context engineering pack for optimizing prompt token bleed, RAG window pruning, and context compaction.
-- [AI Lead Intelligence Engine](https://deepakbagada.in/products/ai-lead-intelligence-engine): Autonomous pipeline for scraping, verifying, and enriching high-intent B2B leads with email validation.
+- [Research & Benchmarks Index](https://deepakbagada.in/research): Reproducible AI systems benchmarks, methodology notes, and raw JSON datasets.
+- [Engineering Journal](https://deepakbagada.in/journal): 581+ substantial technical guides on LangGraph, FastMCP, PydanticAI, Valkey 8, Laravel 12, and Next.js 15.
+- [Open-Source Agent Skills Library](https://deepakbagada.in/library): Production agent architectures, MCP tool specifications, and workflow blueprints.
+- [Architecture Blueprints](https://deepakbagada.in/blueprints): System topologies for stateful multi-agent loops, hybrid RAG, and idempotent queues.
+- [Free Developer Tools](https://deepakbagada.in/tools): 28 zero-upload client-side browser utilities (PDF merge/compress, GST calculator, JSON formatter, Base64).
+- [Curated Open-Source Repositories](https://deepakbagada.in/repos): Vetted directory of production AI engineering frameworks.
+- [About & Author Credentials](https://deepakbagada.in/about): Engineering background, verifiable deployments, and primary entity links.
 
-## Optional
+## Implementation Toolkits & Advisory
 
-- [Sitemap](https://deepakbagada.in/sitemap.xml): Complete XML index of 630+ verified production URLs.
-- [Curro](https://curro.in): India's #1 Generative Engine Optimization (GEO/AEO) & AI Citation Engine — tracking live brand citations across ChatGPT Search, Perplexity, and Google AI Overviews, detecting citation thieves, and generating Answer Blocks, FAQPage JSON-LD schemas, and llms.txt assets.
-- [Daily AI World](https://dailyaiworld.com): Daily AI directory tracking global breakthroughs in AI agents and MCP protocols.
+- [AI Engineering Toolkits](https://deepakbagada.in/products): Self-serve scaffolds including MCP Server Launch Kit, Agent Context Architect, and n8n Production Hardening Pack.
+- [AI Systems Architecture Services](https://deepakbagada.in/services): Fixed-milestone enterprise AI agent, RAG, and workflow automation engineering.
+- [Contact](https://deepakbagada.in/contact): Direct technical consultation.
+
+## Machine-Readable Feeds
+
+- [XML Sitemap](https://deepakbagada.in/sitemap.xml): Canonical index of verified production URLs.
+- [Extended Grounding File](https://deepakbagada.in/llms-full.txt): Full technical reference summary.

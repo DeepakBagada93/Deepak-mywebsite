@@ -36,6 +36,20 @@
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
+    <url>
+        <loc>{{ $url }}/research</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    @foreach ($benchmarks as $benchmark)
+    <url>
+        <loc>{{ $url }}/research/{{ $benchmark['slug'] }}</loc>
+        <lastmod>{{ $benchmark['updated_at'] }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    @endforeach
     @foreach ($toolCategories as $categorySlug)
     <url>
         <loc>{{ $url }}/tools/category/{{ $categorySlug }}</loc>

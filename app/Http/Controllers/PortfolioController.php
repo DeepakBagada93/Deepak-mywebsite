@@ -134,6 +134,8 @@ class PortfolioController extends Controller
                         '@type' => 'ProfessionalService',
                         '@id' => $url.'/#service',
                         'name' => $site['name'].' — AI Solutions & Development',
+                        'founder' => ['@id' => $url.'/#person'],
+                        'sameAs' => array_values($site['socials']),
                         'image' => ['@id' => $url.'/#portrait'],
                         'description' => 'Premier AI development agency and consultancy led by Deepak Bagada in Junagadh, Gujarat. Developing autonomous AI agents, multi-agent pipelines, RAG systems, and AI automation for businesses across Gujarat, India, and worldwide.',
                         'email' => $site['email'],

@@ -10,6 +10,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RazorpayWebhookController;
+use App\Http\Controllers\ResearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SkillController;
@@ -27,6 +28,10 @@ Route::redirect('/services/automation', '/services/automation-expert', 301);
 
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/research', [ResearchController::class, 'index'])->name('research.index');
+Route::get('/research/{slug}.json', [ResearchController::class, 'datasetJson'])->name('research.json');
+Route::get('/research/{slug}', [ResearchController::class, 'show'])->name('research.show');
 
 Route::get('/journal', [PostController::class, 'index'])->name('journal.index');
 Route::get('/journal/{slug}', [PostController::class, 'show'])->name('journal.show');

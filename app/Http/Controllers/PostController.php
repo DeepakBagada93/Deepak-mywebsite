@@ -169,17 +169,21 @@ class PostController extends Controller
             'json_ld' => json_encode([
                 '@context' => 'https://schema.org',
                 '@graph' => array_values(array_filter([
-                    [
-                        '@type' => 'Article',
+                    array_filter([
+                        '@type' => ['TechArticle', 'Article'],
                         'headline' => $post->title,
                         'description' => $post->excerpt,
+                        'inLanguage' => 'en-IN',
+                        'isAccessibleForFree' => true,
+                        'keywords' => is_array($post->tags) ? implode(', ', $post->tags) : null,
+                        'citation' => self::extractExternalCitations($post->content) ?: null,
                         'datePublished' => $post->date?->toAtomString(),
                         'dateModified' => $post->date?->toAtomString(),
                         'author' => [
                             '@type' => 'Person',
                             '@id' => $url.'/#person',
                             'name' => $site['name'],
-                            'jobTitle' => 'Best Web Developer, AI Expert & Automation Specialist',
+                            'jobTitle' => 'Principal AI Architect & Systems Engineer',
                             'url' => $url.'/',
                             'image' => $portraitUrl,
                             'sameAs' => array_values($site['socials']),
@@ -194,7 +198,7 @@ class PostController extends Controller
                         'mainEntityOfPage' => $canonical,
                         'speakable' => [
                             '@type' => 'SpeakableSpecification',
-                            'cssSelector' => ['.article__title', '.article__body > p:first-of-type'],
+                            'cssSelector' => ['.article__title', '.article__body > p:first-of-type', '.article__body > blockquote:first-of-type'],
                         ],
                         'image' => [
                             '@type' => 'ImageObject',
@@ -204,7 +208,7 @@ class PostController extends Controller
                             'height' => 1402,
                         ],
                         'url' => $canonical,
-                    ],
+                    ], static fn ($v) => $v !== null),
                     self::faqPageNode($post->content),
                     [
                         '@type' => 'BreadcrumbList',
@@ -304,5 +308,32 @@ class PostController extends Controller
         $text = (string) preg_replace('/\s+/u', ' ', $text);
 
         return trim($text);
+    }
+
+    /**
+     * Extract external primary source URLs cited in the article for Schema.org citation[].
+     *
+     * @return array<int, string>
+     */
+    private static function extractExternalCitations(?string $content): array
+    {
+        if (! $content) {
+            return [];
+        }
+
+        if (! preg_match_all('/\]\((https?:\/\/[^\s\)]+)\)/i', $content, $matches)) {
+            return [];
+        }
+
+        $urls = [];
+        foreach ($matches[1] as $rawUrl) {
+            $host = parse_url($rawUrl, PHP_URL_HOST);
+            if (! is_string($host) || str_contains($host, 'deepakbagada.in')) {
+                continue;
+            }
+            $urls[] = $rawUrl;
+        }
+
+        return array_values(array_slice(array_unique($urls), 0, 10));
     }
 }
