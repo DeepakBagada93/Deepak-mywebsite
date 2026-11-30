@@ -8,6 +8,7 @@ use Tests\TestCase;
 class ResearchAeoTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_research_index_renders_benchmarks(): void
     {
         $response = $this->get('/research');

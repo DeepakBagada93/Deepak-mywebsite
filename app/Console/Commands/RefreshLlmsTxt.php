@@ -64,7 +64,7 @@ class RefreshLlmsTxt extends Command
         ]);
 
         file_put_contents(public_path('llms.txt'), implode("\n", $lines));
-        $this->info("Refreshed public/llms.txt ({$postCount} canonical posts, " . count($benchmarks) . " benchmarks, {$toolCount} tools).");
+        $this->info("Refreshed public/llms.txt ({$postCount} canonical posts, ".count($benchmarks)." benchmarks, {$toolCount} tools).");
 
         return self::SUCCESS;
     }
