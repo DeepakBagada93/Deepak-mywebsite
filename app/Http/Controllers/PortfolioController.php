@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Service;
+use App\Support\SiteCache;
 
 class PortfolioController extends Controller
 {
@@ -14,13 +15,38 @@ class PortfolioController extends Controller
         $site = config('site');
         $url = rtrim($site['url'], '/');
 
-        $posts = Post::published()->canonical()->take(16)->get()
-            ->reject(fn (Post $p) => Post::isVariantSlug($p->slug))
-            ->take(6)->values();
-        $postsTotal = Post::published()->canonical()->count();
-        $projects = Project::orderBy('sort_order')->get();
-        $faqs = Faq::orderBy('sort_order')->get();
-        $services = Service::orderBy('id')->get();
+        $posts = SiteCache::remember(
+            'home.posts',
+            300,
+            static fn () => Post::published()->canonical()->take(16)->get()
+                ->reject(fn (Post $p) => Post::isVariantSlug($p->slug))
+                ->take(6)->values(),
+            collect()
+        );
+        $postsTotal = SiteCache::remember(
+            'home.posts_total',
+            300,
+            static fn () => Post::published()->canonical()->count(),
+            0
+        );
+        $projects = SiteCache::remember(
+            'projects.all',
+            1800,
+            static fn () => Project::orderBy('sort_order')->get(),
+            collect()
+        );
+        $faqs = SiteCache::remember(
+            'faqs.all',
+            1800,
+            static fn () => Faq::orderBy('sort_order')->get(),
+            collect()
+        );
+        $services = SiteCache::remember(
+            'services.all',
+            1800,
+            static fn () => Service::orderBy('id')->get(),
+            collect()
+        );
         $benchmarks = array_values(config('benchmarks', []));
         $featuredProducts = collect(config('products'))
             ->where('is_featured', true)

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Support\SiteCache;
 use App\Support\WordCount;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class PostController extends Controller
 {
@@ -32,12 +34,18 @@ class PostController extends Controller
         $url = rtrim($site['url'], '/');
         $portraitUrl = $url.'/images/about-portrait.png';
 
-        $posts = Post::published()->canonical()->paginate(15);
-
         // ?page=1 is a duplicate of the clean index — consolidate with a 301.
         if ((string) $request->query('page') === '1') {
             return redirect()->to($url.'/journal', 301);
         }
+
+        $page = max(1, (int) $request->query('page', 1));
+        $posts = SiteCache::remember(
+            "journal.index.page.{$page}",
+            300,
+            static fn () => Post::published()->canonical()->paginate(15),
+            new LengthAwarePaginator([], 0, 15, $page, ['path' => $url.'/journal'])
+        );
 
         // Paginated pages must self-canonicalise. Pointing page 2+ at page 1
         // is what Search Console reports as "Alternate page with proper
@@ -125,7 +133,11 @@ class PostController extends Controller
             abort(410);
         }
 
-        $post = $slug instanceof Post ? $slug : Post::where('slug', $slugStr)->first();
+        $post = $slug instanceof Post ? $slug : SiteCache::remember(
+            'post.slug.'.$slugStr,
+            300,
+            static fn () => Post::where('slug', $slugStr)->first()
+        );
         if (! $post) {
             abort(404);
         }
@@ -140,17 +152,27 @@ class PostController extends Controller
         $wordCount = WordCount::count($post->content);
         $isThin = $wordCount < 900;
 
-        $related = Post::published()->canonical()
-            ->where('id', '!=', $post->id)
-            ->where('category', $post->category)
-            ->take(8)->get()
-            ->reject(fn (Post $r) => Post::isVariantSlug($r->slug))
-            ->take(3);
-        if ($related->count() < 3) {
-            $related = Post::published()->canonical()->where('id', '!=', $post->id)->take(8)->get()
-                ->reject(fn (Post $r) => Post::isVariantSlug($r->slug))
-                ->take(3);
-        }
+        $related = SiteCache::remember(
+            'post.related.'.$post->id,
+            600,
+            static function () use ($post) {
+                $items = Post::published()->canonical()
+                    ->where('id', '!=', $post->id)
+                    ->where('category', $post->category)
+                    ->take(8)->get()
+                    ->reject(fn (Post $r) => Post::isVariantSlug($r->slug))
+                    ->take(3);
+
+                if ($items->count() < 3) {
+                    $items = Post::published()->canonical()->where('id', '!=', $post->id)->take(8)->get()
+                        ->reject(fn (Post $r) => Post::isVariantSlug($r->slug))
+                        ->take(3);
+                }
+
+                return $items;
+            },
+            collect()
+        );
 
         $pageTitle = $post->title;
         if (! str_contains($pageTitle, $site['name'])) {

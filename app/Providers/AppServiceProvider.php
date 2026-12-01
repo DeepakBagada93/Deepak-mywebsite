@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Project;
+use App\Support\SiteCache;
 use App\Support\StoreCurrency;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
@@ -37,7 +38,12 @@ class AppServiceProvider extends ServiceProvider
 
         // The footer lists projects on every page, so provide them via a composer.
         View::composer('partials.footer', static function ($view) {
-            $view->with('projects', Project::orderBy('sort_order')->get());
+            $view->with('projects', SiteCache::remember(
+                'projects.all',
+                1800,
+                static fn () => Project::orderBy('sort_order')->get(),
+                collect()
+            ));
         });
     }
 }

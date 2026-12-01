@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\Skill;
 use App\Models\SkillArchitecture;
 use App\Models\SkillCategory;
+use App\Support\SiteCache;
 use App\Support\WordCount;
 use Illuminate\Support\Str;
 
@@ -22,24 +23,54 @@ class SitemapController extends Controller
         // Also exclude duplicate-variant slugs (canonical consolidation) and
         // off-topic 410 slugs (belt-and-braces: they 410 in PostController@show
         // but must never be offered for crawling either).
-        $posts = Post::published()->canonical()->get()
-            ->reject(fn (Post $p) => Post::isVariantSlug($p->slug))
-            ->reject(fn (Post $p) => in_array($p->slug, PostController::GONE_SLUGS, true))
-            ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
-            ->values();
-        $services = Service::orderBy('id')->get();
-        $skills = Skill::published()->get();
-        $skillCategories = SkillCategory::orderBy('sort_order', 'asc')->get();
-        $blueprints = SkillArchitecture::orderBy('sort_order', 'asc')->get();
+        $posts = SiteCache::remember(
+            'sitemap.posts',
+            300,
+            static fn () => Post::published()->canonical()->get()
+                ->reject(fn (Post $p) => Post::isVariantSlug($p->slug))
+                ->reject(fn (Post $p) => in_array($p->slug, PostController::GONE_SLUGS, true))
+                ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
+                ->values(),
+            collect()
+        );
+        $services = SiteCache::remember(
+            'services.all',
+            1800,
+            static fn () => Service::orderBy('id')->get(),
+            collect()
+        );
+        $skills = SiteCache::remember(
+            'sitemap.skills',
+            1800,
+            static fn () => Skill::published()->get(),
+            collect()
+        );
+        $skillCategories = SiteCache::remember(
+            'sitemap.skill_categories',
+            1800,
+            static fn () => SkillCategory::orderBy('sort_order', 'asc')->get(),
+            collect()
+        );
+        $blueprints = SiteCache::remember(
+            'sitemap.blueprints',
+            1800,
+            static fn () => SkillArchitecture::orderBy('sort_order', 'asc')->get(),
+            collect()
+        );
         $tools = config('tools');
         $toolCategories = collect($tools)->pluck('category_slug')->unique()->values();
-        $repoCategories = CuratedRepo::select('category')
-            ->distinct()
-            ->whereNotNull('category')
-            ->orderBy('category')
-            ->pluck('category')
-            ->map(static fn (string $category) => Str::slug($category))
-            ->values();
+        $repoCategories = SiteCache::remember(
+            'sitemap.repo_categories',
+            1800,
+            static fn () => CuratedRepo::select('category')
+                ->distinct()
+                ->whereNotNull('category')
+                ->orderBy('category')
+                ->pluck('category')
+                ->map(static fn (string $category) => Str::slug($category))
+                ->values(),
+            collect()
+        );
         $products = config('products');
         $benchmarks = array_values(config('benchmarks', []));
 

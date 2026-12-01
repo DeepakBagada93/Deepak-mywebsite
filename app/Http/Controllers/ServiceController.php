@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use App\Support\SiteCache;
 
 class ServiceController extends Controller
 {
@@ -10,7 +11,12 @@ class ServiceController extends Controller
     {
         $site = config('site');
         $url = rtrim($site['url'], '/');
-        $services = Service::orderBy('id')->get();
+        $services = SiteCache::remember(
+            'services.all',
+            1800,
+            static fn () => Service::orderBy('id')->get(),
+            collect()
+        );
 
         $head = [
             'title' => 'Services — Website Development, AI Development & SEO/AEO | '.$site['name'].', Junagadh Gujarat',
@@ -37,7 +43,12 @@ class ServiceController extends Controller
         $site = config('site');
         $url = rtrim($site['url'], '/');
         $canonical = $url.'/services/'.$service->slug;
-        $services = Service::orderBy('id')->get();
+        $services = SiteCache::remember(
+            'services.all',
+            1800,
+            static fn () => Service::orderBy('id')->get(),
+            collect()
+        );
 
         $faqJson = collect($service->faq)->map(static fn (string $answer, string $question) => [
             '@type' => 'Question',
