@@ -43,6 +43,14 @@
       })();
     </script>
 
+    <!-- Google Tag Manager (GTM-TFHNFF3W) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFHNFF3W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <!-- Google tag (gtag.js) - Non-blocking In-Memory Stub & Deferred Script -->
     <script>
       window.dataLayer = window.dataLayer || [];
