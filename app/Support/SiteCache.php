@@ -12,10 +12,8 @@ class SiteCache
     /**
      * Cache a read-only database query with a stale-while-error fallback.
      *
-     * On shared hosting (e.g. Hostinger's 500 max_connections_per_hour limit),
-     * caching public read queries in the file store avoids opening a MySQL
-     * connection on every page view and keeps pages online if MySQL rejects
-     * new connections.
+     * Payloads are stored as base64-encoded serialized strings so Eloquent models
+     * and collections round-trip cleanly even when cache.serializable_classes is false.
      */
     public static function remember(string $key, int $ttlSeconds, callable $resolver, mixed $fallback = null): mixed
     {
@@ -23,28 +21,58 @@ class SiteCache
             return $resolver();
         }
 
-        $cached = Cache::get($key);
-        if ($cached !== null) {
-            return $cached;
-        }
+        $storageKey = 'site_cache:v2:'.$key;
+        $staleKey = $storageKey.':stale';
 
-        $staleKey = $key.':stale';
+        $cached = static::decode(Cache::get($storageKey));
+        if ($cached['hit']) {
+            return $cached['value'];
+        }
 
         try {
             $value = $resolver();
-            Cache::put($key, $value, $ttlSeconds);
-            Cache::put($staleKey, $value, 86400);
+            $encoded = base64_encode(serialize($value));
+            Cache::put($storageKey, $encoded, $ttlSeconds);
+            Cache::put($staleKey, $encoded, 86400);
 
             return $value;
         } catch (QueryException $e) {
             report($e);
 
-            $stale = Cache::get($staleKey, $fallback);
-            if ($stale !== null) {
-                Cache::put($key, $stale, 60);
+            $stale = static::decode(Cache::get($staleKey));
+            if ($stale['hit']) {
+                Cache::put($storageKey, base64_encode(serialize($stale['value'])), 60);
+
+                return $stale['value'];
             }
 
-            return $stale;
+            if ($fallback !== null) {
+                Cache::put($storageKey, base64_encode(serialize($fallback)), 60);
+            }
+
+            return $fallback;
         }
+    }
+
+    /**
+     * @return array{hit: bool, value: mixed}
+     */
+    private static function decode(mixed $payload): array
+    {
+        if (! is_string($payload) || $payload === '') {
+            return ['hit' => false, 'value' => null];
+        }
+
+        $raw = base64_decode($payload, true);
+        if ($raw === false) {
+            return ['hit' => false, 'value' => null];
+        }
+
+        $value = @unserialize($raw);
+        if ($value === false && $raw !== 'b:0;') {
+            return ['hit' => false, 'value' => null];
+        }
+
+        return ['hit' => true, 'value' => $value];
     }
 }

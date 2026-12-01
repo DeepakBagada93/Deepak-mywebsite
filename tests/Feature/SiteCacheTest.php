@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Project;
 use App\Support\SiteCache;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use PDOException;
 use Tests\TestCase;
@@ -45,10 +47,26 @@ class SiteCacheTest extends TestCase
         $this->assertSame(1, $calls);
     }
 
+    public function test_remember_round_trips_objects_when_serializable_classes_is_false(): void
+    {
+        config(['cache.serializable_classes' => false]);
+
+        $project = new Project(['title' => 'Curro', 'slug' => 'curro']);
+        $items = collect([$project]);
+
+        SiteCache::remember('test.objects', 60, fn () => $items);
+        $cached = SiteCache::remember('test.objects', 60, fn () => collect());
+
+        $this->assertInstanceOf(Collection::class, $cached);
+        $this->assertCount(1, $cached);
+        $this->assertInstanceOf(Project::class, $cached->first());
+        $this->assertSame('Curro', $cached->first()->title);
+    }
+
     public function test_remember_returns_stale_value_on_query_exception(): void
     {
         SiteCache::remember('test.stale', 60, fn () => ['cached' => 'value']);
-        Cache::forget('test.stale');
+        Cache::forget('site_cache:v2:test.stale');
 
         $result = SiteCache::remember('test.stale', 60, function () {
             throw new QueryException(
