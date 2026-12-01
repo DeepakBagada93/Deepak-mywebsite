@@ -109,6 +109,13 @@
             value: value,
             items: items
         });
+        // Event snippet for Purchase conversion page
+        window.gtag('event', 'conversion', {
+            'send_to': 'AW-18600861906/R3wjCN6DisMdENLByqVF',
+            'value': value,
+            'currency': currency,
+            'transaction_id': reference
+        });
     }
     if (typeof window.fbq === 'function') {
         window.fbq('track', 'Purchase', {
