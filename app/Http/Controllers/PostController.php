@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Support\PostFallback;
 use App\Support\SiteCache;
 use App\Support\WordCount;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class PostController extends Controller
 {
@@ -44,7 +44,7 @@ class PostController extends Controller
             "journal.index.page.{$page}",
             300,
             static fn () => Post::published()->canonical()->paginate(15),
-            new LengthAwarePaginator([], 0, 15, $page, ['path' => $url.'/journal'])
+            static fn () => PostFallback::paginate($page, 15, $url.'/journal')
         );
 
         // Paginated pages must self-canonicalise. Pointing page 2+ at page 1
@@ -136,7 +136,8 @@ class PostController extends Controller
         $post = $slug instanceof Post ? $slug : SiteCache::remember(
             'post.slug.'.$slugStr,
             300,
-            static fn () => Post::where('slug', $slugStr)->first()
+            static fn () => Post::where('slug', $slugStr)->first(),
+            static fn () => PostFallback::findBySlug($slugStr)
         );
         if (! $post) {
             abort(404);
@@ -171,7 +172,7 @@ class PostController extends Controller
 
                 return $items;
             },
-            collect()
+            static fn () => PostFallback::related($post, 3)
         );
 
         $pageTitle = $post->title;

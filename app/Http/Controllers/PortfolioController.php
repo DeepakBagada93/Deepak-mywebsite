@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Service;
+use App\Support\PostFallback;
 use App\Support\SiteCache;
 
 class PortfolioController extends Controller
@@ -21,13 +22,13 @@ class PortfolioController extends Controller
             static fn () => Post::published()->canonical()->take(16)->get()
                 ->reject(fn (Post $p) => Post::isVariantSlug($p->slug))
                 ->take(6)->values(),
-            collect()
+            static fn () => PostFallback::published()->take(6)->values()
         );
         $postsTotal = SiteCache::remember(
             'home.posts_total',
             300,
             static fn () => Post::published()->canonical()->count(),
-            0
+            static fn () => PostFallback::published()->count()
         );
         $projects = SiteCache::remember(
             'projects.all',

@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\Skill;
 use App\Models\SkillArchitecture;
 use App\Models\SkillCategory;
+use App\Support\PostFallback;
 use App\Support\SiteCache;
 use App\Support\WordCount;
 use Illuminate\Support\Str;
@@ -31,7 +32,10 @@ class SitemapController extends Controller
                 ->reject(fn (Post $p) => in_array($p->slug, PostController::GONE_SLUGS, true))
                 ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
                 ->values(),
-            collect()
+            static fn () => PostFallback::published()
+                ->reject(fn (Post $p) => in_array($p->slug, PostController::GONE_SLUGS, true))
+                ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
+                ->values()
         );
         $services = SiteCache::remember(
             'services.all',

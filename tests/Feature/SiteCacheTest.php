@@ -66,7 +66,7 @@ class SiteCacheTest extends TestCase
     public function test_remember_returns_stale_value_on_query_exception(): void
     {
         SiteCache::remember('test.stale', 60, fn () => ['cached' => 'value']);
-        Cache::forget('site_cache:v2:test.stale');
+        Cache::forget('site_cache:v3:test.stale');
 
         $result = SiteCache::remember('test.stale', 60, function () {
             throw new QueryException(

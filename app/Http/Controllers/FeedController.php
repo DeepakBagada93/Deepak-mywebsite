@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Support\PostFallback;
 use App\Support\SiteCache;
 use App\Support\WordCount;
 
@@ -25,7 +26,11 @@ class FeedController extends Controller
                 ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
                 ->take(30)
                 ->values(),
-            collect()
+            static fn () => PostFallback::published()
+                ->reject(fn (Post $p) => in_array($p->slug, PostController::GONE_SLUGS, true))
+                ->reject(fn (Post $p) => WordCount::count($p->content) < 900)
+                ->take(30)
+                ->values()
         );
 
         return response()

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 
@@ -21,7 +22,7 @@ class SiteCache
             return $resolver();
         }
 
-        $storageKey = 'site_cache:v2:'.$key;
+        $storageKey = 'site_cache:v3:'.$key;
         $staleKey = $storageKey.':stale';
 
         $cached = static::decode(Cache::get($storageKey));
@@ -46,11 +47,12 @@ class SiteCache
                 return $stale['value'];
             }
 
-            if ($fallback !== null) {
-                Cache::put($storageKey, base64_encode(serialize($fallback)), 60);
+            $resolvedFallback = $fallback instanceof Closure ? $fallback() : $fallback;
+            if ($resolvedFallback !== null) {
+                Cache::put($storageKey, base64_encode(serialize($resolvedFallback)), 60);
             }
 
-            return $fallback;
+            return $resolvedFallback;
         }
     }
 
