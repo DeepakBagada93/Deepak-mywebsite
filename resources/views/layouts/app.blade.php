@@ -6,9 +6,12 @@
     $canon = $head['canonical'] ?? $url . '/';
     $ogType = $head['og_type'] ?? 'website';
     $ogTitle = $head['og_title'] ?? $title;
-    $rawOg = $head['og_image'] ?? '/images/about-portrait.png';
+    $rawOg = $head['og_image'] ?? '/images/og-cover.jpg';
     $ogImg = str_starts_with($rawOg, 'http') ? $rawOg : $url . '/' . ltrim($rawOg, '/');
-    $ogImgAlt = $head['og_image_alt'] ?? 'Deepak Bagada — Best AI Expert & AI Developer in Junagadh, Gujarat, India';
+    $ogImgType = str_ends_with(strtolower($ogImg), '.webp')
+        ? 'image/webp'
+        : (str_ends_with(strtolower($ogImg), '.png') ? 'image/png' : 'image/jpeg');
+    $ogImgAlt = $head['og_image_alt'] ?? 'Deepak Bagada — AI Systems Architect, Agent Developer & Web Engineer in India';
     $robots = $head['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $cssFile = public_path('css/app.css');
     $jsFile = public_path('js/main.js');
@@ -85,7 +88,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}">
-    <meta name="keywords" content="AI developer Gujarat, AI expert Junagadh, AI agent development India, enterprise AI automation, Deepak Bagada">
     <meta name="robots" content="{{ $robots }}">
     <meta name="author" content="{{ $site['name'] }}">
     <meta name="publisher" content="{{ $site['name'] }}">
@@ -97,6 +99,7 @@
 
     {{-- Canonical & Discovery --}}
     <link rel="canonical" href="{{ $canon }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ $site['name'] }} — Engineering Journal RSS" href="{{ $url }}/feed.xml">
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt (AI Grounding Context)">
     <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="llms-full.txt (Comprehensive AI Knowledge Graph)">
     <link rel="author" href="{{ $url }}/#person">
@@ -114,7 +117,7 @@
     <meta property="og:image:alt" content="{{ $ogImgAlt }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:type" content="{{ $ogImgType }}">
     <meta property="og:locale" content="en_US">
 
     {{-- Twitter / X Cards --}}
@@ -160,8 +163,8 @@
 
     @include('products.partials.cart')
 
-    {{-- Marvel Floating Arc Reactor FAB --}}
-    <a href="#contact" class="arc-reactor-fab" data-scroll aria-label="Initiate Mission / Contact">
+    {{-- Floating Architecture Consultation FAB --}}
+    <a href="{{ request()->is('/') ? '#contact' : route('legal.contact') }}" class="arc-reactor-fab" @if (request()->is('/')) data-scroll @endif aria-label="Start an AI or Web Project">
         <div class="concentric-arc-reactor" style="width:42px;height:42px;">
             <svg class="ring-outer" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="44" fill="none" stroke="var(--stark-cyan)" stroke-width="4" stroke-dasharray="14 8"/>
@@ -171,7 +174,7 @@
             </svg>
             <div class="reactor-core"></div>
         </div>
-        <span class="arc-reactor-fab__tooltip">⚡ ASSEMBLE MISSION</span>
+        <span class="arc-reactor-fab__tooltip">⚡ START A PROJECT</span>
     </a>
 
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

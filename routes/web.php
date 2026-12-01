@@ -3,6 +3,7 @@
 use App\Http\Controllers\BlueprintController;
 use App\Http\Controllers\CuratedRepoController;
 use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\FeedController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
@@ -133,6 +134,7 @@ Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/disclaimer', [LegalController::class, 'disclaimer'])->name('legal.disclaimer');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'show'])->name('sitemap');
+Route::get('/feed.xml', [FeedController::class, 'show'])->name('feed');
 
 Route::get('/ads.txt', function () {
     return response("google.com, pub-4764950179214862, DIRECT, f08c47fec0942fa0\n", 200)

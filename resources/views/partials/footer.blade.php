@@ -23,11 +23,11 @@
                 <ul class="footer__col-list">
                     <li><a href="{{ route('products.index') }}">Products &amp; AI toolkits</a></li>
                     <li><a href="{{ route('services.index') }}">Services — web, AI &amp; SEO/AEO</a></li>
+                    <li><a href="{{ route('research.index') }}">Research &amp; benchmarks (CC-BY-4.0)</a></li>
                     <li><a href="{{ route('stack.index') }}">Architecture &amp; AI stack</a></li>
                     <li><a href="{{ route('legal.about') }}">About — my story</a></li>
-                    <li><a href="#skills" data-scroll>AI skills &amp; services</a></li>
-                    <li><a href="#projects" data-scroll>Main projects</a></li>
                     <li><a href="{{ route('journal.index') }}">The news &amp; journal</a></li>
+                    <li><a href="{{ route('feed') }}">RSS Feed (/feed.xml)</a></li>
                     <li><a href="{{ route('legal.contact') }}">Contact</a></li>
                 </ul>
             </div>
@@ -101,20 +101,20 @@
             </div>
         </div>
 
-        {{-- Marvel Post-Credits Teaser --}}
-        <div class="comic-card comic-card--dark" style="margin:48px 0 28px 0;padding:24px 28px;border-color:var(--marvel-red);">
+        {{-- Architecture Consultation Banner --}}
+        <div class="comic-card comic-card--dark" style="margin:48px 0 28px 0;padding:24px 28px;border-color:rgba(14,165,233,0.4);">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="comic-issue-box" style="font-size:0.65rem;background:var(--marvel-red);">POST-CREDITS SCENE // CLASSIFIED</span>
+                    <span class="comic-issue-box" style="font-size:0.65rem;background:var(--marvel-red);">OPEN FOR Q1–Q2 ARCHITECTURE BUILDS</span>
                     <h3 class="font-comic" style="font-size:1.8rem;margin:8px 0 4px 0;color:#ffffff;letter-spacing:0.04em;">
-                        DEEPAK BAGADA WILL RETURN IN <span class="text-stark-cyan">AUTONOMOUS MULTI-AGENT SWARMS VOL. 02</span>
+                        READY TO ARCHITECT YOUR <span class="text-stark-cyan">AUTONOMOUS AI SYSTEM?</span>
                     </h3>
                     <p style="font-size:0.9rem;color:#94a3b8;margin:0;">
-                        Building the future of agentic AI systems, enterprise MCP bridges, and zero-downtime automation from Junagadh, Gujarat.
+                        Multi-agent swarms, enterprise MCP servers, hybrid RAG, and sub-second web platforms engineered from Junagadh, Gujarat.
                     </p>
                 </div>
-                <a href="#top" class="btn--stark" data-scroll style="font-size:0.8rem;padding:8px 16px;">
-                    <span>Assemble To Top ↑</span>
+                <a href="{{ route('legal.contact') }}" class="btn--stark" style="font-size:0.8rem;padding:10px 18px;">
+                    <span>Book Architecture Call →</span>
                 </a>
             </div>
         </div>

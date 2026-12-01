@@ -1,4 +1,4 @@
-<div class="hero__capabilities" aria-label="Tactical Superpowers & Capabilities">
+<div class="hero__capabilities" aria-label="Core Engineering Capabilities">
     <div class="capability comic-card" style="padding:18px;border-width:2px;box-shadow:4px 4px 0 #111;">
         <div class="capability__visual text-marvel-red" aria-hidden="true">
             <svg viewBox="0 0 120 64" fill="none" focusable="false">
@@ -14,9 +14,9 @@
                 <circle class="cap-dot cap-dot--3" cx="60" cy="54" r="3" fill="var(--stark-cyan)"/>
             </svg>
         </div>
-        <div class="font-hud" style="font-size:0.65rem;color:var(--marvel-red);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">LOADOUT // 01</div>
+        <div class="font-hud" style="font-size:0.65rem;color:var(--marvel-red);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">CAPABILITY // 01</div>
         <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Autonomous Agent Fleets</p>
-        <p class="capability__desc">Multi-agent swarms, tool use, eval benchmarks and production guardrails.</p>
+        <p class="capability__desc">Multi-agent orchestration, tool calling, eval benchmarks, and deterministic guardrails.</p>
     </div>
 
     <div class="capability comic-card" style="padding:18px;border-width:2px;box-shadow:4px 4px 0 #111;">
@@ -30,9 +30,9 @@
                 <line class="cap-scan" x1="22" y1="9" x2="22" y2="55" stroke="var(--marvel-red)" stroke-width="2"/>
             </svg>
         </div>
-        <div class="font-hud" style="font-size:0.65rem;color:var(--stark-cyan);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">LOADOUT // 02</div>
-        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Cerebro RAG &amp; Skills</p>
-        <p class="capability__desc">Custom context kernels, hybrid vector retrieval, and reusable agent playbooks.</p>
+        <div class="font-hud" style="font-size:0.65rem;color:var(--stark-cyan);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">CAPABILITY // 02</div>
+        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Hybrid RAG &amp; MCP</p>
+        <p class="capability__desc">pgvector &amp; Qdrant retrieval, FastMCP tool servers, and reusable agent playbooks.</p>
     </div>
 
     <div class="capability comic-card" style="padding:18px;border-width:2px;box-shadow:4px 4px 0 #111;">
@@ -47,9 +47,9 @@
                 <circle class="cap-dot cap-dot--3" cx="50" cy="50" r="3.5" fill="currentColor"/>
             </svg>
         </div>
-        <div class="font-hud" style="font-size:0.65rem;color:var(--marvel-gold);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">LOADOUT // 03</div>
-        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Tactical Automations</p>
-        <p class="capability__desc">n8n workflows, CRM enrichment, self-healing retries &amp; enterprise operations.</p>
+        <div class="font-hud" style="font-size:0.65rem;color:var(--marvel-gold);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">CAPABILITY // 03</div>
+        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Workflow Automation</p>
+        <p class="capability__desc">Self-healing n8n pipelines, Valkey 8 queues, CRM enrichment &amp; enterprise ops.</p>
     </div>
 
     <div class="capability comic-card" style="padding:18px;border-width:2px;box-shadow:4px 4px 0 #111;">
@@ -65,8 +65,8 @@
                 <path class="cap-cursor" d="M70 39 l9 9 l1.5 -4.5 l4.5 -1.5 z" fill="var(--marvel-red)"/>
             </svg>
         </div>
-        <div class="font-hud" style="font-size:0.65rem;color:var(--comic-ink);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">LOADOUT // 04</div>
-        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">Agentic Web Systems</p>
-        <p class="capability__desc">Sub-second AEO-optimized web architectures wired directly to agent swarms.</p>
+        <div class="font-hud" style="font-size:0.65rem;color:var(--comic-ink);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">CAPABILITY // 04</div>
+        <p class="capability__title font-comic" style="font-size:1.35rem;letter-spacing:0.04em;">SEO, GEO &amp; Web Systems</p>
+        <p class="capability__desc">Sub-second Laravel &amp; Next.js platforms engineered for Google #1 &amp; AI citations.</p>
     </div>
 </div>
