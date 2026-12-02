@@ -817,9 +817,13 @@
     .ep-spotlight {
         grid-template-columns: 1fr;
     }
-    .currency-switch--floating,
     .ep-floating-consult {
         display: none !important;
+    }
+}
+@media (max-width: 640px) {
+    body:has(.ep-mobile-buy-bar) .currency-switch--floating {
+        bottom: calc(76px + env(safe-area-inset-bottom, 10px)) !important;
     }
 }
 @media (max-width: 860px) {
