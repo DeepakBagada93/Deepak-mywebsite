@@ -1,76 +1,152 @@
 @extends('layouts.app')
 
 @section('content')
-    <div id="reading-progress-bar" class="read-progress-bar read-progress-bar--bifrost" aria-hidden="true"></div>
+    <div id="reading-progress-bar" class="read-progress-bar" style="background:var(--ep-accent);" aria-hidden="true"></div>
 
-    <article class="article article--page marvel-halftone">
+    <article class="ep-journal-page">
         <div class="container">
-            <nav class="mono article__crumbs" aria-label="Breadcrumb" style="margin-bottom:16px;font-size:12px;">
-                <a href="/">Home</a> / <a href="{{ route('journal.index') }}">Journal</a> / {{ $post->title }}
+            {{-- Breadcrumb --}}
+            <nav class="mono" aria-label="Breadcrumb" style="margin-bottom:18px;font-size:0.72rem;color:var(--ep-muted);display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('journal.index') }}">Journal</a>
+                <span aria-hidden="true">/</span>
+                <span style="color:var(--ep-ink);">{{ \Illuminate\Support\Str::limit($post->title, 56) }}</span>
             </nav>
-            <div style="margin-bottom:12px;">
-                <span class="thor-banner">⚡ ASGARDIAN DECREE // INTEL REPORT</span>
-            </div>
-            <div class="article__meta mono" style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
-                <span class="comic-issue-box" style="font-size:0.62rem;padding:2px 7px;">{{ strtoupper(($post->category ?? '') ?: 'AI DEV') }}</span>
-                <span class="article__date" style="font-size:0.75rem;color:#64748b;">{{ $post->date?->format('d M Y, h:i A T') ?? '' }}</span>
-                @if (!empty($post->read_time))
-                    <span class="mjolnir-worthy-tag">⚡ {{ $post->read_time }} // WORTHY ONLY</span>
-                @endif
-                <span class="article__byline" style="font-weight:600;">· Forged by {{ $post->author ?? $site['name'] }}</span>
-            </div>
-            <h1 class="article__title font-comic" style="font-size:clamp(2.6rem,6vw,4.5rem);line-height:1.02;letter-spacing:0.02em;margin-top:8px;">{{ $post->title }}</h1>
-            <div class="article__rule" style="border-top:2px solid #000;margin:24px 0 32px 0;"></div>
-            <div class="article__body">
-                @markdown($post->content)
-            </div>
 
-            {{-- Interactive Developer Suite Callout (Reduces Bounce Rate & Boosts Dwell Time) --}}
-            <div class="journal-tools-callout comic-card" style="margin-top:40px;padding:24px;border:3px solid #000;box-shadow:6px 6px 0 #f59e0b;background:#ffffff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
-                <div>
-                    <span class="font-hud" style="font-size:11px;letter-spacing:0.1em;color:var(--marvel-red);text-transform:uppercase;font-weight:700;">// STARK &amp; ASGARDIAN DEVELOPER WORKBENCH</span>
-                    <h3 class="font-comic" style="margin:4px 0 6px;font-size:22px;letter-spacing:0.03em;">Build, format, or test your architecture in real time</h3>
-                    <p style="margin:0;font-size:14px;color:#475569;max-width:580px;">Need to test schemas, regex, tokens, or JWTs? Use Deepak's 25+ browser-side developer utilities—100% free, zero ads, zero data logging.</p>
+            {{-- Article Header --}}
+            <header style="max-width:78ch;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--ep-border);">
+                <div class="ep-journal-card__meta" style="margin-bottom:14px;">
+                    <span class="ep-journal-card__cat">{{ ($post->category ?? '') ?: 'AI Engineering' }}</span>
+                    @if ($post->date)
+                        <time datetime="{{ $post->date->toAtomString() }}">{{ $post->date->format('d M Y') }}</time>
+                    @endif
+                    @if (!empty($post->read_time))
+                        <span>· {{ $post->read_time }}</span>
+                    @endif
+                    @if (!empty($wordCount))
+                        <span>· {{ number_format($wordCount) }} words</span>
+                    @endif
                 </div>
-                <a href="{{ route('tools.index') }}" class="btn--marvel" style="font-size:1.05rem;padding:10px 20px;white-space:nowrap;">Open Developer Tools →</a>
-            </div>
 
-            <aside class="author-box comic-card" style="margin-top:36px;padding:24px;border:2.5px solid #000;box-shadow:5px 5px 0 #000;display:flex;gap:18px;align-items:flex-start;background:#fafafa;">
-                <picture>
-                    <source srcset="/images/about-portrait.webp" type="image/webp">
-                    <img src="/images/about-portrait.png" alt="Deepak Bagada — AI Developer in Junagadh, Gujarat" width="76" height="95" style="border-radius:6px;object-fit:cover;border:2px solid #000;" loading="lazy" decoding="async">
-                </picture>
-                <div>
-                    <div class="font-hud" style="font-size:11px;margin:0 0 4px;color:var(--marvel-red);font-weight:700;">FORGED BY ARCHITECT</div>
-                    <p style="margin:0 0 6px;line-height:1.6;"><strong>Deepak Bagada</strong> — Chief AI architect, web engineer &amp; automation specialist in Junagadh, Gujarat, India. Creator of SaaS Next, Curro, and Daily AI World. 5+ years, 40+ production AI builds.</p>
-                    <p style="margin:0;font-size:14px;font-family:var(--hud-font);"><a href="{{ route('legal.about') }}" style="color:#0284c7;font-weight:600;">About me</a> · <a href="{{ $site['socials']['LinkedIn'] }}">LinkedIn</a> · <a href="{{ $site['socials']['GitHub'] }}">GitHub</a> · <a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></p>
+                <h1 class="article__title" style="font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.35rem);font-weight:600;line-height:1.12;letter-spacing:-0.025em;color:var(--ep-ink);margin:0;">
+                    {{ $post->title }}
+                </h1>
+            </header>
+
+            {{-- 2-Column Editorial Reading Layout --}}
+            <div class="ep-article-layout">
+                <div class="ep-article-main">
+                    {{-- AEO Quick Answer / Key Takeaways Box --}}
+                    @if (!empty($post->excerpt))
+                    <section class="ep-aeo-summary" aria-label="Executive Summary">
+                        <div class="ep-aeo-summary__label">TL;DR · Key Engineering Summary</div>
+                        <p class="ep-aeo-summary__text">{{ $post->excerpt }}</p>
+                        <div class="ep-aeo-summary__facts">
+                            <span>Author: {{ $post->author ?? $site['name'] }}</span>
+                            <span>Topic: {{ ($post->category ?? '') ?: 'AI Systems' }}</span>
+                            @if ($post->date)
+                                <span>Updated: {{ $post->date->format('M Y') }}</span>
+                            @endif
+                        </div>
+                    </section>
+                    @endif
+
+                    {{-- Markdown Article Body --}}
+                    <div class="article__body">
+                        @markdown($post->content)
+                    </div>
+
+                    {{-- Developer Tools Callout --}}
+                    <div class="ep-aside-card" style="margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+                        <div>
+                            <span class="mono" style="font-size:0.68rem;color:var(--ep-accent);font-weight:600;">// FREE IN-BROWSER UTILITIES</span>
+                            <h3 style="font-family:var(--serif);margin:6px 0 4px;font-size:1.3rem;color:var(--ep-ink);">Test schemas, JSON, regex &amp; tokens in real time</h3>
+                            <p style="margin:0;font-size:0.9rem;color:var(--ep-body);max-width:54ch;">Use Deepak's 25+ client-side developer utilities — zero ads, zero server uploads.</p>
+                        </div>
+                        <a href="{{ route('tools.index') }}" class="btn-ep-secondary btn-ep-sm" style="white-space:nowrap;">Open Developer Tools →</a>
+                    </div>
+
+                    {{-- E-E-A-T Author Bio --}}
+                    <aside class="ep-author-card" aria-label="About the Author">
+                        <picture>
+                            <source srcset="/images/about-portrait.webp" type="image/webp">
+                            <img src="/images/about-portrait.png" alt="Deepak Bagada — Principal AI Systems Architect in Junagadh, Gujarat" width="72" height="88" loading="lazy" decoding="async">
+                        </picture>
+                        <div>
+                            <div class="mono" style="font-size:0.68rem;margin:0 0 4px;color:var(--ep-accent);font-weight:600;">WRITTEN BY THE ARCHITECT</div>
+                            <p style="margin:0 0 8px;line-height:1.6;font-size:0.94rem;color:var(--ep-body);">
+                                <strong>Deepak Bagada</strong> — Principal AI Systems Architect &amp; Full-Stack Engineer in Junagadh, Gujarat, India. Creator of SaaSNext, Curro, and Daily AI World. 5+ years, 40+ production AI &amp; web builds.
+                            </p>
+                            <p class="mono" style="margin:0;font-size:0.72rem;display:flex;gap:12px;flex-wrap:wrap;">
+                                <a href="{{ route('legal.about') }}" style="color:var(--ep-accent);font-weight:600;">About</a>
+                                <a href="{{ $site['socials']['LinkedIn'] }}" style="color:var(--ep-ink);">LinkedIn ↗</a>
+                                <a href="{{ $site['socials']['GitHub'] }}" style="color:var(--ep-ink);">GitHub ↗</a>
+                                <a href="{{ route('products.index') }}" style="color:var(--ep-ink);">AI Toolkits</a>
+                            </p>
+                        </div>
+                    </aside>
+
+                    {{-- Related Articles --}}
+                    @if (!empty($related) && $related->count())
+                        <section style="margin-top:44px;" aria-label="Related Engineering Dispatches">
+                            <p class="mono" style="font-size:0.7rem;color:var(--ep-muted);font-weight:600;">KEEP READING</p>
+                            <div class="ep-related-grid">
+                                @foreach ($related as $rel)
+                                    <a href="{{ route('journal.show', $rel->slug) }}" class="ep-related-card">
+                                        <span class="mono" style="font-size:0.62rem;color:var(--ep-accent);font-weight:600;">{{ strtoupper(($rel->category ?? '') ?: 'AI DEV') }}</span>
+                                        <h4>{{ $rel->title }}</h4>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
+
+                    {{-- Newsletter --}}
+                    <div style="margin-top: 48px;">
+                        @include('partials.newsletter', [
+                            'theme' => 'light',
+                            'source' => 'journal_post',
+                            'label' => '// WEEKLY FIELD NOTES',
+                            'title' => 'Enjoyed this engineering dispatch?',
+                            'description' => 'Join the private subscriber list. Weekly breakdowns on AI architectures, multi-agent systems, and scalable web engineering.',
+                        ])
+                    </div>
+
+                    <div class="article__foot" style="margin-top:36px;">
+                        <a class="btn-ep-secondary btn-ep-sm" href="{{ route('journal.index') }}">← All journal articles</a>
+                        <a class="btn-ep-primary btn-ep-sm" href="{{ route('legal.contact') }}">Book Architecture Call →</a>
+                    </div>
                 </div>
-            </aside>
 
-            @if (!empty($related) && $related->count())
-                <section style="margin-top:36px;">
-                    <h2 class="mono" style="font-size:13px;">KEEP READING</h2>
-                    <ul>
-                        @foreach ($related as $rel)
-                            <li><a href="{{ route('journal.show', $rel->slug) }}">{{ $rel->title }}</a></li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
+                {{-- Sticky Right Sidebar: Toolkit Cross-Sell & Consultation --}}
+                <aside class="ep-article-aside" aria-label="Recommended Toolkits and Services">
+                    <div class="ep-aside-card ep-aside-card--dark">
+                        <span class="mono" style="font-size:0.64rem;color:#60a5fa;font-weight:600;">PRODUCTION TOOLKITS</span>
+                        <h3 style="font-family:var(--serif);font-size:1.3rem;color:#ffffff;margin:8px 0 8px;line-height:1.25;">
+                            Ship AI Systems in Days, Not Months.
+                        </h3>
+                        <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;margin:0 0 16px;">
+                            Get instant access to 30+ battle-tested agent skills, MCP servers, and n8n packs with a commercial license.
+                        </p>
+                        <a href="{{ route('products.index') }}" class="btn-ep-accent btn-ep-sm" style="width:100%;">
+                            Explore AI Toolkits →
+                        </a>
+                    </div>
 
-            <div style="margin-top: 50px;">
-                @include('partials.newsletter', [
-                    'theme' => 'light',
-                    'source' => 'journal_post',
-                    'label' => '// NEVER MISS A BREAKDOWN',
-                    'title' => 'Enjoyed this engineering dispatch?',
-                    'description' => 'Join the private subscriber list. Weekly unvarnished analyses on AI architectures, multi-agent systems, and scalable web engineering.',
-                ])
-            </div>
-
-            <div class="article__foot">
-                <a class="btn btn--ghost" href="{{ route('journal.index') }}">← All journal articles</a>
-                <a class="btn btn--ghost" href="/#contact">Get in touch →</a>
+                    <div class="ep-aside-card">
+                        <span class="mono" style="font-size:0.64rem;color:var(--ep-muted);font-weight:600;">CUSTOM ARCHITECTURE</span>
+                        <h3 style="font-family:var(--serif);font-size:1.15rem;color:var(--ep-ink);margin:8px 0 6px;line-height:1.25;">
+                            Need a custom AI build?
+                        </h3>
+                        <p style="font-size:0.85rem;color:var(--ep-body);line-height:1.55;margin:0 0 14px;">
+                            Partner directly with Deepak Bagada for multi-agent pipelines, RAG, or high-ranking web platforms.
+                        </p>
+                        <a href="{{ route('legal.contact') }}" class="btn-ep-secondary btn-ep-sm" style="width:100%;">
+                            Book Architecture Call →
+                        </a>
+                    </div>
+                </aside>
             </div>
         </div>
     </article>
@@ -199,4 +275,3 @@
     })();
     </script>
 @endsection
-
