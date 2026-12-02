@@ -69,8 +69,8 @@
     ];
     $searchIndex[] = [
         'type' => 'product',
-        'badge' => 'Armory',
-        'title' => 'Armory — Digital Products',
+        'badge' => 'Store',
+        'title' => 'Products — Digital AI Toolkits',
         'url' => route('products.index'),
         'icon' => '🛒',
         'category' => 'Store',
@@ -79,7 +79,7 @@
     ];
     $searchIndex[] = [
         'type' => 'product',
-        'badge' => 'Armory',
+        'badge' => 'Store',
         'title' => 'Track Product Order',
         'url' => route('products.track'),
         'icon' => '📦',
@@ -126,13 +126,13 @@
     <div class="masthead__row">
         {{-- Brand / Logo & Documentation Edition Badge --}}
         <div class="masthead__brand-container">
-            <a class="masthead__logo" href="/" aria-label="{{ $site['name'] }} — Home">
-                <span class="marvel-logo-badge">{{ $site['name'] }}</span>
+            <a class="masthead__logo ep-brand-mark" href="/" aria-label="{{ $site['name'] }} — Home">
+                <span class="ep-brand-monogram" aria-hidden="true">DB</span>
+                <span>{{ $site['name'] }}</span>
             </a>
-            <span class="doc-brand-divider" aria-hidden="true">/</span>
-            <a href="{{ route('stack.index') }}" class="doc-edition-badge font-hud" title="View Production Stack Documentation">
-                <span class="arc-reactor-dot" aria-hidden="true"></span>
-                <span class="doc-edition-text">DOCS // v2026</span>
+            <a href="{{ route('legal.contact') }}" class="ep-status-pill" title="Available for Q1-Q2 AI Architecture & Product Builds">
+                <span class="ep-eyebrow__dot" aria-hidden="true"></span>
+                <span>Available</span>
             </a>
         </div>
 
@@ -245,9 +245,9 @@
                 Repos
             </a>
 
-            <a href="{{ route('products.index') }}" class="masthead__nav-link masthead__nav-link--armory {{ request()->routeIs('products.*') ? 'is-active' : '' }}">
-                <span>Armory</span>
-                <span class="doc-pro-pill">PRO</span>
+            <a href="{{ route('products.index') }}" class="masthead__nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">
+                <span>Products</span>
+                <span class="ep-nav-badge">PRO</span>
             </a>
 
             <a href="{{ route('journal.index') }}" class="masthead__nav-link {{ request()->routeIs('journal.*') ? 'is-active' : '' }}">
@@ -290,9 +290,9 @@
                 <span class="masthead__cart-badge doc-cart-badge" id="masthead-cart-count" style="display:none">0</span>
             </button>
 
-            {{-- Desktop Primary Action (Contact / Hire) --}}
-            <a href="{{ route('legal.contact') }}" class="doc-cta-btn mono">
-                <span>Hire</span>
+            {{-- Desktop Primary Action (Contact / Book Call) --}}
+            <a href="{{ route('legal.contact') }}" class="doc-cta-btn ep-header-cta">
+                <span>Book Call</span>
             </a>
 
             {{-- Mobile Animated Hamburger Toggle --}}
@@ -323,7 +323,7 @@
             <button type="button" class="doc-search-filter-btn is-active" data-filter="all">All</button>
             <button type="button" class="doc-search-filter-btn" data-filter="tool">Tools ({{ $toolsCount }})</button>
             <button type="button" class="doc-search-filter-btn" data-filter="doc">Docs &amp; Stack</button>
-            <button type="button" class="doc-search-filter-btn" data-filter="product">Armory (Store)</button>
+            <button type="button" class="doc-search-filter-btn" data-filter="product">Products (Store)</button>
             <button type="button" class="doc-search-filter-btn" data-filter="journal">Journal</button>
         </div>
 
@@ -348,10 +348,9 @@
 <div class="mmenu doc-mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mmenu__top">
         <div class="mmenu__brand-group">
-            <span class="marvel-logo-badge" style="font-size:1.15rem;padding:2px 8px;">{{ $site['name'] }}</span>
-            <span class="doc-edition-badge font-hud" style="font-size:0.6rem;padding:2px 6px;">
-                <span class="arc-reactor-dot"></span>
-                <span>DOCS</span>
+            <span class="ep-brand-mark">
+                <span class="ep-brand-monogram" aria-hidden="true">DB</span>
+                <span>{{ $site['name'] }}</span>
             </span>
         </div>
         <button type="button" class="mmenu__close doc-mmenu-close" id="mmenu-close" aria-label="Close menu">
@@ -415,9 +414,9 @@
             </div>
         </div>
 
-        {{-- Section 03: Armory & Commercial Products --}}
+        {{-- Section 03: Digital Products --}}
         <div class="mmenu__section">
-            <p class="mono mmenu__section-label">// ARMORY &amp; PRODUCTS</p>
+            <p class="mono mmenu__section-label">// DIGITAL PRODUCTS</p>
             <ul class="mmenu__links-list">
                 <li>
                     <a href="{{ route('products.index') }}" class="mmenu__link-armory">

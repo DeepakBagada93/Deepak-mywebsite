@@ -1,8 +1,9 @@
 <footer class="footer">
     <div class="container">
         <div class="footer__top">
-            <a class="footer__logo" href="#top" data-scroll style="text-decoration:none;">
-                <span class="marvel-logo-badge">{{ $site['name'] }}</span>
+            <a class="footer__logo ep-brand-mark" href="#top" data-scroll style="text-decoration:none;color:#ffffff;">
+                <span class="ep-brand-monogram" style="background:#ffffff;color:#0b0f17;" aria-hidden="true">DB</span>
+                <span>{{ $site['name'] }}</span>
             </a>
             <p class="footer__tagline">AI developer · Web developer · SEO &amp; AEO expert — building websites, AI systems and automation from {{ $site['location'] }}.</p>
         </div>
@@ -102,18 +103,21 @@
         </div>
 
         {{-- Architecture Consultation Banner --}}
-        <div class="comic-card comic-card--dark" style="margin:48px 0 28px 0;padding:24px 28px;border-color:rgba(14,165,233,0.4);">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div style="margin:48px 0 28px 0;padding:28px 32px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
                 <div>
-                    <span class="comic-issue-box" style="font-size:0.65rem;background:var(--marvel-red);">OPEN FOR Q1–Q2 ARCHITECTURE BUILDS</span>
-                    <h3 class="font-comic" style="font-size:1.8rem;margin:8px 0 4px 0;color:#ffffff;letter-spacing:0.04em;">
-                        READY TO ARCHITECT YOUR <span class="text-stark-cyan">AUTONOMOUS AI SYSTEM?</span>
+                    <span class="ep-eyebrow" style="background:rgba(37,99,235,0.18);border-color:rgba(96,165,250,0.35);color:#93c5fd;">
+                        <span class="ep-eyebrow__dot"></span>
+                        <span>Open for Q1–Q2 Architecture Builds</span>
+                    </span>
+                    <h3 style="font-family:var(--serif);font-size:clamp(1.45rem,2.5vw,1.95rem);font-weight:600;margin:12px 0 6px 0;color:#ffffff;line-height:1.2;">
+                        Ready to architect your <em style="color:#60a5fa;font-style:italic;">autonomous AI system?</em>
                     </h3>
-                    <p style="font-size:0.9rem;color:#94a3b8;margin:0;">
+                    <p style="font-size:0.94rem;color:#94a3b8;margin:0;max-width:60ch;">
                         Multi-agent swarms, enterprise MCP servers, hybrid RAG, and sub-second web platforms engineered from Junagadh, Gujarat.
                     </p>
                 </div>
-                <a href="{{ route('legal.contact') }}" class="btn--stark" style="font-size:0.8rem;padding:10px 18px;">
+                <a href="{{ route('legal.contact') }}" class="btn-ep-accent">
                     <span>Book Architecture Call →</span>
                 </a>
             </div>

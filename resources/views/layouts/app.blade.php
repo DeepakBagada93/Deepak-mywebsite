@@ -14,8 +14,10 @@
     $ogImgAlt = $head['og_image_alt'] ?? 'Deepak Bagada — AI Systems Architect, Agent Developer & Web Engineer in India';
     $robots = $head['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $cssFile = public_path('css/app.css');
+    $epCssFile = public_path('css/premium-editorial.css');
     $jsFile = public_path('js/main.js');
     $cssVersion = file_exists($cssFile) ? substr(md5_file($cssFile), 0, 10) : '1';
+    $epCssVersion = file_exists($epCssFile) ? substr(md5_file($epCssFile), 0, 10) : '1';
     $jsVersion = file_exists($jsFile) ? substr(md5_file($jsFile), 0, 10) : '1';
 @endphp
 <!DOCTYPE html>
@@ -142,12 +144,9 @@
     </noscript>
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ $cssVersion }}">
+    <link rel="stylesheet" href="{{ asset('css/premium-editorial.css') }}?v={{ $epCssVersion }}">
 </head>
 <body>
-
-    @if (request()->is('/'))
-        @include('partials.preloader')
-    @endif
 
     @include('partials.masthead')
 
@@ -163,19 +162,13 @@
 
     @include('products.partials.cart')
 
-    {{-- Floating Architecture Consultation FAB --}}
-    <a href="{{ request()->is('/') ? '#contact' : route('legal.contact') }}" class="arc-reactor-fab" @if (request()->is('/')) data-scroll @endif aria-label="Start an AI or Web Project">
-        <div class="concentric-arc-reactor" style="width:42px;height:42px;">
-            <svg class="ring-outer" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="44" fill="none" stroke="var(--stark-cyan)" stroke-width="4" stroke-dasharray="14 8"/>
-            </svg>
-            <svg class="ring-inner" viewBox="0 0 100 100">
-                <polygon points="50,18 78,68 22,68" fill="none" stroke="var(--marvel-red)" stroke-width="3"/>
-            </svg>
-            <div class="reactor-core"></div>
-        </div>
-        <span class="arc-reactor-fab__tooltip">⚡ START A PROJECT</span>
+    @unless (request()->routeIs('products.*'))
+    {{-- Subtle Quick Consultation Trigger (desktop only, hidden on store/checkout) --}}
+    <a href="{{ request()->is('/') ? '#contact' : route('legal.contact') }}" class="ep-eyebrow ep-eyebrow--accent ep-floating-consult" @if (request()->is('/')) data-scroll @endif aria-label="Book an AI Architecture Call" style="position:fixed;right:20px;bottom:20px;z-index:80;background:#ffffff;box-shadow:var(--ep-shadow-md);padding:10px 16px;font-weight:600;">
+        <span class="ep-eyebrow__dot"></span>
+        <span>Book Architecture Call</span>
     </a>
+    @endunless
 
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

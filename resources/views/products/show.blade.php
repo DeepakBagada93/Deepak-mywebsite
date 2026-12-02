@@ -481,5 +481,18 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
+{{-- Mobile Sticky Bottom Buy Bar --}}
+<div class="ep-mobile-buy-bar" aria-label="Quick Purchase Bar">
+    <div style="min-width:0;">
+        <div style="font-size:0.75rem;color:var(--ep-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $product['title'] }}</div>
+        <div style="font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ep-ink);line-height:1.1;">
+            @include('products.partials.price', ['product' => $product])
+        </div>
+    </div>
+    <a href="{{ route('products.checkout.single', $product['slug']) }}" class="btn-ep-accent btn-ep-sm" style="flex-shrink:0;">
+        {{ $isFree ? 'Download Free' : 'Buy Now →' }}
+    </a>
+</div>
+
 @include('products.partials.checkout-modal')
 @endsection

@@ -942,4 +942,59 @@
             setTimeout(typeTelemetry, 1200);
         }
     })();
+
+    // =========================================================================
+    // STOREFRONT INTERACTIVE SEARCH & SORT (/products)
+    // =========================================================================
+    (function initStoreFilter() {
+        const grid = document.getElementById("store-product-grid");
+        const searchInput = document.getElementById("store-search-input");
+        const sortSelect = document.getElementById("store-sort-select");
+        const emptyState = document.getElementById("store-empty-state");
+        const resetBtn = document.getElementById("store-reset-filter");
+        if (!grid) return;
+
+        const cards = Array.from(grid.querySelectorAll("[data-product-card]"));
+
+        function applyFilterAndSort() {
+            const q = (searchInput?.value || "").trim().toLowerCase();
+            const sortBy = sortSelect?.value || "featured";
+            const currency = document.documentElement.getAttribute("data-store-currency") || "INR";
+
+            const sorted = [...cards].sort((a, b) => {
+                if (sortBy === "price-asc" || sortBy === "price-desc") {
+                    const attr = currency === "USD" ? "data-price-usd" : "data-price-inr";
+                    const pa = parseFloat(a.getAttribute(attr) || "0");
+                    const pb = parseFloat(b.getAttribute(attr) || "0");
+                    return sortBy === "price-asc" ? pa - pb : pb - pa;
+                }
+                const fa = parseInt(a.getAttribute("data-featured") || "0", 10);
+                const fb = parseInt(b.getAttribute("data-featured") || "0", 10);
+                return fb - fa;
+            });
+
+            let visibleCount = 0;
+            sorted.forEach((card) => {
+                const haystack = card.getAttribute("data-title") || "";
+                const matches = !q || haystack.includes(q);
+                card.style.display = matches ? "" : "none";
+                if (matches) visibleCount++;
+                grid.appendChild(card);
+            });
+
+            if (emptyState) {
+                emptyState.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener("input", applyFilterAndSort);
+        if (sortSelect) sortSelect.addEventListener("change", applyFilterAndSort);
+        if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+                if (searchInput) searchInput.value = "";
+                if (sortSelect) sortSelect.value = "featured";
+                applyFilterAndSort();
+            });
+        }
+    })();
 })();
