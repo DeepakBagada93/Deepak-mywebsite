@@ -462,6 +462,7 @@
             <a href="{{ $site['socials']['LinkedIn'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="mmenu__social-link mono">LinkedIn</a>
             <a href="{{ $site['socials']['X'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="mmenu__social-link mono">X (Twitter)</a>
             <a href="{{ $site['socials']['Instagram'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="mmenu__social-link mono">Instagram</a>
+            <a href="{{ $site['socials']['YouTube'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="mmenu__social-link mono">YouTube</a>
         </div>
 
         <p class="mmenu__foot mono">{{ $site['name'] }} · Junagadh, Gujarat, India · 100% Autonomous</p>

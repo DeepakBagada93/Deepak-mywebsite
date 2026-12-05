@@ -13,6 +13,7 @@ return [
         'LinkedIn' => 'https://www.linkedin.com/in/deepak-bagada-910292169/',
         'X' => 'https://x.com/deeepakbagada',
         'Instagram' => 'https://www.instagram.com/deeepak_bagada/',
+        'YouTube' => 'https://www.youtube.com/@deeepak_bagada',
         'GitHub' => 'https://github.com/DeepakBagada93',
     ],
 ];

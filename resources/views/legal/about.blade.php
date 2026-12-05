@@ -22,7 +22,7 @@
                 <h2>How I work</h2>
                 <p>Fixed-scope builds (typically ₹55,000–₹85,000), 14–21 day delivery, staging reviews, and documented handover. Hosting on Indian VPS infrastructure for DPDP-aligned data residency. Every claim in my <a href="{{ route('journal.index') }}">journal</a> comes from builds I ran in my Junagadh lab — with latency numbers, cost tables and code I actually shipped.</p>
                 <h2>Proof &amp; contact</h2>
-                <p>Browse <a href="/#projects">main projects</a>, read the <a href="{{ route('journal.index') }}">engineering journal</a>, or <a href="{{ route('legal.contact') }}">contact me directly</a>. Email: <a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a>. Find me on <a href="{{ $site['socials']['LinkedIn'] }}">LinkedIn</a>, <a href="{{ $site['socials']['GitHub'] }}">GitHub</a> and <a href="{{ $site['socials']['X'] }}">X</a>.</p>
+                <p>Browse <a href="/#projects">main projects</a>, read the <a href="{{ route('journal.index') }}">engineering journal</a>, or <a href="{{ route('legal.contact') }}">contact me directly</a>. Email: <a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a>. Find me on <a href="{{ $site['socials']['LinkedIn'] }}">LinkedIn</a>, <a href="{{ $site['socials']['GitHub'] }}">GitHub</a>, <a href="{{ $site['socials']['X'] }}">X</a>, <a href="{{ $site['socials']['Instagram'] }}">Instagram</a> and <a href="{{ $site['socials']['YouTube'] }}">YouTube</a>.</p>
             </div>
             <div class="article__foot">
                 <a class="btn btn--solid" href="{{ route('legal.contact') }}">Work with me →</a>

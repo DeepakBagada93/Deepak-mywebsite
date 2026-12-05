@@ -20,7 +20,7 @@
                 <h2>What to include</h2>
                 <p>Your goal, current stack, timeline and budget range. For AI work, note your data sources and privacy requirements (DPDP / on-premise). For web work, share your current URL and Core Web Vitals pain points.</p>
                 <h2>Elsewhere</h2>
-                <p><a href="{{ $site['socials']['LinkedIn'] }}">LinkedIn</a> · <a href="{{ $site['socials']['GitHub'] }}">GitHub</a> · <a href="{{ $site['socials']['X'] }}">X</a> · <a href="{{ $site['socials']['Instagram'] }}">Instagram</a></p>
+                <p><a href="{{ $site['socials']['LinkedIn'] }}">LinkedIn</a> · <a href="{{ $site['socials']['GitHub'] }}">GitHub</a> · <a href="{{ $site['socials']['X'] }}">X</a> · <a href="{{ $site['socials']['Instagram'] }}">Instagram</a> · <a href="{{ $site['socials']['YouTube'] }}">YouTube</a></p>
             </div>
             <div class="article__foot">
                 <a class="btn btn--solid" href="mailto:{{ $site['email'] }}">Email {{ $site['email'] }} →</a>
