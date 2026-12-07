@@ -1,0 +1,78 @@
+{
+  "name": "creator-money-os",
+  "slug": "creator-money-os",
+  "version": "0.1.0",
+  "title": "Creator Money OS — Brand Deal Money, Tax and Payment System for Indian Creators",
+  "description": "A Claude skill, six-reference money pack and a deterministic deal planner that turn a brand DM into a component quote, a contract summary, a GST invoice, a TDS 194J / 194R estimate, an ASCI disclosure line and a dated late-payment ladder — with net cash and effective hourly rate, not just a fee.",
+  "author": "Deepak Bagada Systems",
+  "category": "ai-os",
+  "platforms": ["Claude", "ChatGPT", "Gemini", "Google Sheets", "Notion"],
+  "language": ["English", "Hinglish"],
+  "license": "Commercial — owner approval required",
+  "testCommand": "node --test tests/*.test.mjs",
+  "pricing": {
+    "us": {
+      "solo": 49,
+      "agency": 119,
+      "suite_solo": 99,
+      "suite_agency": 249
+    },
+    "india": {
+      "solo": 999,
+      "agency": 2999,
+      "suite_solo": 2499,
+      "suite_agency": 6999
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "product-manifest.json",
+    "skills/creator-money-os/SKILL.md",
+    "skills/creator-money-os/references/rate-card.md",
+    "skills/creator-money-os/references/contract-pack.md",
+    "skills/creator-money-os/references/invoice-and-gst.md",
+    "skills/creator-money-os/references/tds-and-thresholds.md",
+    "skills/creator-money-os/references/disclosure-checklist.md",
+    "skills/creator-money-os/references/late-payment-ladder.md",
+    "scripts/quote-deals.mjs",
+    "examples/sample-deals.json",
+    "examples/sample-deal-quotes.csv",
+    "examples/sample-deal-quotes-brands.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "docs/research-dossier.md",
+    "docs/test-plan.md",
+    "docs/test-results.md",
+    "docs/release-report.md",
+    "tests/test-deal-calculator.test.mjs"
+  ],
+  "deliverables": [
+    "skills/creator-money-os/SKILL.md",
+    "skills/creator-money-os/references/rate-card.md",
+    "skills/creator-money-os/references/contract-pack.md",
+    "skills/creator-money-os/references/invoice-and-gst.md",
+    "skills/creator-money-os/references/tds-and-thresholds.md",
+    "skills/creator-money-os/references/disclosure-checklist.md",
+    "skills/creator-money-os/references/late-payment-ladder.md",
+    "scripts/quote-deals.mjs",
+    "examples/sample-deals.json",
+    "examples/sample-deal-quotes.csv",
+    "examples/sample-deal-quotes-brands.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-deal-calculator.test.mjs"
+  ],
+  "acceptance": {
+    "deterministic": true,
+    "network_required": false,
+    "tests": "node --test tests/*.test.mjs",
+    "tests_passing": "19/19"
+  }
+}

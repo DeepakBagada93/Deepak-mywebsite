@@ -1,0 +1,28 @@
+{
+  "niche": "content systems for Indian creators",
+  "buyer": "solo creators and consultants earning ₹50k–₹2L per month",
+  "promise": "publish consistently in four hours a week",
+  "platforms": ["Instagram Reels", "LinkedIn", "WhatsApp"],
+  "language": "Hinglish",
+  "goal": "leads",
+  "cadence": 4,
+  "cadenceUpgrade": 5,
+  "upgradeAfter": 45,
+  "startDate": "2026-12-08",
+  "days": 90,
+  "pillars": [
+    { "name": "Teach", "weight": 40 },
+    { "name": "Prove", "weight": 35 },
+    { "name": "Story", "weight": 25 }
+  ],
+  "topics": [
+    "a 90-day content calendar",
+    "hooks that survive three seconds",
+    "batching four weeks in one afternoon",
+    "the ₹499 vs ₹2,999 offer ladder",
+    "repurposing one podcast into 30 posts",
+    "the Sunday review that fixes your week"
+  ],
+  "offers": ["Content Engine OS"],
+  "constraints": ["no face on camera", "no trending audio", "Hinglish captions"]
+}

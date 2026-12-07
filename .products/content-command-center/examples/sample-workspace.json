@@ -1,0 +1,88 @@
+{
+  "month": "2026-12",
+  "currency": "INR",
+  "workingDays": 22,
+  "floorRate": 900,
+  "people": [
+    { "name": "Priya", "role": "Account lead", "hoursPerWeek": 40, "billablePct": 70, "leaveDays": 2 },
+    { "name": "Arjun", "role": "Editor", "hoursPerWeek": 40, "billablePct": 80, "leaveDays": 0 },
+    { "name": "Meera", "role": "Writer", "hoursPerWeek": 30, "billablePct": 75, "leaveDays": 1 }
+  ],
+  "clients": [
+    {
+      "name": "Kaya Skincare",
+      "owner": "Priya",
+      "status": "active",
+      "retainer": 150000,
+      "hours": 78,
+      "deliverables": 16,
+      "platforms": ["Instagram Reels", "LinkedIn"],
+      "paymentDays": 30
+    },
+    {
+      "name": "Brew & Co",
+      "owner": "Arjun",
+      "status": "active",
+      "retainer": 60000,
+      "hours": 62,
+      "deliverables": 12,
+      "platforms": ["Instagram Reels"],
+      "paymentDays": 45
+    },
+    {
+      "name": "Nivaan Realty",
+      "owner": "Priya",
+      "status": "active",
+      "retainer": 75000,
+      "hours": 70,
+      "deliverables": 10,
+      "platforms": ["Instagram Reels", "YouTube Shorts"],
+      "paymentDays": 60
+    },
+    {
+      "name": "Loom & Loom",
+      "owner": "Meera",
+      "status": "active",
+      "retainer": 45000,
+      "hours": 55,
+      "deliverables": 8,
+      "platforms": ["LinkedIn"],
+      "paymentDays": 30
+    },
+    {
+      "name": "Tula Tea",
+      "owner": "Meera",
+      "status": "active",
+      "retainer": 35000,
+      "hours": 50,
+      "deliverables": 8,
+      "platforms": ["Instagram Reels", "WhatsApp"],
+      "paymentDays": 15
+    },
+    {
+      "name": "Sable Studio",
+      "owner": "",
+      "status": "paused",
+      "retainer": 50000,
+      "hours": 24,
+      "deliverables": 6,
+      "platforms": ["Instagram Reels"],
+      "paymentDays": 90
+    }
+  ],
+  "allocations": [
+    { "person": "Priya", "client": "Kaya Skincare", "hours": 30 },
+    { "person": "Arjun", "client": "Kaya Skincare", "hours": 48 },
+    { "person": "Priya", "client": "Nivaan Realty", "hours": 25 },
+    { "person": "Arjun", "client": "Nivaan Realty", "hours": 45 },
+    { "person": "Meera", "client": "Brew & Co", "hours": 40 },
+    { "person": "Arjun", "client": "Brew & Co", "hours": 22 },
+    { "person": "Meera", "client": "Loom & Loom", "hours": 55 },
+    { "person": "Priya", "client": "Tula Tea", "hours": 20 },
+    { "person": "Meera", "client": "Tula Tea", "hours": 30 }
+  ],
+  "prospects": [
+    { "name": "Rasa Foods", "retainer": 65000, "hours": 30 },
+    { "name": "Orbit Finance", "retainer": 90000, "hours": 55 }
+  ]
+}

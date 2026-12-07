@@ -1,0 +1,8 @@
+"brand","deals","fees","barter","gst","tds_194j","tds_194r","net","outstanding","overdue","flags"
+"Kaya Skincare","3","140000","8000","25200","14000","0","105000","37200","0","194J threshold crossed; amount outstanding"
+"Nivaan Realty","1","120000","0","21600","12000","0","84000","105600","105600","194J threshold crossed; amount outstanding; overdue"
+"Orbit Finance","1","60000","0","10800","6000","0","45000","55800","55800","194J threshold crossed; amount outstanding; overdue"
+"Sable Studio","1","35000","0","6300","3500","0","31500","0","0","194J threshold crossed; rights expired; no contract"
+"Loom & Loom","1","22000","0","3960","0","0","19800","0","0",""
+"Brew & Co","1","18000","28000","3240","0","2800","18000","21240","0","194R threshold crossed; amount outstanding"
+"Tula Tea","1","0","12000","0","0","0","0","0","0",""

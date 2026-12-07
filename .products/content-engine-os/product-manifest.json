@@ -1,0 +1,73 @@
+{
+  "name": "content-engine-os",
+  "slug": "content-engine-os",
+  "version": "0.1.0",
+  "title": "Content Engine OS — 90-Day Content Operating System for Indian Creators",
+  "description": "A deterministic 90-day content calendar generator, a Claude skill, and a quality-gated SOP pack that turn a niche brief into a publishable content system for Indian creators and founder-led brands.",
+  "author": "Deepak Bagada Systems",
+  "category": "ai-os",
+  "platforms": ["Claude", "ChatGPT", "Gemini", "Notion", "Google Sheets"],
+  "language": ["English", "Hinglish", "Hindi"],
+  "license": "Commercial — owner approval required",
+  "testCommand": "node --test tests/*.test.mjs",
+  "pricing": {
+    "us": {
+      "solo": 39,
+      "agency": 99,
+      "suite_solo": 99,
+      "suite_agency": 249
+    },
+    "india": {
+      "solo": 799,
+      "agency": 2999,
+      "suite_solo": 2499,
+      "suite_agency": 6999
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "product-manifest.json",
+    "skills/content-engine-os/SKILL.md",
+    "skills/content-engine-os/references/pillars-and-offers.md",
+    "skills/content-engine-os/references/hook-library.md",
+    "skills/content-engine-os/references/platform-formats.md",
+    "skills/content-engine-os/references/india-calendar.md",
+    "skills/content-engine-os/references/quality-gates.md",
+    "scripts/generate-calendar.mjs",
+    "examples/sample-brief.json",
+    "examples/sample-90-day-calendar.csv",
+    "examples/sample-hooks.md",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-calendar-generator.test.mjs"
+  ],
+  "deliverables": [
+    "skills/content-engine-os/SKILL.md",
+    "skills/content-engine-os/references/pillars-and-offers.md",
+    "skills/content-engine-os/references/hook-library.md",
+    "skills/content-engine-os/references/platform-formats.md",
+    "skills/content-engine-os/references/india-calendar.md",
+    "skills/content-engine-os/references/quality-gates.md",
+    "scripts/generate-calendar.mjs",
+    "examples/sample-brief.json",
+    "examples/sample-90-day-calendar.csv",
+    "examples/sample-hooks.md",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-calendar-generator.test.mjs"
+  ],
+  "acceptance": {
+    "calendar_days": 90,
+    "deterministic": true,
+    "network_required": false,
+    "tests": "node --test tests/*.test.mjs",
+    "tests_passing": "11/11"
+  }
+}

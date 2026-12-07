@@ -1,0 +1,4 @@
+person,role,capacity_hours,billable_hours,assigned_hours,load_pct,flags
+"Priya","Account lead","160","112","75","67",""
+"Arjun","Editor","176","140.8","115","81.7",""
+"Meera","Writer","124","93","125","134.4","over capacity"

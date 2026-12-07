@@ -1,0 +1,11 @@
+{
+  "product": "/Users/deepakbagada/saasnext project/deepak-skills/products/december/creator-money-os",
+  "checkedAt": "2026-12-07T17:08:32.285Z",
+  "passed": [
+    "creator-money-os-0.1.0.zip has 33 safe entries"
+  ],
+  "failures": [],
+  "manualReview": [
+    "Archive functionality and owner approval require manual review."
+  ]
+}

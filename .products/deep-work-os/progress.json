@@ -1,0 +1,54 @@
+{
+  "productSlug": "deep-work-os",
+  "title": "Deep Work OS — Two Focused Hours a Day Without Quitting Your Job",
+  "version": "0.1.0",
+  "startedAt": "2026-12-07",
+  "currentStage": "release_audit_pending",
+  "stages": {
+    "stage_0_discovery": "completed",
+    "stage_1_research": "completed",
+    "stage_2_strategy": "completed",
+    "stage_3_development": "completed",
+    "stage_4_quality_assurance": "completed",
+    "stage_5_documentation": "completed",
+    "stage_6_store_listing": "completed",
+    "stage_7_packaging": "completed",
+    "stage_8_release_audit": "not_tested"
+  },
+  "evidence": {
+    "stage_0_discovery": "products/december/idea.md §5 (Deep Work OS)",
+    "stage_1_research": "docs/research-dossier.md — India job+side-hustle constraints, upskilling intent, crowded Life OS differentiation",
+    "stage_2_strategy": "docs/product-specification.md — buyer, jobs, scope, non-goals, ₹299/₹999/₹2,499 pricing",
+    "stage_3_development": "scripts/audit-week.mjs + skills/deep-work-os/SKILL.md + 6 references + examples/",
+    "stage_4_quality_assurance": "node --test tests/*.test.mjs — 9/9 passing; see docs/test-results.md",
+    "stage_5_documentation": "docs/product-specification.md, docs/system-architecture.md, docs/tutorial-guide.md, docs/test-plan.md",
+    "stage_6_store_listing": "docs/store-listing.md",
+    "stage_7_packaging": "dist/deep-work-os-0.1.0.zip + FILE-INVENTORY.md + docs/package-audit-report.json",
+    "stage_8_release_audit": "validate-product.mjs passed with 0 failures; audit-package.mjs passed (33 safe entries). No independent third-party audit."
+  },
+  "assumptions": [
+    "The buyer logs their real 7-day hours honestly; the planner cannot verify self-reported inputs.",
+    "One week (1 to 14 days) per JSON input file.",
+    "Recommended deep work is capped at 60% of actual freeHours and max 2 blocks of 90 minutes per non-rest day.",
+    "Sleep deficit (avgSleep < sleepTarget - 0.5) is flagged before adding deep work."
+  ],
+  "unresolved": [
+    "Owner approval required for LICENSE.md commercial terms, pricing (₹299/₹999/₹2,499), and 7-day refund policy.",
+    "No public demand test yet (target: 50+ completions on free 2-Hour Audit post — see idea.md).",
+    "No independent third-party release audit; state is READY FOR OWNER APPROVAL at most."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-07",
+      "decision": "Built the deterministic core as a weekly time audit and 90-minute capacity planner (scripts/audit-week.mjs), rather than a generic Notion template, to differentiate in a crowded Life OS category."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Capped recommended weekly deep work at 60% of actual freeHours and 0 blocks on restDay: true to prevent over-scheduling and mid-week burnout."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Scoped all 6 reference guides to Indian constraints (9-to-7 job, commute capture, WhatsApp hygiene, family-time boundaries, 48-hour relapse reset)."
+    }
+  ]
+}

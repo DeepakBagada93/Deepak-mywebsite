@@ -1,0 +1,78 @@
+{
+  "name": "deep-work-os",
+  "slug": "deep-work-os",
+  "version": "0.1.0",
+  "title": "Deep Work OS — Two Focused Hours a Day Without Quitting Your Job",
+  "description": "A Claude skill, six-reference focus pack, and deterministic weekly time-audit planner for Indian professionals balancing a 9-to-7 job, commute, WhatsApp groups, and family commitments with a side hustle or exam.",
+  "author": "Deepak Bagada Systems",
+  "category": "ai-os",
+  "platforms": ["Claude", "ChatGPT", "Gemini", "Google Sheets", "Notion"],
+  "language": ["English", "Hinglish"],
+  "license": "Commercial — owner approval required",
+  "testCommand": "node --test tests/*.test.mjs",
+  "pricing": {
+    "us": {
+      "solo": 15,
+      "agency": 49,
+      "suite_solo": 99,
+      "suite_agency": 249
+    },
+    "india": {
+      "solo": 299,
+      "agency": 999,
+      "suite_solo": 2499,
+      "suite_agency": 6999
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "product-manifest.json",
+    "skills/deep-work-os/SKILL.md",
+    "skills/deep-work-os/references/energy-map.md",
+    "skills/deep-work-os/references/calendar-defence.md",
+    "skills/deep-work-os/references/ninety-minute-protocol.md",
+    "skills/deep-work-os/references/whatsapp-hygiene.md",
+    "skills/deep-work-os/references/weekly-review-and-sprint.md",
+    "skills/deep-work-os/references/relapse-plan.md",
+    "scripts/audit-week.mjs",
+    "examples/sample-week.json",
+    "examples/sample-week-audit.csv",
+    "examples/sample-week-audit-plan.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "docs/research-dossier.md",
+    "docs/test-plan.md",
+    "docs/test-results.md",
+    "docs/release-report.md",
+    "tests/test-week-audit.test.mjs"
+  ],
+  "deliverables": [
+    "skills/deep-work-os/SKILL.md",
+    "skills/deep-work-os/references/energy-map.md",
+    "skills/deep-work-os/references/calendar-defence.md",
+    "skills/deep-work-os/references/ninety-minute-protocol.md",
+    "skills/deep-work-os/references/whatsapp-hygiene.md",
+    "skills/deep-work-os/references/weekly-review-and-sprint.md",
+    "skills/deep-work-os/references/relapse-plan.md",
+    "scripts/audit-week.mjs",
+    "examples/sample-week.json",
+    "examples/sample-week-audit.csv",
+    "examples/sample-week-audit-plan.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-week-audit.test.mjs"
+  ],
+  "acceptance": {
+    "deterministic": true,
+    "network_required": false,
+    "tests": "node --test tests/*.test.mjs",
+    "tests_passing": "9/9"
+  }
+}

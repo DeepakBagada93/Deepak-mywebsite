@@ -1,0 +1,11 @@
+{
+  "product": "/Users/deepakbagada/saasnext project/deepak-skills/products/december/content-engine-os",
+  "checkedAt": "2026-12-07T17:08:32.015Z",
+  "passed": [
+    "content-engine-os-0.1.0.zip has 32 safe entries"
+  ],
+  "failures": [],
+  "manualReview": [
+    "Archive functionality and owner approval require manual review."
+  ]
+}

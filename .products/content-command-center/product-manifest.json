@@ -1,0 +1,78 @@
+{
+  "name": "content-command-center",
+  "slug": "content-command-center",
+  "version": "0.1.0",
+  "title": "Content Command Center — Multi-Client Content Operations for Small Indian Agencies",
+  "description": "A Claude skill, six-reference SOP library and a deterministic capacity-and-margin planner that turn a client call into a workspace, a scoped brief, a 30-day calendar, a timestamped approval trail and a one-page monthly report — and answer whether the agency can take the next client without breaking.",
+  "author": "Deepak Bagada Systems",
+  "category": "ai-os",
+  "platforms": ["Claude", "ChatGPT", "Gemini", "Notion", "Google Sheets"],
+  "language": ["English", "Hinglish"],
+  "license": "Commercial — owner approval required",
+  "testCommand": "node --test tests/*.test.mjs",
+  "pricing": {
+    "us": {
+      "solo": 79,
+      "agency": 199,
+      "suite_solo": 99,
+      "suite_agency": 249
+    },
+    "india": {
+      "solo": 1999,
+      "agency": 4999,
+      "suite_solo": 2499,
+      "suite_agency": 6999
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "product-manifest.json",
+    "skills/content-command-center/SKILL.md",
+    "skills/content-command-center/references/client-workspace.md",
+    "skills/content-command-center/references/brief-intake.md",
+    "skills/content-command-center/references/approval-pipeline.md",
+    "skills/content-command-center/references/capacity-and-pricing.md",
+    "skills/content-command-center/references/quality-gates.md",
+    "skills/content-command-center/references/report-templates.md",
+    "scripts/plan-capacity.mjs",
+    "examples/sample-workspace.json",
+    "examples/sample-capacity-plan.csv",
+    "examples/sample-capacity-plan-team.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "docs/research-dossier.md",
+    "docs/test-plan.md",
+    "docs/test-results.md",
+    "docs/release-report.md",
+    "tests/test-capacity-planner.test.mjs"
+  ],
+  "deliverables": [
+    "skills/content-command-center/SKILL.md",
+    "skills/content-command-center/references/client-workspace.md",
+    "skills/content-command-center/references/brief-intake.md",
+    "skills/content-command-center/references/approval-pipeline.md",
+    "skills/content-command-center/references/capacity-and-pricing.md",
+    "skills/content-command-center/references/quality-gates.md",
+    "skills/content-command-center/references/report-templates.md",
+    "scripts/plan-capacity.mjs",
+    "examples/sample-workspace.json",
+    "examples/sample-capacity-plan.csv",
+    "examples/sample-capacity-plan-team.csv",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-capacity-planner.test.mjs"
+  ],
+  "acceptance": {
+    "deterministic": true,
+    "network_required": false,
+    "tests": "node --test tests/*.test.mjs",
+    "tests_passing": "16/16"
+  }
+}

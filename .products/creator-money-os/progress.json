@@ -1,0 +1,64 @@
+{
+  "productSlug": "creator-money-os",
+  "title": "Creator Money OS — Brand Deal Money, Tax and Payment System for Indian Creators",
+  "version": "0.1.0",
+  "startedAt": "2026-12-07",
+  "currentStage": "release_audit_pending",
+  "stages": {
+    "stage_0_discovery": "completed",
+    "stage_1_research": "completed",
+    "stage_2_strategy": "completed",
+    "stage_3_development": "completed",
+    "stage_4_quality_assurance": "completed",
+    "stage_5_documentation": "completed",
+    "stage_6_store_listing": "completed",
+    "stage_7_packaging": "completed",
+    "stage_8_release_audit": "not_tested"
+  },
+  "evidence": {
+    "stage_1_research": "docs/research-dossier.md — TDS/GST/ASCI rules, creator earnings, deal failure modes, price bands",
+    "stage_2_strategy": "docs/product-specification.md — buyer, jobs, scope, non-goals, pricing, success metric",
+    "stage_3_development": "scripts/quote-deals.mjs + skills/creator-money-os/SKILL.md + six references",
+    "stage_4_quality_assurance": "node --test tests/*.test.mjs — 19/19 passing; see docs/test-results.md",
+    "stage_5_documentation": "docs/product-specification.md, docs/system-architecture.md, docs/tutorial-guide.md, docs/test-plan.md",
+    "stage_6_store_listing": "docs/store-listing.md",
+    "stage_7_packaging": "dist/creator-money-os-0.1.0.zip + docs/package-audit-report.json",
+    "stage_8_release_audit": "validate-product.mjs passed with 0 failures; audit-package.mjs passed. No independent third-party audit and no CA review."
+  },
+  "assumptions": [
+    "The buyer already earns from brand deals; the product does not find brands.",
+    "The buyer's fee, barter value and hours are accurate inputs; the planner cannot verify them.",
+    "One currency (INR) and one financial year per file.",
+    "Tax rules are FY 2026-27 as stated in RULES.version; the buyer confirms the current position with a CA.",
+    "The creator's manager or agency commission is a percentage of the cash fee, not of barter."
+  ],
+  "unresolved": [
+    "Owner approval required for LICENSE.md commercial terms and refund policy.",
+    "No CA review of the tax wording or the 194J simplification; this is the main accuracy risk.",
+    "No public demand test yet (20 free rate-card audits, 5 paid conversions) — see idea.md validation tests.",
+    "No independent release audit; state is READY FOR OWNER APPROVAL at most.",
+    "No GST portal, 26AS, bank or accounting integration."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-07",
+      "decision": "Built the deterministic core as a deal payout and threshold planner, not an invoice PDF generator. The expensive mistakes are arithmetic and thresholds, and those can be tested."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Applied 194J conservatively to every deal once a brand crosses ₹30,000, and documented the simplification. Overstating TDS is safer than understating it for a creator setting money aside."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Modelled 194R separately on barter value, because it has a different threshold and no cash to deduct from."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Carried a dated rules version (2026-27.1) and the Section 393 note on every run, so a law change is visible rather than silently wrong."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Priced usage and exclusivity as separate quote components, because bundled pricing is the largest silent discount in creator deals."
+    }
+  ]
+}

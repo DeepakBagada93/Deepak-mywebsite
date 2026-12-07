@@ -1,0 +1,98 @@
+{
+  "weekOf": "2026-12-01",
+  "targetWeeklyDeepHours": 10,
+  "sleepTargetHours": 7,
+  "days": [
+    {
+      "date": "2026-12-01",
+      "sleepHours": 6.5,
+      "jobHours": 9,
+      "meetingsHours": 3,
+      "commuteHours": 1.5,
+      "familyHours": 2,
+      "choresHours": 1,
+      "screenHours": 3,
+      "deepWorkHours": 0.5,
+      "peakWindow": "morning",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-02",
+      "sleepHours": 6,
+      "jobHours": 9.5,
+      "meetingsHours": 2,
+      "commuteHours": 1.5,
+      "familyHours": 1.5,
+      "choresHours": 0.5,
+      "screenHours": 4,
+      "deepWorkHours": 0,
+      "peakWindow": "morning",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-03",
+      "sleepHours": 6.5,
+      "jobHours": 8.5,
+      "meetingsHours": 4,
+      "commuteHours": 1.5,
+      "familyHours": 2,
+      "choresHours": 1,
+      "screenHours": 2.5,
+      "deepWorkHours": 1,
+      "peakWindow": "night",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-04",
+      "sleepHours": 7,
+      "jobHours": 9,
+      "meetingsHours": 2,
+      "commuteHours": 1.5,
+      "familyHours": 2,
+      "choresHours": 1,
+      "screenHours": 2,
+      "deepWorkHours": 1.5,
+      "peakWindow": "morning",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-05",
+      "sleepHours": 6,
+      "jobHours": 9,
+      "meetingsHours": 3,
+      "commuteHours": 2,
+      "familyHours": 2,
+      "choresHours": 1,
+      "screenHours": 3.5,
+      "deepWorkHours": 0,
+      "peakWindow": "evening",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-06",
+      "sleepHours": 8,
+      "jobHours": 0,
+      "meetingsHours": 0,
+      "commuteHours": 0,
+      "familyHours": 4,
+      "choresHours": 2,
+      "screenHours": 3,
+      "deepWorkHours": 2,
+      "peakWindow": "morning",
+      "restDay": false
+    },
+    {
+      "date": "2026-12-07",
+      "sleepHours": 8,
+      "jobHours": 0,
+      "meetingsHours": 0,
+      "commuteHours": 0,
+      "familyHours": 5,
+      "choresHours": 1,
+      "screenHours": 4,
+      "deepWorkHours": 1,
+      "peakWindow": "evening",
+      "restDay": true
+    }
+  ]
+}

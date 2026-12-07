@@ -1,0 +1,77 @@
+{
+  "name": "repurpose-os",
+  "slug": "repurpose-os",
+  "version": "0.1.0",
+  "title": "Repurpose OS — One Recording, 30 Posts for Indian Creators",
+  "description": "A deterministic transcript planner that selects 8 scored clips and a 24-post schedule, plus a quality-gated LLM skill that rewrites each clip for Instagram, LinkedIn, X, WhatsApp and newsletters in English or Hinglish.",
+  "author": "Deepak Bagada Systems",
+  "category": "ai-os",
+  "platforms": ["Claude", "ChatGPT", "Gemini", "Notion", "Google Sheets", "Excel"],
+  "language": ["English", "Hinglish", "Hindi"],
+  "license": "Commercial — owner approval required",
+  "testCommand": "node --test tests/*.test.mjs",
+  "pricing": {
+    "us": {
+      "solo": 29,
+      "agency": 79,
+      "suite_solo": 99,
+      "suite_agency": 249
+    },
+    "india": {
+      "solo": 499,
+      "agency": 1999,
+      "suite_solo": 2499,
+      "suite_agency": 6999
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "product-manifest.json",
+    "skills/repurpose-os/SKILL.md",
+    "skills/repurpose-os/references/clip-rules.md",
+    "skills/repurpose-os/references/derivative-matrix.md",
+    "skills/repurpose-os/references/platform-grammar.md",
+    "skills/repurpose-os/references/language-notes.md",
+    "skills/repurpose-os/references/quality-gates.md",
+    "scripts/plan-repurpose.mjs",
+    "examples/sample-transcript.json",
+    "examples/sample-repurpose-plan.csv",
+    "examples/sample-repurpose-plan-posts.csv",
+    "examples/sample-rewrites.md",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-plan-repurpose.test.mjs"
+  ],
+  "deliverables": [
+    "skills/repurpose-os/SKILL.md",
+    "skills/repurpose-os/references/clip-rules.md",
+    "skills/repurpose-os/references/derivative-matrix.md",
+    "skills/repurpose-os/references/platform-grammar.md",
+    "skills/repurpose-os/references/language-notes.md",
+    "skills/repurpose-os/references/quality-gates.md",
+    "scripts/plan-repurpose.mjs",
+    "examples/sample-transcript.json",
+    "examples/sample-repurpose-plan.csv",
+    "examples/sample-repurpose-plan-posts.csv",
+    "examples/sample-rewrites.md",
+    "docs/product-specification.md",
+    "docs/system-architecture.md",
+    "docs/tutorial-guide.md",
+    "docs/store-listing.md",
+    "tests/test-plan-repurpose.test.mjs"
+  ],
+  "acceptance": {
+    "max_clips": 8,
+    "posts_per_clip": 3,
+    "clip_seconds": "20-60",
+    "deterministic": true,
+    "network_required": false,
+    "tests": "node --test tests/*.test.mjs",
+    "tests_passing": "15/15"
+  }
+}

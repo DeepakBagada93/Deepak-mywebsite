@@ -1,0 +1,52 @@
+{
+  "productSlug": "content-engine-os",
+  "title": "Content Engine OS — 90-Day Content Operating System for Indian Creators",
+  "version": "0.1.0",
+  "startedAt": "2026-12-06",
+  "currentStage": "release_audit_pending",
+  "stages": {
+    "stage_0_discovery": "completed",
+    "stage_1_research": "completed",
+    "stage_2_strategy": "completed",
+    "stage_3_development": "completed",
+    "stage_4_quality_assurance": "partial",
+    "stage_5_documentation": "completed",
+    "stage_6_store_listing": "completed",
+    "stage_7_packaging": "completed",
+    "stage_8_release_audit": "not_tested"
+  },
+  "evidence": {
+    "stage_1_research": "research/2026-12-06-india-best-digital-product.md (creator economy, price bands, India platform behaviour)",
+    "stage_3_development": "scripts/generate-calendar.mjs + skills/content-engine-os/SKILL.md",
+    "stage_4_quality_assurance": "node --test tests/ — see docs/release-report.md for the exact run",
+    "stage_5_documentation": "docs/product-specification.md, docs/system-architecture.md, docs/tutorial-guide.md",
+    "stage_6_store_listing": "docs/store-listing.md",
+    "stage_7_packaging": "dist/content-engine-os-0.1.0.zip (30 entries, root layout) + FILE-INVENTORY.md; audit-package.mjs: 0 failures",
+    "stage_8_release_audit": "Independent audit not run. validate-product.mjs passed with 0 failures; audit-package.mjs passed."
+  },
+  "assumptions": [
+    "Buyers have Notion or Google Sheets; no paid tools required.",
+    "English + Hinglish covers the first cohort; Hindi/regional copy is produced by the skill.",
+    "The generator is a planning aid, not a scheduler or analytics tool.",
+    "Lunar festival dates must be verified by the buyer; only fixed-date observances are auto-tagged."
+  ],
+  "unresolved": [
+    "Owner approval required for LICENSE.md commercial terms and refund policy.",
+    "No public demand test yet (100 free calendar downloads, 10 replies) — see idea.md validation tests.",
+    "No independent release audit; state is READY FOR OWNER APPROVAL at most."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-06",
+      "decision": "Built the deterministic calendar generator before the skill so the product has verifiable, testable behaviour rather than only prompt instructions."
+    },
+    {
+      "date": "2026-12-06",
+      "decision": "Auto-tag only fixed-date India observances (New Year, Republic Day, Women's Day, FY-end) and require the buyer to verify lunar festivals, to avoid shipping wrong dates."
+    },
+    {
+      "date": "2026-12-06",
+      "decision": "Kept the product dependency-free (Node built-ins only) so the first successful run works offline in under 5 minutes."
+    }
+  ]
+}

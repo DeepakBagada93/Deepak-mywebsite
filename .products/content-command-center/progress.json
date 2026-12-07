@@ -1,0 +1,59 @@
+{
+  "productSlug": "content-command-center",
+  "title": "Content Command Center — Multi-Client Content Operations for Small Indian Agencies",
+  "version": "0.1.0",
+  "startedAt": "2026-12-07",
+  "currentStage": "release_audit_pending",
+  "stages": {
+    "stage_0_discovery": "completed",
+    "stage_1_research": "completed",
+    "stage_2_strategy": "completed",
+    "stage_3_development": "completed",
+    "stage_4_quality_assurance": "completed",
+    "stage_5_documentation": "completed",
+    "stage_6_store_listing": "completed",
+    "stage_7_packaging": "completed",
+    "stage_8_release_audit": "not_tested"
+  },
+  "evidence": {
+    "stage_1_research": "docs/research-dossier.md — Indian agency economics, retainer bands, capacity failure modes, tool gaps",
+    "stage_2_strategy": "docs/product-specification.md — buyer, jobs, scope, non-goals, pricing, success metric",
+    "stage_3_development": "scripts/plan-capacity.mjs + skills/content-command-center/SKILL.md + six references",
+    "stage_4_quality_assurance": "node --test tests/*.test.mjs — 16/16 passing; see docs/test-results.md",
+    "stage_5_documentation": "docs/product-specification.md, docs/system-architecture.md, docs/tutorial-guide.md, docs/test-plan.md",
+    "stage_6_store_listing": "docs/store-listing.md",
+    "stage_7_packaging": "dist/content-command-center-0.1.0.zip + docs/package-audit-report.json",
+    "stage_8_release_audit": "validate-product.mjs passed with 0 failures; audit-package.mjs passed. No independent third-party audit."
+  },
+  "assumptions": [
+    "The buyer already has clients and a retainer model; the product does not find clients.",
+    "Contracted hours are a usable proxy for demand; actuals are tracked elsewhere.",
+    "Retainers are in one currency per workspace (INR by default).",
+    "Approvals happen in WhatsApp or email; the product supplies the log format, not the channel integration.",
+    "A 1–5 person agency is the first buyer; the same system works for an in-house team of similar size."
+  ],
+  "unresolved": [
+    "Owner approval required for LICENSE.md commercial terms and refund policy.",
+    "No public demand test yet (20 free capacity audits, 5 paid conversions) — see idea.md validation tests.",
+    "No independent release audit; state is READY FOR OWNER APPROVAL at most.",
+    "No integration with schedulers, analytics or accounting; buyers copy CSVs manually."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-07",
+      "decision": "Built the deterministic core as a capacity and margin planner, not a content generator. The buyer's pain is operational and measurable; a generator would duplicate Content Engine OS."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Excluded paused clients from demand and revenue but kept them in the client table, so the agency can see what restarting would cost."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Flagged concentration above 40% of active revenue, because single-client dependency is the most common small-agency failure and it is invisible in a utilisation-only view."
+    },
+    {
+      "date": "2026-12-07",
+      "decision": "Kept the product dependency-free (Node built-ins only) so the first run works offline in under three minutes."
+    }
+  ]
+}

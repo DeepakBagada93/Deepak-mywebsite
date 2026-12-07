@@ -137,4 +137,28 @@ return [
         'title' => 'AI Invoice Recon Sentinel: Automated Bookkeeper n8n | Deepak',
         'description' => 'Autonomous financial automation system powered by n8n and Vision OCR. Parses B2B invoices, validates GST/tax compliance, and matches bank transactions.',
     ],
+    'creator-os-suite' => [
+        'title' => 'Creator OS Suite: 5 AI Systems for Creators 2026 | Deepak',
+        'description' => 'All 5 Creator OS toolkits in one bundle: Deep Work, Repurpose, Content Engine, Creator Money & Command Center. Save 46% in India (UPI) & Global USD.',
+    ],
+    'deep-work-os' => [
+        'title' => 'Deep Work OS: 2 Focused Hours Daily System 2026 | Deepak',
+        'description' => 'Claim 2 focused hours a day alongside a 9-to-7 job. Deterministic Node.js week auditor, WhatsApp hygiene & 6-reference focus pack. ₹299 / $15 instant.',
+    ],
+    'repurpose-os' => [
+        'title' => 'Repurpose OS: 1 Recording to 24+ Native Posts 2026 | Deepak',
+        'description' => 'Turn one podcast or video transcript into 8 scored clips and a 24-post schedule across Instagram, LinkedIn, X & WhatsApp in English or Hinglish. ₹499.',
+    ],
+    'content-engine-os' => [
+        'title' => 'Content Engine OS: 90-Day Creator Calendar System | Deepak',
+        'description' => 'Generate a deterministic 90-day content calendar with India seasonal overlays, 60 proven hooks, and quality-gated scripts for creators & founders. ₹799.',
+    ],
+    'creator-money-os' => [
+        'title' => 'Creator Money OS: Brand Deal GST, TDS & Quotes | Deepak',
+        'description' => 'Quote brand deals in components, draft GST invoices, compute TDS 194J/194R, check ₹20L thresholds & chase late payments. Built for Indian creators.',
+    ],
+    'content-command-center' => [
+        'title' => 'Content Command Center: Agency Ops & Margin OS | Deepak',
+        'description' => 'Run 5-20 retainer clients without chaos: deterministic capacity & margin planner, scoped briefs, timestamped approvals & monthly reports. ₹1,999 / $79.',
+    ],
 ];

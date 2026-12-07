@@ -1,0 +1,8 @@
+"date","weekday","awake_hours","committed_hours","screen_hours","free_hours","deep_hours","utilisation_pct","fragmentation","peak_window","flags"
+"2026-12-01","Tue","17.5","13.5","3","1","0.5","50","42","morning",""
+"2026-12-02","Wed","18","13","4","1","0","0","44","morning","sleep 6h; screen 4h"
+"2026-12-03","Thu","17.5","13","2.5","2","1","50","44","night","meeting-heavy"
+"2026-12-04","Fri","17","13.5","2","1.5","1.5","100","28","morning",""
+"2026-12-05","Sat","18","14","3.5","0.5","0","0","46","evening","sleep 6h; screen 3.5h"
+"2026-12-06","Sun","16","6","3","7","2","28.6","25","morning",""
+"2026-12-07","Mon","16","6","4","6","1","16.7","33","evening","screen 4h; rest day"

@@ -1,0 +1,11 @@
+{
+  "product": "/Users/deepakbagada/saasnext project/deepak-skills/products/december/content-command-center",
+  "checkedAt": "2026-12-07T17:08:32.550Z",
+  "passed": [
+    "content-command-center-0.1.0.zip has 33 safe entries"
+  ],
+  "failures": [],
+  "manualReview": [
+    "Archive functionality and owner approval require manual review."
+  ]
+}

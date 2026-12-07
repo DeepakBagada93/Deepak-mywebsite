@@ -1,0 +1,7 @@
+client,owner,status,retainer,hours,revenue_per_hour,share_pct,deliverables,payment_days,platforms,flags
+"Kaya Skincare","Priya","active","150000","78","1923","41.1","16","30","Instagram Reels + LinkedIn","concentration 41.1%"
+"Brew & Co","Arjun","active","60000","62","968","16.4","12","45","Instagram Reels",""
+"Nivaan Realty","Priya","active","75000","70","1071","20.5","10","60","Instagram Reels + YouTube Shorts","payment risk net 60"
+"Loom & Loom","Meera","active","45000","55","818","12.3","8","30","LinkedIn","below floor ₹900/h"
+"Tula Tea","Meera","active","35000","50","700","9.6","8","15","Instagram Reels + WhatsApp","below floor ₹900/h"
+"Sable Studio","","paused","50000","24","2083","0","6","90","Instagram Reels","paused"

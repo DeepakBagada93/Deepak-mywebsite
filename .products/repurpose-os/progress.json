@@ -1,0 +1,57 @@
+{
+  "productSlug": "repurpose-os",
+  "title": "Repurpose OS — One Recording, 30 Posts for Indian Creators",
+  "version": "0.1.0",
+  "startedAt": "2026-12-06",
+  "currentStage": "release_audit_pending",
+  "stages": {
+    "stage_0_discovery": "completed",
+    "stage_1_research": "completed",
+    "stage_2_strategy": "completed",
+    "stage_3_development": "completed",
+    "stage_4_quality_assurance": "partial",
+    "stage_5_documentation": "completed",
+    "stage_6_store_listing": "completed",
+    "stage_7_packaging": "completed",
+    "stage_8_release_audit": "not_tested"
+  },
+  "evidence": {
+    "stage_1_research": "docs/research-dossier.md + research/2026-12-06-india-best-digital-product.md (₹1,000–₹3,500 edits, ₹7,999 sprint, ₹30k–₹80k retainers)",
+    "stage_3_development": "scripts/plan-repurpose.mjs + skills/repurpose-os/SKILL.md + 5 reference files",
+    "stage_4_quality_assurance": "node --test tests/*.test.mjs — 15/15 pass; see docs/test-results.md",
+    "stage_5_documentation": "docs/product-specification.md, docs/system-architecture.md, docs/tutorial-guide.md, examples/sample-rewrites.md",
+    "stage_6_store_listing": "docs/store-listing.md",
+    "stage_7_packaging": "dist/repurpose-os-0.1.0.zip + FILE-INVENTORY.md; audit-package.mjs 0 failures",
+    "stage_8_release_audit": "Independent audit not run; validate-product.mjs and audit-package.mjs passed"
+  },
+  "assumptions": [
+    "Buyers can produce a timestamped transcript from YouTube, Whisper, Descript or their podcast host.",
+    "The planner's lexical score is a shortlist; buyers or the skill review all 8 clips.",
+    "English + Hinglish covers the first cohort; other Indic languages are handled by the skill.",
+    "Buyers cut video elsewhere; this product plans and writes, it does not edit."
+  ],
+  "unresolved": [
+    "Owner approval required for LICENSE.md commercial terms, tier limits and refund policy.",
+    "No skill evaluation on 10 real transcripts; the rewrite layer is unproven.",
+    "No demand test (100 free runs, 25 paid sales) — see docs/product-specification.md §8.",
+    "No independent release audit; state is READY FOR OWNER APPROVAL at most."
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-06",
+      "decision": "Built the deterministic clip planner before the skill so the product has testable behaviour, not only prompt instructions."
+    },
+    {
+      "date": "2026-12-06",
+      "decision": "Kept the scorer lexical and dependency-free rather than calling an LLM, so the first run works offline in under a minute and is reproducible."
+    },
+    {
+      "date": "2026-12-06",
+      "decision": "Limited output to 8 clips and 24 posts (3 platforms × 8) to avoid the '30 weak clips' failure mode; the derivative matrix still maps a clip to 8 assets."
+    },
+    {
+      "date": "2026-12-06",
+      "decision": "Added a rights/privacy gate because repurposing client or guest recordings is the highest-risk failure for an Indian agency buyer."
+    }
+  ]
+}
