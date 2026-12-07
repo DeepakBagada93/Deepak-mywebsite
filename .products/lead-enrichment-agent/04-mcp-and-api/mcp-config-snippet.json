@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "lead-enrichment-agent": {
+      "command": "node",
+      "args": ["/ABS/PATH/TO/lead-enrichment-agent/04-mcp-and-api/mcp-server.mjs"],
+      "env": {
+        "DRY_RUN": "true",
+        "OPENAI_API_KEY": ""
+      }
+    }
+  }
+}

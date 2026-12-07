@@ -1,0 +1,14 @@
+{
+  "name": "lead-enrichment-agent",
+  "version": "1.0.0",
+  "description": "B2B Inbound Lead Enrichment & ICP Scorer Agent (Zero-dependency Node.js 18+)",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs --serve",
+    "test:sample": "node src/index.mjs --email maya@stripe.com --name \"Maya Lin\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

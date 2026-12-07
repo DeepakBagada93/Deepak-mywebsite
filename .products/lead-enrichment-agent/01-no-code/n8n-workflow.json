@@ -1,0 +1,149 @@
+{
+  "name": "B2B Inbound Lead Enrichment & ICP Scorer Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "enrich-lead",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook: Inbound Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst email = (body.email || '').trim().toLowerCase();\nconst domain = (body.company_domain || email.split('@')[1] || '').trim();\nconst freeDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];\nconst isFreeEmail = freeDomains.includes(domain);\nconst dryRun = body.dry_run !== false;\nreturn [{ json: { email, name: body.name || '', domain, isFreeEmail, source: body.source || 'web_form', dry_run: dryRun } }];"
+      },
+      "id": "node-normalize",
+      "name": "Code: Extract Domain & Guard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.isFreeEmail }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "id": "node-if-corp",
+      "name": "IF: Corporate Domain?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://{{ $json.domain }}",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "node-fetch-site",
+      "name": "HTTP: Fetch Company Homepage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [900, 220],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a B2B Revenue Operations Lead Enrichment Analyst. Return valid JSON with keys: company_name, industry, estimated_size, summary, icp_score (0-100), tier (A|B|C), personalized_opener, human_approval_required (boolean)."
+            },
+            {
+              "role": "user",
+              "content": "=Lead: {{ $('Code: Extract Domain & Guard').item.json.name }} ({{ $('Code: Extract Domain & Guard').item.json.email }})\nDomain: {{ $('Code: Extract Domain & Guard').item.json.domain }}\nHomepage snippet: {{ ($json.data || '').slice(0, 2500) }}"
+            }
+          ]
+        },
+        "jsonOutput": true
+      },
+      "id": "node-openai",
+      "name": "OpenAI: Enrich & Score ICP",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1140, 220]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $('Code: Extract Domain & Guard').item.json.dry_run }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "id": "node-dryrun-gate",
+      "name": "IF: Live Mode (Not Dry Run)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1380, 220]
+    },
+    {
+      "parameters": {
+        "channel": "#vip-leads",
+        "text": "=New Enriched Lead: {{ $('Code: Extract Domain & Guard').item.json.email }} | Score: {{ $json.icp_score }} (Tier {{ $json.tier }}) | Opener: {{ $json.personalized_opener }}"
+      },
+      "id": "node-slack",
+      "name": "Slack: Notify Sales Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [1620, 140]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { status: 'dry_run_complete', lead: $('Code: Extract Domain & Guard').item.json, enrichment: $input.first().json, human_approval_required: true } }];"
+      },
+      "id": "node-dryrun-out",
+      "name": "Code: Dry Run Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1620, 320]
+    }
+  ],
+  "connections": {
+    "Webhook: Inbound Lead": {
+      "main": [[{ "node": "Code: Extract Domain & Guard", "type": "main", "index": 0 }]]
+    },
+    "Code: Extract Domain & Guard": {
+      "main": [[{ "node": "IF: Corporate Domain?", "type": "main", "index": 0 }]]
+    },
+    "IF: Corporate Domain?": {
+      "main": [
+        [{ "node": "HTTP: Fetch Company Homepage", "type": "main", "index": 0 }],
+        [{ "node": "Code: Dry Run Output", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Fetch Company Homepage": {
+      "main": [[{ "node": "OpenAI: Enrich & Score ICP", "type": "main", "index": 0 }]]
+    },
+    "OpenAI: Enrich & Score ICP": {
+      "main": [[{ "node": "IF: Live Mode (Not Dry Run)?", "type": "main", "index": 0 }]]
+    },
+    "IF: Live Mode (Not Dry Run)?": {
+      "main": [
+        [{ "node": "Slack: Notify Sales Team", "type": "main", "index": 0 }],
+        [{ "node": "Code: Dry Run Output", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

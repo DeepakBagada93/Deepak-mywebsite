@@ -161,4 +161,8 @@ return [
         'title' => 'Content Command Center: Agency Ops & Margin OS | Deepak',
         'description' => 'Run 5-20 retainer clients without chaos: deterministic capacity & margin planner, scoped briefs, timestamped approvals & monthly reports. ₹1,999 / $79.',
     ],
+    'lead-enrichment-agent' => [
+        'title' => 'AI Lead Enrichment & ICP Scorer Agent | Deepak Bagada',
+        'description' => 'Enrich inbound leads in <10s, score ICP fit 0-100 & route Tier-A buyers to Slack & CRM. Ships for n8n, Make, Node.js, Claude Code, Cursor & MCP. ₹2,499.',
+    ],
 ];

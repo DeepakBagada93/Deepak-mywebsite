@@ -1,0 +1,44 @@
+[
+  {
+    "name": "B2B Inbound Lead Enrichment & ICP Scorer Agent",
+    "buyer": "B2B SaaS Founders, Marketing Agencies, Sales Teams",
+    "pain": "Sales reps waste 6+ hrs/week researching signups manually and miss high-ticket enterprise leads",
+    "priceUsd": 129,
+    "scores": {
+      "painUrgency": 9,
+      "measurableRoi": 9,
+      "willingnessToPay": 9,
+      "multiPlatformFit": 9,
+      "setupSimplicity": 8,
+      "marketDifferentiation": 8
+    }
+  },
+  {
+    "name": "Cold Outbound Waterfall Enricher & Icebreaker Agent",
+    "buyer": "Lead Gen Agencies & SDR Teams",
+    "pain": "Single enrichment tools miss 35%+ of emails and generic templates get 0.5% reply rates",
+    "priceUsd": 149,
+    "scores": {
+      "painUrgency": 8,
+      "measurableRoi": 8,
+      "willingnessToPay": 8,
+      "multiPlatformFit": 9,
+      "setupSimplicity": 7,
+      "marketDifferentiation": 7
+    }
+  },
+  {
+    "name": "Webinar & Event Attendee Enricher + VIP Router",
+    "buyer": "B2B Event Marketers & Coaches",
+    "pain": "Hundreds of CSV registrants sit unworked because no one knows which attendees are decision-makers",
+    "priceUsd": 99,
+    "scores": {
+      "painUrgency": 7,
+      "measurableRoi": 8,
+      "willingnessToPay": 7,
+      "multiPlatformFit": 8,
+      "setupSimplicity": 9,
+      "marketDifferentiation": 7
+    }
+  }
+]
