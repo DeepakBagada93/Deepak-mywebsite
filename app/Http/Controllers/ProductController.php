@@ -16,9 +16,24 @@ class ProductController extends Controller
         $categories = $products->groupBy('category');
 
         $activeCategory = $request->query('category');
-        $filtered = $activeCategory
-            ? $products->where('category_slug', $activeCategory)->values()
-            : $products;
+        $filtered = ($activeCategory
+            ? $products->where('category_slug', $activeCategory)
+            : $products)
+            ->sort(static function (array $a, array $b): int {
+                $aNew = str_starts_with((string) ($a['badge'] ?? ''), 'New') ? 0 : 1;
+                $bNew = str_starts_with((string) ($b['badge'] ?? ''), 'New') ? 0 : 1;
+                if ($aNew !== $bNew) {
+                    return $aNew <=> $bNew;
+                }
+                $aFeat = ! empty($a['is_featured']) ? 0 : 1;
+                $bFeat = ! empty($b['is_featured']) ? 0 : 1;
+                if ($aFeat !== $bFeat) {
+                    return $aFeat <=> $bFeat;
+                }
+
+                return ((int) ($a['sort_order'] ?? 999)) <=> ((int) ($b['sort_order'] ?? 999));
+            })
+            ->values();
 
         $featured = $products->where('is_featured', true)->sortBy('sort_order')->values();
         $paid = $products->where('is_free', false);
