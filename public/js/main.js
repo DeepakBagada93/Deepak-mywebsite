@@ -15,274 +15,259 @@
         document.documentElement.classList.remove("no-scroll");
         document.body.classList.remove("no-scroll");
     };
-    const refreshScrollTriggers = () => {
-        if (!window.ScrollTrigger) return;
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                ScrollTrigger.refresh();
-            });
-        });
-    };
-
-    if (!window.gsap || prefersReduced) {
-        unlockScroll();
-        const preloader = document.getElementById("preloader");
-        if (preloader) {
-            preloader.classList.add("is-hidden");
-            preloader.style.display = "none";
-        }
-        return;
-    }
-
-    document.documentElement.classList.add("js");
-    const { gsap } = window;
-    if (window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-    } else {
-        gsap.set("[data-reveal]", { opacity: 1, y: 0 });
-    }
-
     const $ = (sel, ctx) => (ctx || document).querySelector(sel);
     const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
+    /* ---------- Ensure scroll is always unlocked & preloader hidden ---------- */
+    unlockScroll();
     const preloaderEl = $("#preloader");
-    const heroTitle = $(".hero__title");
-    const isHomePageWithPreloader = !!preloaderEl && !!heroTitle;
-    let skipIntro = false;
-    try {
-        const isBot = /Chrome-Lighthouse|Googlebot|Lighthouse|Speed Insights/i.test(navigator.userAgent);
-        const isSlowNet = navigator.connection && (navigator.connection.saveData || navigator.connection.effectiveType === "slow-2g" || navigator.connection.effectiveType === "2g");
-        skipIntro = (isHomePageWithPreloader && sessionStorage.getItem("db_intro_seen") === "1") || isBot || isSlowNet;
-    } catch (e) {}
-
-    /* ---------- Ensure scroll is always unlocked on non-homepage / reload ---------- */
-    if (!isHomePageWithPreloader || skipIntro) {
-        unlockScroll();
-        if (preloaderEl) {
-            preloaderEl.classList.add("is-hidden");
-            preloaderEl.style.display = "none";
-        }
+    if (preloaderEl) {
+        preloaderEl.classList.add("is-hidden");
+        preloaderEl.style.display = "none";
     }
 
-    /* ---------- Split headline words (atomic replace to prevent layout shift) ---------- */
-    $$(".split-lines").forEach((el) => {
-        if (el.dataset.splitDone) return;
-        el.dataset.splitDone = "1";
-        const text = el.textContent.trim();
-        const words = text.split(/\s+/);
-        el.setAttribute("aria-label", text);
-        const frag = document.createDocumentFragment();
-        words.forEach((w, idx) => {
-            const word = document.createElement("span");
-            word.className = "word";
-            const inner = document.createElement("span");
-            inner.className = "word-inner";
-            inner.textContent = w;
-            word.appendChild(inner);
-            frag.appendChild(word);
-            if (idx < words.length - 1) {
-                frag.appendChild(document.createTextNode(" "));
-            }
+    /* ---------- GSAP Choreography, Scroll Reveals, Store Motion & Counters ---------- */
+    const revealEls = $$("[data-reveal]");
+    const skillLines = $$(".skill__line span");
+    const countEls = $$("[data-count]");
+    const hasGSAP = typeof window.gsap !== "undefined";
+
+    if (hasGSAP) {
+        if (typeof window.ScrollTrigger !== "undefined") gsap.registerPlugin(window.ScrollTrigger);
+        if (typeof window.Flip !== "undefined") gsap.registerPlugin(window.Flip);
+        if (typeof window.ScrollToPlugin !== "undefined") gsap.registerPlugin(window.ScrollToPlugin);
+    }
+
+    if (prefersReduced || !hasGSAP) {
+        revealEls.forEach((el) => {
+            el.style.opacity = "1";
+            el.style.transform = "none";
         });
-        if (typeof el.replaceChildren === "function") {
-            el.replaceChildren(frag);
-        } else {
-            el.innerHTML = "";
-            el.appendChild(frag);
-        }
-    });
-
-    if (isHomePageWithPreloader && !skipIntro) {
-        /* ---------- Preloader counter ---------- */
-        const counter = { v: 0 };
-        const countEl = $("#preloader-count");
-        const fillEl = $("#preloader-fill");
-
-        lockScroll();
-        // prevent scroll bleed / touchmove while locked (iOS)
-        const preventTouch = (e) => e.preventDefault();
-        document.addEventListener("touchmove", preventTouch, { passive: false });
-
-        // Failsafe: only fires if intro somehow stalls — keep until intro truly ends
-        const unlockFailsafe = setTimeout(() => {
-            unlockScroll();
-            document.removeEventListener("touchmove", preventTouch);
-            if (preloaderEl) {
-                preloaderEl.classList.add("is-hidden");
-                preloaderEl.style.display = "none";
-            }
-            refreshScrollTriggers();
-        }, 5000);
-
-        gsap.to(counter, {
-            v: 100,
-            duration: 0.9,
-            ease: "power2.inOut",
-            onUpdate: () => {
-                if (countEl) countEl.textContent = String(Math.round(counter.v)).padStart(3, "0");
-                if (fillEl) fillEl.style.width = counter.v + "%";
-            },
+        skillLines.forEach((line) => {
+            line.style.width = line.style.getPropertyValue("--level").trim();
         });
-
-        /* ---------- Hero Intro Timeline ---------- */
-        gsap.set(".masthead", { yPercent: -100, opacity: 0 });
-        gsap.set(".hero__title .word-inner", { yPercent: 110, rotate: 1 });
-        gsap.set([".hero__kicker", ".hero__roles", ".hero__lede", ".hero__cta", ".hero__figure", ".hero__scroll"], { opacity: 0 });
-        gsap.set(".hero__rule", { scaleX: 0 });
-
-        const intro = gsap.timeline({
-            delay: 0.75,
-            onComplete: () => {
-                try { sessionStorage.setItem("db_intro_seen", "1"); } catch (e) {}
-                clearTimeout(unlockFailsafe);
-                document.removeEventListener("touchmove", preventTouch);
-                if (preloaderEl) {
-                    preloaderEl.classList.add("is-hidden");
-                    preloaderEl.style.display = "none";
-                }
-                unlockScroll();
-                // Force layout settle then refresh all ScrollTriggers — eliminates post-preloader "tuck"
-                refreshScrollTriggers();
-                // extra refresh after hero stagger settles
-                setTimeout(refreshScrollTriggers, 280);
-            }
+        countEls.forEach((el) => {
+            el.textContent = el.dataset.count || "0";
         });
-
-        intro
-            .to(preloaderEl, { opacity: 0, duration: 0.4, ease: "power2.inOut" })
-            .add(() => {
-                // hide preloader visually but KEEP scroll locked until timeline fully completes
-                if (preloaderEl) {
-                    preloaderEl.classList.add("is-hidden");
-                    preloaderEl.style.display = "none";
-                }
-            })
-            .to(".masthead", { yPercent: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, "-=0.2")
-            .to(".hero__kicker", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, "-=0.3")
-            .to(
-                heroTitle.querySelectorAll(".word-inner"),
-                { yPercent: 0, rotate: 0, duration: 0.9, ease: "power4.out", stagger: 0.06 },
-                "-=0.3"
-            )
-            .to(".hero__roles", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, "-=0.5")
-            .to(".hero__rule", { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, "-=0.4")
-            .to(".hero__lede", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.4")
-            .to(".hero__cta", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.4")
-            .to(".hero__figure", { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, "-=0.7")
-            .to(".hero__scroll", { opacity: 1, duration: 0.5 }, "-=0.3");
-
     } else {
-        /* ---------- Smooth Subpage Entrance ---------- */
-        if (skipIntro && preloaderEl) {
-            preloaderEl.classList.add("is-hidden");
-            preloaderEl.style.display = "none";
-        }
-        unlockScroll();
-        if (!skipIntro) {
-            gsap.set(".masthead", { yPercent: -100, opacity: 0 });
-            gsap.to(".masthead", { yPercent: 0, opacity: 1, duration: 0.5, ease: "power2.out" });
-            gsap.fromTo("main", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", delay: 0.08 });
-        }
-    }
+        document.documentElement.classList.add("js");
 
-    /* ---------- Silky Smooth Scroll Reveals ---------- */
-    if (window.ScrollTrigger) {
-        const reveals = $$("[data-reveal]").filter((el) => !el.closest(".hero, .masthead"));
-        reveals.forEach((el) => {
-            gsap.fromTo(
-                el,
-                { opacity: 0, y: 24 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
+        /* 1. Top Editorial Scroll Progress Bar */
+        if (typeof window.ScrollTrigger !== "undefined") {
+            const progressBar = document.createElement("div");
+            progressBar.className = "ep-scroll-progress";
+            progressBar.setAttribute("aria-hidden", "true");
+            document.body.appendChild(progressBar);
+            gsap.to(progressBar, {
+                scaleX: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.25,
+                },
+            });
+        }
+
+        /* 2. Homepage Hero Entrance Choreography */
+        const heroSection = $(".ep-hero");
+        if (heroSection) {
+            const heroTl = gsap.timeline({ defaults: { ease: "power3.out", duration: 0.75 } });
+            const heroEyebrow = $(".ep-eyebrow", heroSection);
+            const heroTitle = $(".ep-hero__title", heroSection);
+            const heroLede = $(".ep-hero__lede", heroSection);
+            const heroActions = $$(".ep-hero__actions > *", heroSection);
+            const heroMetrics = $$(".ep-hero__metrics > div", heroSection);
+            const portraitCard = $(".ep-portrait-card", heroSection);
+
+            if (heroEyebrow) heroTl.from(heroEyebrow, { y: 16, opacity: 0, duration: 0.55 });
+            if (heroTitle) heroTl.from(heroTitle, { y: 28, opacity: 0, duration: 0.8 }, "-=0.35");
+            if (heroLede) heroTl.from(heroLede, { y: 20, opacity: 0, duration: 0.65 }, "-=0.5");
+            if (heroActions.length) heroTl.from(heroActions, { y: 16, opacity: 0, stagger: 0.08, duration: 0.55 }, "-=0.45");
+            if (heroMetrics.length) heroTl.from(heroMetrics, { y: 18, opacity: 0, stagger: 0.08, duration: 0.55 }, "-=0.4");
+            if (portraitCard) heroTl.from(portraitCard, { y: 28, scale: 0.96, opacity: 0, duration: 0.85 }, 0.15);
+
+            // Subtle 3D cursor tilt on desktop portrait card
+            if (portraitCard && window.matchMedia("(pointer: fine)").matches) {
+                const rotX = gsap.quickTo(portraitCard, "rotateX", { duration: 0.45, ease: "power2.out" });
+                const rotY = gsap.quickTo(portraitCard, "rotateY", { duration: 0.45, ease: "power2.out" });
+                gsap.set(portraitCard, { transformPerspective: 900, transformStyle: "preserve-3d" });
+
+                portraitCard.addEventListener("mousemove", (e) => {
+                    const rect = portraitCard.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    rotY(nx * 6);
+                    rotX(-ny * 6);
+                });
+                portraitCard.addEventListener("mouseleave", () => {
+                    rotX(0);
+                    rotY(0);
+                });
+            }
+        }
+
+        /* 3. Dual-Funnel Cards */
+        const funnelCards = $$(".ep-funnel-card");
+        if (funnelCards.length && typeof window.ScrollTrigger !== "undefined") {
+            gsap.from(funnelCards, {
+                y: 28,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.12,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: ".ep-funnel-grid",
+                    start: "top 86%",
+                    once: true,
+                },
+            });
+        }
+
+        /* 4. Storefront Header & Flagship Spotlight */
+        const storeSection = $("#store");
+        if (storeSection) {
+            const storeHeadItems = $$(".ep-section-head > div > *", storeSection);
+            const spotlight = $(".ep-spotlight", storeSection);
+            const filterBar = $("#store-filter-bar", storeSection);
+            const storeTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            if (storeHeadItems.length) {
+                storeTl.from(storeHeadItems, { y: 20, opacity: 0, stagger: 0.08, duration: 0.65 });
+            }
+            if (spotlight) {
+                storeTl.from(spotlight, { y: 26, scale: 0.985, opacity: 0, duration: 0.75 }, "-=0.35");
+            }
+            if (filterBar) {
+                storeTl.from(filterBar, { y: 14, opacity: 0, duration: 0.5 }, "-=0.4");
+            }
+        }
+
+        /* 5. Product Detail Page Entrance */
+        const storeDetail = $(".store-detail");
+        if (storeDetail) {
+            const detailTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            const headEls = $$(".store-detail__crumb, .store-detail__head > *", storeDetail);
+            const heroVisual = $(".store-detail__hero-visual", storeDetail);
+            const buyBox = $(".store-buybox", storeDetail);
+
+            if (headEls.length) detailTl.from(headEls, { y: 18, opacity: 0, stagger: 0.06, duration: 0.6 });
+            if (heroVisual) detailTl.from(heroVisual, { y: 24, scale: 0.98, opacity: 0, duration: 0.75 }, "-=0.35");
+            if (buyBox) detailTl.from(buyBox, { y: 24, opacity: 0, duration: 0.7 }, 0.2);
+        }
+
+        /* 6. Interactive Radial Spotlight on Product Cards & Flagship Bundle */
+        if (window.matchMedia("(pointer: fine)").matches) {
+            $$(".ep-product-card, .ep-spotlight").forEach((card) => {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        /* 7. Product Grid Staggered Scroll Reveals */
+        if (typeof window.ScrollTrigger !== "undefined") {
+            const productCards = $$(".ep-product-grid .ep-product-card");
+            if (productCards.length) {
+                gsap.set(productCards, { y: 26, opacity: 0 });
+                ScrollTrigger.batch(productCards, {
+                    start: "top 88%",
+                    once: true,
+                    onEnter: (batch) => {
+                        gsap.to(batch, {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.65,
+                            stagger: 0.07,
+                            ease: "power3.out",
+                            clearProps: "transform",
+                        });
+                    },
+                });
+            }
+
+            /* 8. Section Rules Draw-In */
+            $$(".section__rule").forEach((rule) => {
+                gsap.from(rule, {
+                    scaleX: 0,
+                    transformOrigin: "left center",
+                    duration: 0.85,
+                    ease: "power3.inOut",
+                    scrollTrigger: {
+                        trigger: rule,
+                        start: "top 90%",
+                        once: true,
+                    },
+                });
+            });
+
+            /* 9. Editorial [data-reveal] Batching */
+            const scrollRevealEls = revealEls.filter((el) => !el.closest(".hero, .ep-hero, .masthead, .store-detail__hero-visual"));
+            revealEls.forEach((el) => {
+                if (el.closest(".hero, .ep-hero, .masthead")) {
+                    el.style.opacity = "1";
+                }
+            });
+            if (scrollRevealEls.length) {
+                gsap.set(scrollRevealEls, { y: 24, opacity: 0 });
+                ScrollTrigger.batch(scrollRevealEls, {
+                    start: "top 88%",
+                    once: true,
+                    onEnter: (batch) => {
+                        gsap.to(batch, {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.65,
+                            stagger: 0.08,
+                            ease: "power3.out",
+                            clearProps: "transform",
+                        });
+                    },
+                });
+            }
+
+            /* 10. Skill Progress Bars */
+            skillLines.forEach((line) => {
+                const targetWidth = line.style.getPropertyValue("--level").trim();
+                gsap.fromTo(
+                    line,
+                    { width: "0%" },
+                    {
+                        width: targetWidth,
+                        duration: 1.05,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: line,
+                            start: "top 90%",
+                            once: true,
+                        },
+                    }
+                );
+            });
+
+            /* 11. Stat Counters */
+            countEls.forEach((el) => {
+                const target = parseInt(el.dataset.count, 10) || 0;
+                const counter = { val: 0 };
+                gsap.to(counter, {
+                    val: target,
+                    duration: 1.35,
                     ease: "power2.out",
-                    delay: parseFloat(el.dataset.delay || 0),
                     scrollTrigger: {
                         trigger: el,
                         start: "top 88%",
-                        toggleActions: "play none none none",
-                        once: true
+                        once: true,
                     },
-                }
-            );
-        });
-
-        /* ---------- Split-line titles (below the fold) ---------- */
-        $$(".split-lines")
-            .filter((el) => !el.closest(".hero"))
-            .forEach((el) => {
-                const words = el.querySelectorAll(".word-inner");
-                if (words.length > 0) {
-                    gsap.fromTo(
-                        words,
-                        { yPercent: 110 },
-                        {
-                            yPercent: 0,
-                            duration: 0.8,
-                            ease: "power3.out",
-                            stagger: 0.05,
-                            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-                        }
-                    );
-                }
+                    onUpdate: () => {
+                        el.textContent = String(Math.round(counter.val));
+                    },
+                });
             });
-
-        /* ---------- Skill progress lines ---------- */
-        $$(".skill__line span").forEach((line) => {
-            const level = line.style.getPropertyValue("--level").trim();
-            gsap.to(line, {
-                width: level,
-                duration: 1.1,
-                ease: "power2.out",
-                scrollTrigger: { trigger: line, start: "top 92%", once: true },
-            });
-        });
-
-        /* ---------- Animated stat counters ---------- */
-        $$("[data-count]").forEach((el) => {
-            const target = parseInt(el.dataset.count, 10) || 0;
-            const obj = { val: 0 };
-            gsap.to(obj, {
-                val: target,
-                duration: 1.4,
-                ease: "power2.out",
-                scrollTrigger: { trigger: el, start: "top 92%", once: true },
-                onUpdate: () => {
-                    el.textContent = Math.round(obj.val);
-                },
-            });
-        });
-
-        /* ---------- Hero video scroll shrink ---------- */
-        const heroVideo = $(".hero__video-el");
-        if (heroVideo && $("#top")) {
-            gsap.fromTo(
-                heroVideo,
-                { scale: 1, yPercent: 0, opacity: 1 },
-                {
-                    scale: 0.92,
-                    yPercent: 12,
-                    opacity: 0.5,
-                    ease: "none",
-                    scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.5 },
-                }
-            );
         }
-
-        /* ---------- Parallax on figures ---------- */
-        $$("[data-parallax]").forEach((el) => {
-            const amt = parseFloat(el.dataset.parallax) || 0.03;
-            gsap.fromTo(
-                el,
-                { yPercent: amt * 30 },
-                {
-                    yPercent: amt * -30,
-                    ease: "none",
-                    scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 },
-                }
-            );
-        });
     }
 
     /* ---------- Navbar Sticky Glassmorphism Shadow on Scroll ---------- */
@@ -327,7 +312,6 @@
                     }
                 }, 300);
             }
-            if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
         };
         burger.addEventListener("click", () => toggleMenu());
         if (mmenuClose) {
@@ -679,24 +663,116 @@
         });
     }
 
-    /* ---------- Magnetic buttons (Desktop) ---------- */
-    if (window.matchMedia("(pointer: fine)").matches) {
-        $$(".btn").forEach((btn) => {
-            const xTo = gsap.quickTo(btn, "x", { duration: 0.25, ease: "power2.out" });
-            const yTo = gsap.quickTo(btn, "y", { duration: 0.25, ease: "power2.out" });
+    /* ---------- Desktop Resources Dropdown (Library, Blueprints, Repos, Stack) ---------- */
+    const resourcesTrigger = $("#resources-trigger");
+    const resourcesPopover = $("#resources-popover");
+    const resourcesNavItem = $("#resources-nav-item");
+
+    if (resourcesTrigger && resourcesPopover) {
+        const openResources = () => {
+            if (window.innerWidth <= 1024) return;
+            if (toolsPopover && toolsPopover.classList.contains("is-active")) {
+                toolsPopover.classList.remove("is-active");
+                if (toolsTrigger) {
+                    toolsTrigger.classList.remove("is-active");
+                    toolsTrigger.setAttribute("aria-expanded", "false");
+                }
+            }
+            resourcesPopover.classList.add("is-active");
+            resourcesTrigger.classList.add("is-active");
+            resourcesTrigger.setAttribute("aria-expanded", "true");
+        };
+
+        const closeResources = () => {
+            resourcesPopover.classList.remove("is-active");
+            resourcesTrigger.classList.remove("is-active");
+            resourcesTrigger.setAttribute("aria-expanded", "false");
+        };
+
+        resourcesTrigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (resourcesPopover.classList.contains("is-active")) {
+                closeResources();
+            } else {
+                openResources();
+            }
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!resourcesPopover.contains(e.target) && !resourcesTrigger.contains(e.target)) {
+                closeResources();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && resourcesPopover.classList.contains("is-active")) {
+                closeResources();
+            }
+        });
+
+        resourcesPopover.addEventListener("click", (e) => {
+            if (e.target.closest("a")) {
+                closeResources();
+            }
+        });
+
+        if (resourcesNavItem && window.matchMedia("(pointer: fine)").matches) {
+            let resTimer;
+            resourcesNavItem.addEventListener("mouseenter", () => {
+                if (window.innerWidth > 1024) {
+                    clearTimeout(resTimer);
+                    openResources();
+                }
+            });
+            resourcesNavItem.addEventListener("mouseleave", () => {
+                if (window.innerWidth > 1024) {
+                    resTimer = setTimeout(closeResources, 180);
+                }
+            });
+            resourcesPopover.addEventListener("mouseenter", () => {
+                clearTimeout(resTimer);
+            });
+            resourcesPopover.addEventListener("mouseleave", () => {
+                if (window.innerWidth > 1024) {
+                    resTimer = setTimeout(closeResources, 180);
+                }
+            });
+        }
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth <= 1024 && resourcesPopover.classList.contains("is-active")) {
+                closeResources();
+            }
+        });
+    }
+
+    /* ---------- Magnetic Buttons (GSAP quickTo on Desktop) ---------- */
+    if (!prefersReduced && hasGSAP && window.matchMedia("(pointer: fine)").matches) {
+        $$(".btn, .btn-ep-accent, .btn-ep-primary, .btn-ep-secondary, .ep-floating-consult").forEach((btn) => {
+            const xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3.out" });
+            const yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
+
             btn.addEventListener("mousemove", (e) => {
                 const r = btn.getBoundingClientRect();
-                xTo((e.clientX - (r.left + r.width / 2)) * 0.12);
-                yTo((e.clientY - (r.top + r.height / 2)) * 0.15);
+                const x = (e.clientX - (r.left + r.width / 2)) * 0.14;
+                const y = (e.clientY - (r.top + r.height / 2)) * 0.18;
+                xTo(x);
+                yTo(y);
             });
             btn.addEventListener("mouseleave", () => {
-                xTo(0);
-                yTo(0);
+                gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)" });
+            });
+            btn.addEventListener("mousedown", () => {
+                gsap.to(btn, { scale: 0.97, duration: 0.12, ease: "power2.out" });
+            });
+            btn.addEventListener("mouseup", () => {
+                gsap.to(btn, { scale: 1, duration: 0.25, ease: "back.out(2)" });
             });
         });
     }
 
-    /* ---------- Smooth Anchor Scrolling (Homepage) ---------- */
+    /* ---------- Smooth Anchor Scrolling (GSAP ScrollToPlugin) ---------- */
     const isHomePage = window.location.pathname === "/" || window.location.pathname === "";
     if (isHomePage) {
         $$('a[href^="/#"], a[href^="#"]').forEach((link) => {
@@ -709,7 +785,15 @@
                 const targetEl = document.querySelector(targetId);
                 if (targetEl) {
                     e.preventDefault();
-                    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                    if (hasGSAP && typeof window.ScrollToPlugin !== "undefined" && !prefersReduced) {
+                        gsap.to(window, {
+                            duration: 0.85,
+                            scrollTo: { y: targetEl, offsetY: 84 },
+                            ease: "power3.inOut",
+                        });
+                    } else {
+                        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
                     history.pushState(null, "", targetId);
                 }
             });
@@ -850,101 +934,44 @@
         }
     });
 
-    // Refresh triggers once page is fully loaded — double-rAF for post-preloader settle
-    window.addEventListener("load", () => {
-        refreshScrollTriggers();
-        // iOS address-bar collapse changes viewport height — refresh after 400ms
-        setTimeout(refreshScrollTriggers, 400);
-    });
     // Handle bfcache / back-forward restore where preloader may be cached
     window.addEventListener("pageshow", () => {
         unlockScroll();
-        refreshScrollTriggers();
     });
 
-    /* =========================================================================
-       MARVEL INTERACTIVE IMMERSION ENGINE
-       1. Comic SFX Action Burst on clicks
-       2. Jarvis Live Telemetry Typewriter
-       3. Floating Arc Reactor FAB
-       ========================================================================= */
-    (function initMarvelImmersion() {
-        // 1. Comic Action Burst on Button / Card clicks
-        const burstWords = [
-            "⚡ KABOOM!",
-            "🚀 ASSEMBLED!",
-            "💥 3000 WATTS!",
-            "🛡️ IRONCLAD!",
-            "🔥 UNLOCKED!",
-            "⚡ JARVIS READY!",
-            "✨ PRODUCTION GRADE!"
-        ];
+    // =========================================================================
+    // CART ADD TACTILE FEEDBACK (GSAP Spring Pulse)
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add-cart]");
+        if (!addBtn || !hasGSAP || prefersReduced) return;
 
-        document.addEventListener("click", function(e) {
-            const target = e.target.closest(".btn--marvel, .btn--stark, .btn--solid, .store-card, [data-add-cart], .concentric-arc-reactor");
-            if (!target) return;
+        gsap.fromTo(
+            addBtn,
+            { scale: 0.94 },
+            { scale: 1, duration: 0.38, ease: "back.out(2.5)" }
+        );
 
-            const burst = document.createElement("div");
-            burst.className = "comic-action-burst";
-            const randomWord = burstWords[Math.floor(Math.random() * burstWords.length)];
-            burst.textContent = randomWord;
-
-            const x = e.clientX || (target.getBoundingClientRect().left + target.offsetWidth / 2);
-            const y = e.clientY || (target.getBoundingClientRect().top + target.offsetHeight / 2);
-
-            burst.style.left = x + "px";
-            burst.style.top = y + "px";
-
-            document.body.appendChild(burst);
-            setTimeout(() => {
-                if (burst.parentNode) burst.parentNode.removeChild(burst);
-            }, 900);
-        });
-
-        // 2. Jarvis Live Telemetry Ticker
-        const tickerEl = document.getElementById("jarvis-ticker-text");
-        if (tickerEl) {
-            const telemetryLogs = [
-                "14 Autonomous Agent Swarms Active [100% ONLINE]",
-                "DPDP Sovereign Architecture: Gujarat Command Lab",
-                "Enterprise Latency: P95 < 740ms [NOMINAL]",
-                "Arc Core Output @ 100% [READY TO SHIP]",
-                "Universal MCP Bridges Connected: LangGraph + n8n",
-                "Comics Code AI Authority: 100% Production Code"
-            ];
-            let logIdx = 0;
-            let charIdx = 0;
-            let isDeleting = false;
-
-            function typeTelemetry() {
-                const currentText = telemetryLogs[logIdx];
-                if (isDeleting) {
-                    tickerEl.textContent = currentText.substring(0, charIdx - 1);
-                    charIdx--;
-                } else {
-                    tickerEl.textContent = currentText.substring(0, charIdx + 1);
-                    charIdx++;
-                }
-
-                let typingSpeed = isDeleting ? 25 : 55;
-
-                if (!isDeleting && charIdx === currentText.length) {
-                    typingSpeed = 2600; // Pause at end of text
-                    isDeleting = true;
-                } else if (isDeleting && charIdx === 0) {
-                    isDeleting = false;
-                    logIdx = (logIdx + 1) % telemetryLogs.length;
-                    typingSpeed = 400; // Pause before typing next
-                }
-
-                setTimeout(typeTelemetry, typingSpeed);
-            }
-            setTimeout(typeTelemetry, 1200);
+        const cartFab = document.getElementById("cart-fab");
+        const cartCount = document.getElementById("cart-count");
+        if (cartFab && cartFab.style.display !== "none") {
+            gsap.fromTo(
+                cartFab,
+                { scale: 1 },
+                { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }
+            );
         }
-    })();
+        if (cartCount) {
+            gsap.fromTo(
+                cartCount,
+                { scale: 1.4 },
+                { scale: 1, duration: 0.4, ease: "back.out(2.5)" }
+            );
+        }
+    });
 
     // =========================================================================
-    // STOREFRONT INTERACTIVE SEARCH & SORT (/products)
+    // STOREFRONT INTERACTIVE SEARCH & SORT (/products) WITH GSAP FLIP
     // =========================================================================
     (function initStoreFilter() {
         const grid = document.getElementById("store-product-grid");
@@ -960,6 +987,9 @@
             const q = (searchInput?.value || "").trim().toLowerCase();
             const sortBy = sortSelect?.value || "featured";
             const currency = document.documentElement.getAttribute("data-store-currency") || "INR";
+
+            const canFlip = hasGSAP && typeof window.Flip !== "undefined" && !prefersReduced;
+            const state = canFlip ? window.Flip.getState(cards) : null;
 
             const sorted = [...cards].sort((a, b) => {
                 if (sortBy === "price-asc" || sortBy === "price-desc") {
@@ -978,12 +1008,36 @@
                 const haystack = card.getAttribute("data-title") || "";
                 const matches = !q || haystack.includes(q);
                 card.style.display = matches ? "" : "none";
-                if (matches) visibleCount++;
+                if (matches) {
+                    card.style.opacity = "1";
+                    visibleCount++;
+                }
                 grid.appendChild(card);
             });
 
+            if (canFlip && state) {
+                window.Flip.from(state, {
+                    duration: 0.42,
+                    ease: "power2.inOut",
+                    stagger: 0.025,
+                    absolute: true,
+                    nested: true,
+                    onEnter: (els) =>
+                        gsap.fromTo(
+                            els,
+                            { opacity: 0, scale: 0.94 },
+                            { opacity: 1, scale: 1, duration: 0.32, ease: "power2.out" }
+                        ),
+                    onLeave: (els) =>
+                        gsap.to(els, { opacity: 0, scale: 0.94, duration: 0.22, ease: "power2.in" }),
+                });
+            }
+
             if (emptyState) {
                 emptyState.style.display = visibleCount === 0 ? "block" : "none";
+                if (visibleCount === 0 && hasGSAP && !prefersReduced) {
+                    gsap.fromTo(emptyState, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 });
+                }
             }
         }
 

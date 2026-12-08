@@ -18,7 +18,6 @@
                 </p>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
-                @include('products.partials.currency-switch')
                 <a href="{{ route('products.track') }}" class="mono" style="font-size:0.74rem;color:var(--ep-accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;">
                     Already purchased? Track your order →
                 </a>
@@ -43,7 +42,7 @@
                 <ul class="ep-spotlight__list">
                     @foreach (array_slice($spotlight['deliverables'], 0, 4) as $item)
                         <li>
-                            <span style="color:#34d399;font-weight:700;" aria-hidden="true">✓</span>
+                            <span style="color:var(--ep-accent);font-weight:700;" aria-hidden="true">✓</span>
                             <span>{{ $item }}</span>
                         </li>
                     @endforeach
@@ -51,7 +50,7 @@
             </div>
 
             <div class="ep-spotlight__box">
-                <p class="mono" style="font-size:0.68rem;color:#94a3b8;margin-bottom:8px;">INSTANT ACCESS · COMMERCIAL LICENSE</p>
+                <p class="mono" style="font-size:0.68rem;color:#a1a1aa;margin-bottom:8px;">INSTANT ACCESS · COMMERCIAL LICENSE</p>
                 <div class="ep-spotlight__price-row">
                     <span class="ep-spotlight__price-now">
                         <span data-cur="USD">{{ \App\Support\Money::format($spUsd, 'USD') }}</span>
@@ -77,7 +76,7 @@
                         <span>Inspect Full Deliverables</span>
                     </a>
                 </div>
-                <p class="mono" style="font-size:0.66rem;color:#94a3b8;margin-top:12px;text-align:center;">
+                <p class="mono" style="font-size:0.66rem;color:#a1a1aa;margin-top:12px;text-align:center;">
                     UPI · Cards · Netbanking · 14-Day Guarantee
                 </p>
             </div>

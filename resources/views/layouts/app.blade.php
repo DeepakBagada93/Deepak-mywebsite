@@ -96,6 +96,7 @@
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt (AI Grounding Context)">
     <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="llms-full.txt (Comprehensive AI Knowledge Graph)">
     <link rel="author" href="{{ $url }}/#person">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
 
@@ -164,6 +165,10 @@
     </a>
     @endunless
 
+    <script defer src="{{ asset('js/vendor/gsap.min.js') }}"></script>
+    <script defer src="{{ asset('js/vendor/ScrollTrigger.min.js') }}"></script>
+    <script defer src="{{ asset('js/vendor/Flip.min.js') }}"></script>
+    <script defer src="{{ asset('js/vendor/ScrollToPlugin.min.js') }}"></script>
     <script defer src="{{ asset('js/main.min.js') }}?v={{ $jsVersion }}"></script>
 </body>
 </html>

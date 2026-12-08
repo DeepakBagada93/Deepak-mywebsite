@@ -1,7 +1,7 @@
 {{-- INR / USD currency switcher. Safe to include more than once per page. --}}
 @php
     $activeCurrency = $storeCurrency ?? \App\Support\Money::default();
-    $isFloating = $floating ?? true;
+    $isFloating = $floating ?? false;
 @endphp
 <div class="currency-switch {{ $isFloating ? 'currency-switch--floating' : '' }}" role="group" aria-label="Choose currency">
     @if ($isFloating)

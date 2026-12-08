@@ -54,9 +54,9 @@
                             <source srcset="{{ preg_replace('/\.(png|jpg|jpeg)$/i', '.webp', $product['image']) }}" type="image/webp">
                             <img src="{{ $product['image'] }}" alt="{{ $product['title'] }} — Product Mockup & Architecture Dashboard" width="1200" height="675" style="width:100%;height:auto;display:block;object-fit:cover;" loading="eager" fetchpriority="high">
                         </picture>
-                        <div style="padding:10px 16px;background:rgba(10,13,20,0.92);border-top:1px solid rgba(255,255,255,0.08);color:#94a3b8;font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                            <span class="mono" style="color:#38bdf8;">⚡ {{ $product['image_badge'] ?? (! empty($product['badge']) ? $product['badge'].' · Production Architecture' : 'Production-Ready Architecture · Verified Deliverables') }}</span>
-                            <span class="mono" style="color:#10b981;">✓ Instant Private Download · Commercial License</span>
+                        <div style="padding:10px 16px;background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.1);color:#a1a1aa;font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                            <span class="mono" style="color:var(--ep-accent);">⚡ {{ $product['image_badge'] ?? (! empty($product['badge']) ? $product['badge'].' · Production Architecture' : 'Production-Ready Architecture · Verified Deliverables') }}</span>
+                            <span class="mono" style="color:#ffffff;">✓ Instant Private Download · Commercial License</span>
                         </div>
                     </div>
                 </div>
@@ -84,10 +84,10 @@
                         @endif
                     </div>
                     <div class="store-detail__mobile-btn-group">
-                        <a href="{{ route('products.checkout.single', $product['slug']) }}" class="btn btn--primary store-detail__mobile-buy-btn">
+                        <a href="{{ route('products.checkout.single', $product['slug']) }}" class="btn-ep-accent store-detail__mobile-buy-btn">
                             {{ $isFree ? 'Download free →' : 'Buy now — instant download →' }}
                         </a>
-                        <button type="button" class="btn btn--ghost store-detail__mobile-cart-btn" data-add-cart="{{ $product['slug'] }}">+ Add to cart</button>
+                        <button type="button" class="btn-ep-secondary store-detail__mobile-cart-btn" data-add-cart="{{ $product['slug'] }}">+ Add to cart</button>
                     </div>
                     <p class="store-buybox__secure">⚡ Instant delivery after payment · 🔒 Razorpay UPI, cards &amp; netbanking</p>
                 </div>
@@ -95,30 +95,6 @@
                 <div class="store-detail__body">
                     <p>{{ $product['description'] }}</p>
                 </div>
-
-                @if (! empty($product['aeo_summary']))
-                <div class="store-detail__aeo store-detail__aeo--premium" data-reveal>
-                    <div class="store-detail__aeo-label mono">
-                        <span>⚡</span>
-                        <span>DIRECT ANSWER &amp; ARCHITECTURE BLUEPRINT</span>
-                    </div>
-                    <p class="store-detail__aeo-definition"><strong>{{ $product['aeo_summary']['definition'] }}</strong></p>
-                    <div class="store-detail__aeo-grid">
-                        <div class="store-detail__aeo-item">
-                            <strong class="mono">Target Audience</strong>
-                            <p>{{ $product['aeo_summary']['target_audience'] }}</p>
-                        </div>
-                        <div class="store-detail__aeo-item">
-                            <strong class="mono">Core Mechanism</strong>
-                            <p>{{ $product['aeo_summary']['core_mechanism'] }}</p>
-                        </div>
-                        <div class="store-detail__aeo-item">
-                            <strong class="mono">Verified Benchmark</strong>
-                            <p>{{ $product['aeo_summary']['key_metric'] }}</p>
-                        </div>
-                    </div>
-                </div>
-                @endif
 
                 @if (! empty($product['comparison']))
                 <div class="store-detail__block">
@@ -267,41 +243,15 @@
                 </div>
                 @endif
 
-                {{-- Captain America & Hulk Synergy Power Block --}}
+                {{-- 14-Day Production Engineering Guarantee --}}
                 <div class="store-detail__block" data-reveal>
-                    {{-- Hulk Gamma Power Meter --}}
-                    <div class="gamma-power-meter" style="margin-bottom:24px;">
-                        <div class="gamma-power-meter__label">
-                            <span style="display:flex;align-items:center;gap:6px;">
-                                <span style="color:#22c55e;">💥 HULK GAMMA CAPACITY</span>
-                                <span>// SMASH MANUAL WORKLOADS</span>
-                            </span>
-                            <span style="color:#ffffff;background:#16a34a;padding:2px 8px;border-radius:3px;">100,000 REQS / HR</span>
-                        </div>
-                        <div class="gamma-power-meter__bar-track">
-                            <div class="gamma-power-meter__bar-fill"></div>
-                        </div>
-                        <div style="font-size:0.75rem;color:#86efac;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                            <span>✔ Pulverizes 20+ hours of manual boilerplate coding</span>
-                            <span>✔ Zero system thermal spikes or brittle crashes</span>
-                        </div>
-                    </div>
-
-                    {{-- Captain America Vibranium Shield Guarantee --}}
-                    <div class="vibranium-guarantee-card">
-                        <div class="vibranium-shield-icon" aria-hidden="true">
-                            <div class="shield-ring-white">
-                                <div class="shield-ring-red">
-                                    <div class="shield-center-blue">★</div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="ep-guarantee-card">
+                        <div class="ep-guarantee-card__badge" aria-hidden="true">🛡️</div>
                         <div>
-                            <h3 class="font-comic" style="font-size:1.45rem;color:#ffffff;letter-spacing:0.04em;margin:0 0 6px 0;display:flex;align-items:center;gap:8px;">
-                                <span>FIRST AVENGER VIBRANIUM SHIELD GUARANTEE</span>
-                            </h3>
-                            <p class="store-guarantee--luxury__desc" style="color:#cbd5e1;line-height:1.65;font-size:0.92rem;">
-                                Deploy <strong>{{ $product['title'] }}</strong> in your local workspace or enterprise cluster. Engineered with defensive typing and RFC stability. If this toolkit fails to save your team at least 20 hours or crashes on your stack, email Deepak directly at <a href="mailto:ceo@saasnext.in" style="color:#38bdf8;text-decoration:underline;font-family:var(--hud-font);">ceo@saasnext.in</a> within 14 days for a prompt, 100% no-questions-asked refund.
+                            <p class="ep-guarantee-card__kicker">14-Day Engineering Guarantee</p>
+                            <h3 class="ep-guarantee-card__title">Production-Grade Reliability or 100% Refund</h3>
+                            <p class="ep-guarantee-card__desc">
+                                Deploy <strong>{{ $product['title'] }}</strong> in your local workspace or production cluster. Engineered with strict typing and deterministic workflows. If it fails to save your team time or doesn't fit your stack, email Deepak directly at <a href="mailto:ceo@saasnext.in">ceo@saasnext.in</a> within 14 days for a prompt, no-questions-asked refund.
                             </p>
                         </div>
                     </div>
@@ -363,10 +313,10 @@
                         <span class="store-buybox__badge">{{ $discount }}% OFF · limited-time launch price</span>
                     @endif
 
-                    <a href="{{ route('products.checkout.single', $product['slug']) }}" class="btn btn--primary store-buybox__btn">
+                    <a href="{{ route('products.checkout.single', $product['slug']) }}" class="btn-ep-accent store-buybox__btn">
                         {{ $isFree ? 'Download free →' : 'Buy now — instant download →' }}
                     </a>
-                    <button type="button" class="btn btn--ghost store-buybox__btn store-buybox__btn--alt" data-add-cart="{{ $product['slug'] }}">+ Add to cart</button>
+                    <button type="button" class="btn-ep-secondary store-buybox__btn store-buybox__btn--alt" data-add-cart="{{ $product['slug'] }}">+ Add to cart</button>
 
                     <ul class="store-buybox__facts">
                         <li><span>📦</span>{{ $product['format'] }}</li>
@@ -413,9 +363,9 @@
 
         {{-- Related --}}
         @if ($related->isNotEmpty())
-        <div class="store-detail__related">
+        <div class="store-detail__related" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--ep-border);">
             <h2 class="store-detail__h2">More from the studio</h2>
-            <div class="store__grid">
+            <div class="ep-product-grid">
                 @foreach ($related as $relatedProduct)
                     @include('products.partials.card', ['product' => $relatedProduct])
                 @endforeach
@@ -424,9 +374,6 @@
         @endif
     </div>
 </article>
-
-{{-- Universal Floating Conversion Dock (Desktop & Mobile) --}}
-@include('products.partials.floating-dock', ['product' => $product])
 
 <script>
 document.addEventListener('click', function(e) {

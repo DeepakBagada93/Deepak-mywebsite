@@ -10,18 +10,17 @@
 <div class="store-dock" id="storeFloatingDock" role="region" aria-label="Quick Purchase Floating Bar">
     <div class="store-dock__inner">
         <div class="store-dock__product">
-            <span class="store-dock__icon">{{ $product['icon'] }}</span>
+            <span class="store-dock__icon" aria-hidden="true">{{ $product['icon'] }}</span>
             <div class="store-dock__meta">
                 <span class="store-dock__title">{{ $product['title'] }}</span>
                 <div class="store-dock__sub mono">
                     @if (! empty($product['rating']))
-                        <span class="store-dock__stars">★★★★★</span>
+                        <span class="store-dock__stars" aria-hidden="true">★★★★★</span>
                         <span>{{ number_format($product['rating'], 1) }}</span>
+                        <span class="store-dock__dot">·</span>
                     @endif
-                    <span>·</span>
-                    <span style="color:#10b981;">⚡ Instant Download</span>
-                    <span>·</span>
-                    <span>Commercial License</span>
+                    <span class="store-dock__instant">⚡ Instant Download</span>
+                    <span class="store-dock__sub-license">· Commercial License</span>
                 </div>
             </div>
         </div>

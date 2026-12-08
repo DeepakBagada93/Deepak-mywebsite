@@ -233,17 +233,59 @@
                 </div>
             </div>
 
-            <a href="{{ route('library.index') }}" class="masthead__nav-link {{ request()->routeIs('library.*') ? 'is-active' : '' }}">
-                Library
-            </a>
+            @php
+                $isResourcesActive = request()->routeIs('library.*', 'blueprints.*', 'repos.*', 'stack.index');
+            @endphp
+            <div class="masthead__nav-item masthead__nav-item--dropdown ep-nav-dropdown-wrap" id="resources-nav-item">
+                <button type="button"
+                        class="masthead__nav-link masthead__nav-trigger {{ $isResourcesActive ? 'is-active' : '' }}"
+                        id="resources-trigger"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-controls="resources-popover">
+                    <span>Resources</span>
+                    <svg class="masthead__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
 
-            <a href="{{ route('blueprints.index') }}" class="masthead__nav-link {{ request()->routeIs('blueprints.*') ? 'is-active' : '' }}">
-                Blueprints
-            </a>
-
-            <a href="{{ route('repos.index') }}" class="masthead__nav-link {{ request()->routeIs('repos.*') ? 'is-active' : '' }}">
-                Repos
-            </a>
+                <div class="ep-nav-dropdown" id="resources-popover" role="region" aria-label="Architecture & Engineering Resources">
+                    <div class="ep-nav-dropdown__head">
+                        <span class="mono ep-nav-dropdown__kicker">Architecture &amp; Open Source</span>
+                        <span class="ep-nav-dropdown__badge mono">4 Hubs</span>
+                    </div>
+                    <div class="ep-nav-dropdown__list">
+                        <a href="{{ route('library.index') }}" class="ep-nav-dropdown__item {{ request()->routeIs('library.*') ? 'is-active' : '' }}">
+                            <span class="ep-nav-dropdown__icon" aria-hidden="true">📚</span>
+                            <div>
+                                <strong>Library</strong>
+                                <small>Agent frameworks, MCP servers &amp; prompts</small>
+                            </div>
+                        </a>
+                        <a href="{{ route('blueprints.index') }}" class="ep-nav-dropdown__item {{ request()->routeIs('blueprints.*') ? 'is-active' : '' }}">
+                            <span class="ep-nav-dropdown__icon" aria-hidden="true">📐</span>
+                            <div>
+                                <strong>Blueprints</strong>
+                                <small>Visual multi-agent system diagrams</small>
+                            </div>
+                        </a>
+                        <a href="{{ route('repos.index') }}" class="ep-nav-dropdown__item {{ request()->routeIs('repos.*') ? 'is-active' : '' }}">
+                            <span class="ep-nav-dropdown__icon" aria-hidden="true">🐙</span>
+                            <div>
+                                <strong>Repos</strong>
+                                <small>Vetted open-source AI repositories</small>
+                            </div>
+                        </a>
+                        <a href="{{ route('stack.index') }}" class="ep-nav-dropdown__item {{ request()->routeIs('stack.index') ? 'is-active' : '' }}">
+                            <span class="ep-nav-dropdown__icon" aria-hidden="true">🏗️</span>
+                            <div>
+                                <strong>Stack</strong>
+                                <small>2026 production AI &amp; render pipeline</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
 
             <a href="{{ route('products.index') }}" class="masthead__nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">
                 <span>Products</span>
@@ -252,10 +294,6 @@
 
             <a href="{{ route('journal.index') }}" class="masthead__nav-link {{ request()->routeIs('journal.*') ? 'is-active' : '' }}">
                 Journal
-            </a>
-
-            <a href="{{ route('stack.index') }}" class="masthead__nav-link {{ request()->routeIs('stack.index') ? 'is-active' : '' }}">
-                Stack
             </a>
         </nav>
 
@@ -371,16 +409,27 @@
     </div>
 
     <div class="mmenu__scroll-content">
-        {{-- Section 01: Core Platform & Documentation --}}
+        {{-- Section 01: Core Platform & Resources Accordion --}}
         <div class="mmenu__section">
-            <p class="mono mmenu__section-label">// CORE PLATFORM &amp; DOCS</p>
+            <p class="mono mmenu__section-label">// CORE PLATFORM &amp; RESOURCES</p>
             <ul class="mmenu__links-list">
                 <li><a href="{{ route('services.index') }}"><span class="mmenu__item-icon">⚡</span><span>Services &amp; Consulting</span></a></li>
-                <li><a href="{{ route('library.index') }}"><span class="mmenu__item-icon">📚</span><span>AI Architecture Library</span></a></li>
-                <li><a href="{{ route('blueprints.index') }}"><span class="mmenu__item-icon">📐</span><span>System Blueprints</span></a></li>
-                <li><a href="{{ route('repos.index') }}"><span class="mmenu__item-icon">🐙</span><span>Curated Repos</span></a></li>
-                <li><a href="{{ route('stack.index') }}"><span class="mmenu__item-icon">🏗️</span><span>Production AI Stack</span></a></li>
             </ul>
+            <div class="mmenu__expandable" data-open="false" style="margin-top:8px;">
+                <button class="mmenu__expand-btn" aria-expanded="false" type="button">
+                    <span class="mmenu__item-icon">📚</span>
+                    <span class="mmenu__expand-text">Resources <span class="doc-badge-pill mono">4 Hubs</span></span>
+                    <span class="mmenu__expand-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="mmenu__sub">
+                    <div class="mmenu__sub-quick">
+                        <a href="{{ route('library.index') }}" class="mmenu__sub-quick-link">📚 Library</a>
+                        <a href="{{ route('blueprints.index') }}" class="mmenu__sub-quick-link">📐 Blueprints</a>
+                        <a href="{{ route('repos.index') }}" class="mmenu__sub-quick-link">🐙 Repos</a>
+                        <a href="{{ route('stack.index') }}" class="mmenu__sub-quick-link">🏗️ Stack</a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         {{-- Section 02: Developer Toolkit (Expandable Accordion) --}}
