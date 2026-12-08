@@ -26,14 +26,13 @@
     <!-- Google AdSense Account Verification -->
     <meta name="google-adsense-account" content="ca-pub-4764950179214862">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TFHNFF3W"></script>
+    <!-- Google Tag Manager / Google tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWT7WHX8"></script>
     <!-- Non-blocking In-Memory Analytics Stubs (other scripts deferred until interaction/idle) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'GTM-TFHNFF3W');
       gtag('config', 'G-HJB2ZSDHW9');
 
       !function(f,b,e,v,n,t,s){
