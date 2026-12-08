@@ -13,9 +13,9 @@
         : (str_ends_with(strtolower($ogImg), '.png') ? 'image/png' : 'image/jpeg');
     $ogImgAlt = $head['og_image_alt'] ?? 'Deepak Bagada — AI Systems Architect, Agent Developer & Web Engineer in India';
     $robots = $head['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-    $cssFile = public_path('css/app.css');
-    $epCssFile = public_path('css/premium-editorial.css');
-    $jsFile = public_path('js/main.js');
+    $cssFile = public_path('css/app.min.css');
+    $epCssFile = public_path('css/premium-editorial.min.css');
+    $jsFile = public_path('js/main.min.js');
     $cssVersion = file_exists($cssFile) ? substr(md5_file($cssFile), 0, 10) : '1';
     $epCssVersion = file_exists($epCssFile) ? substr(md5_file($epCssFile), 0, 10) : '1';
     $jsVersion = file_exists($jsFile) ? substr(md5_file($jsFile), 0, 10) : '1';
@@ -25,65 +25,57 @@
 <head>
     <!-- Google AdSense Account Verification -->
     <meta name="google-adsense-account" content="ca-pub-4764950179214862">
-    <script>
-      (function() {
-        var loaded = false;
-        function loadAdSense() {
-          if (loaded) return;
-          loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4764950179214862';
-          document.head.appendChild(s);
-        }
-        ['scroll', 'touchstart', 'mousemove', 'keydown'].forEach(function(evt) {
-          window.addEventListener(evt, loadAdSense, { once: true, passive: true });
-        });
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(function() { setTimeout(loadAdSense, 3000); });
-        } else {
-          setTimeout(loadAdSense, 3500);
-        }
-      })();
-    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TFHNFF3W"></script>
+    <!-- Non-blocking In-Memory Analytics Stubs (other scripts deferred until interaction/idle) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'GTM-TFHNFF3W');
-    </script>
-
-    <!-- Google tag (gtag.js) - Non-blocking In-Memory Stub & Deferred Script -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
       gtag('config', 'G-HJB2ZSDHW9');
-    </script>
-    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HJB2ZSDHW9"></script>
 
-    <!-- Meta Pixel Code - Non-blocking In-Memory Stub -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;t.defer=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
+      !function(f,b,e,v,n,t,s){
+        if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];
+      }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1812868493215953');
       fbq('track', 'PageView');
+
+      (function() {
+        var loaded = false;
+        function injectScript(src, crossOrigin) {
+          var s = document.createElement('script');
+          s.async = true;
+          if (crossOrigin) s.crossOrigin = crossOrigin;
+          s.src = src;
+          document.head.appendChild(s);
+        }
+        function loadThirdParty() {
+          if (loaded) return;
+          loaded = true;
+          injectScript('https://www.googletagmanager.com/gtag/js?id=G-HJB2ZSDHW9');
+          injectScript('https://connect.facebook.net/en_US/fbevents.js');
+          injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4764950179214862', 'anonymous');
+        }
+        ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'].forEach(function(evt) {
+          window.addEventListener(evt, loadThirdParty, { once: true, passive: true });
+        });
+        window.addEventListener('load', function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(function() { setTimeout(loadThirdParty, 2500); });
+          } else {
+            setTimeout(loadThirdParty, 3500);
+          }
+        }, { once: true });
+      })();
     </script>
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1812868493215953&ev=PageView&noscript=1"
     /></noscript>
-    <!-- End Meta Pixel Code -->
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -135,16 +127,19 @@
     <script type="application/ld+json">{!! $head['json_ld'] !!}</script>
     @endif
 
+    @if (request()->is('/'))
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero-architect-480.webp 480w, /images/hero-architect-720.webp 720w, /images/hero-architect.webp 896w" imagesizes="(max-width: 767px) 92vw, 420px" fetchpriority="high">
+    @endif
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
     </noscript>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ $cssVersion }}">
-    <link rel="stylesheet" href="{{ asset('css/premium-editorial.css') }}?v={{ $epCssVersion }}">
+    <link rel="stylesheet" href="{{ asset('css/app.min.css') }}?v={{ $cssVersion }}">
+    <link rel="stylesheet" href="{{ asset('css/premium-editorial.min.css') }}?v={{ $epCssVersion }}">
 </head>
 <body>
 
@@ -170,8 +165,6 @@
     </a>
     @endunless
 
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="{{ asset('js/main.js') }}?v={{ $jsVersion }}"></script>
+    <script defer src="{{ asset('js/main.min.js') }}?v={{ $jsVersion }}"></script>
 </body>
 </html>
