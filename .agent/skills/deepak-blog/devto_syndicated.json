@@ -38,5 +38,275 @@
         "canonical_url": "https://deepakbagada.in/journal/valkey-vs-redis-agent-queue-benchmarks-2026",
         "published_at": "2026-11-16T00:20:31+05:30",
         "status": "published"
+    },
+    {
+        "slug": "vibe-coding-cursor-claude-code-multi-repo-2026",
+        "title": "Vibe Coding at Scale: Cursor 2.0 & Claude Code 2026",
+        "tag": "AI DEV",
+        "devto_id": 5049003,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/vibe-coding-at-scale-cursor-20-claude-code-2026-73i",
+        "canonical_url": "https://deepakbagada.in/journal/vibe-coding-cursor-claude-code-multi-repo-2026",
+        "published_at": "2026-11-16T20:56:40+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "gemini-2-flash-vs-claude-3-5-haiku-2026-agent-benchmark",
+        "title": "Gemini 2.0 Flash vs Claude 3.5 Haiku: 2026 Agent Benchmark",
+        "tag": "BENCHMARKS",
+        "devto_id": 5049004,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/gemini-20-flash-vs-claude-35-haiku-2026-agent-benchmark-4fpj",
+        "canonical_url": "https://deepakbagada.in/journal/gemini-2-flash-vs-claude-3-5-haiku-2026-agent-benchmark",
+        "published_at": "2026-11-16T20:56:58+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "why-llm-function-calling-fails-18k-schema-leak-2026",
+        "title": "Why LLM Function Calling Fails: The \u20b918K Schema Leak 2026",
+        "tag": "MY STORY",
+        "devto_id": 5049006,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/why-llm-function-calling-fails-the-18k-schema-leak-2026-oam",
+        "canonical_url": "https://deepakbagada.in/journal/why-llm-function-calling-fails-18k-schema-leak-2026",
+        "published_at": "2026-11-16T20:57:21+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "nextjs-15-client-jwt-decoder-web-crypto-2026",
+        "title": "Next.js 15 Client JWT Decoder: Zero-Server Privacy in 2026",
+        "tag": "WEB DEV",
+        "devto_id": 5133158,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-jwt-decoder-zero-server-privacy-in-2026-4kb9",
+        "canonical_url": "https://deepakbagada.in/journal/nextjs-15-client-jwt-decoder-web-crypto-2026",
+        "published_at": "2026-11-27T19:30:27+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "deepseek-r1-quantization-run-locally-2026",
+        "title": "DeepSeek R1 Quantization: Run 671B Locally in 2026",
+        "tag": "AI NEWS",
+        "devto_id": 5133162,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/deepseek-r1-quantization-run-671b-locally-in-2026-1kg0",
+        "canonical_url": "https://deepakbagada.in/journal/deepseek-r1-quantization-run-locally-2026",
+        "published_at": "2026-11-27T19:30:31+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "ai-ml-services-bhavnagar-enterprise-cost-guide-2026",
+        "title": "AI & ML Services Bhavnagar: 2026 Enterprise Cost Guide",
+        "tag": "AI DEV",
+        "devto_id": 5133172,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/ai-ml-services-bhavnagar-2026-enterprise-cost-guide-24cb",
+        "canonical_url": "https://deepakbagada.in/journal/ai-ml-services-bhavnagar-enterprise-cost-guide-2026",
+        "published_at": "2026-11-27T19:31:15+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "why-monolithic-llm-wrappers-bleed-valkey-fix-2026",
+        "title": "Why Monolithic LLM Wrappers Bleed \u20b912K: The Valkey Fix",
+        "tag": "MY STORY",
+        "devto_id": 5133176,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/why-monolithic-llm-wrappers-bleed-12k-the-valkey-fix-2jpe",
+        "canonical_url": "https://deepakbagada.in/journal/why-monolithic-llm-wrappers-bleed-valkey-fix-2026",
+        "published_at": "2026-11-27T19:31:49+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "nextjs-15-client-webp-converter-webassembly-2026",
+        "title": "Next.js 15 Client WebP Converter: WebAssembly in 2026",
+        "tag": "WEB DEV",
+        "devto_id": 5133180,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-webp-converter-webassembly-in-2026-49gl",
+        "canonical_url": "https://deepakbagada.in/journal/nextjs-15-client-webp-converter-webassembly-2026",
+        "published_at": "2026-11-27T19:32:24+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "why-we-killed-kubernetes-microservices-monolith-2026",
+        "title": "Why We Killed Kubernetes: Monolith Saves \u20b962K in 2026",
+        "tag": "MY STORY",
+        "devto_id": 5133183,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/why-we-killed-kubernetes-monolith-saves-62k-in-2026-4l1e",
+        "canonical_url": "https://deepakbagada.in/journal/why-we-killed-kubernetes-microservices-monolith-2026",
+        "published_at": "2026-11-27T19:32:57+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "nextjs-15-client-pdf-compressor-webassembly-2026",
+        "title": "Next.js 15 Client PDF Compressor: WebAssembly 2026",
+        "tag": "WEB DEV",
+        "devto_id": 5133187,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-pdf-compressor-webassembly-2026-4544",
+        "canonical_url": "https://deepakbagada.in/journal/nextjs-15-client-pdf-compressor-webassembly-2026",
+        "published_at": "2026-11-27T19:33:30+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "why-we-migrated-aws-to-vps-45k-monthly-cut-2026",
+        "title": "Why We Migrated from AWS to VPS: The \u20b945K Monthly Cut 2026",
+        "tag": "MY STORY",
+        "devto_id": 5133190,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/why-we-migrated-from-aws-to-vps-the-45k-monthly-cut-2026-1m1c",
+        "canonical_url": "https://deepakbagada.in/journal/why-we-migrated-aws-to-vps-45k-monthly-cut-2026",
+        "published_at": "2026-11-27T19:34:03+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "nextjs-15-client-pdf-splitter-webassembly-2026",
+        "title": "Next.js 15 Client PDF Splitter: Sub-10ms WebAssembly 2026",
+        "tag": "WEB DEV",
+        "devto_id": 5133197,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-pdf-splitter-sub-10ms-webassembly-2026-4255",
+        "canonical_url": "https://deepakbagada.in/journal/nextjs-15-client-pdf-splitter-webassembly-2026",
+        "published_at": "2026-11-27T19:34:36+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "nextjs-15-image-compression-sub-10ms-webassembly-2026",
+        "title": "Next.js 15 Image Compression: Sub-10ms WebAssembly 2026",
+        "tag": "WEB DEV",
+        "devto_id": 5133201,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-image-compression-sub-10ms-webassembly-2026-2i7d",
+        "canonical_url": "https://deepakbagada.in/journal/nextjs-15-image-compression-sub-10ms-webassembly-2026",
+        "published_at": "2026-11-27T19:35:10+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "ai-automation-agency-pune-2026-build-costs-stack",
+        "title": "AI Automation Agency Pune: 2026 Build Costs & Stack",
+        "tag": "AI DEV",
+        "devto_id": 5147325,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/ai-automation-agency-pune-2026-build-costs-stack-4k4a",
+        "canonical_url": "https://deepakbagada.in/journal/ai-automation-agency-pune-2026-build-costs-stack",
+        "published_at": "2026-11-30T05:12:06+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "custom-rag-chatbot-cost-india-2026-dpdp-architecture",
+        "title": "Custom RAG Chatbot Cost India: 2026 DPDP Architecture",
+        "tag": "AI DEV",
+        "devto_id": 5155583,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/custom-rag-chatbot-cost-india-2026-dpdp-architecture-2pck",
+        "canonical_url": "https://deepakbagada.in/journal/custom-rag-chatbot-cost-india-2026-dpdp-architecture",
+        "published_at": "2026-12-01T07:32:04+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "hire-mcp-server-developer-india-2026-scope-rates",
+        "title": "Hire MCP Server Developer India: 2026 Scope & Rates",
+        "tag": "AI DEV",
+        "devto_id": 5167321,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/hire-mcp-server-developer-india-2026-scope-rates-41d2",
+        "canonical_url": "https://deepakbagada.in/journal/hire-mcp-server-developer-india-2026-scope-rates",
+        "published_at": "2026-12-02T17:45:40+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "anthropic-claude-3-7-sonnet-vs-deepseek-r1-coding-2026",
+        "title": "Claude 3.7 vs DeepSeek R1: 2026 Coding Cost Benchmark",
+        "tag": "AI DEV",
+        "devto_id": 5175612,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/claude-37-vs-deepseek-r1-2026-coding-cost-benchmark-3dbp",
+        "canonical_url": "https://deepakbagada.in/journal/anthropic-claude-3-7-sonnet-vs-deepseek-r1-coding-2026",
+        "published_at": "2026-12-03T17:38:51+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "langgraph-vs-crewai-vs-autogen-production-2026",
+        "title": "LangGraph vs CrewAI vs AutoGen: 2026 Latency & Cost",
+        "tag": "AI DEV",
+        "devto_id": 5179556,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/langgraph-vs-crewai-vs-autogen-2026-latency-cost-25ke",
+        "canonical_url": "https://deepakbagada.in/journal/langgraph-vs-crewai-vs-autogen-production-2026",
+        "published_at": "2026-12-04T06:48:01+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "content-agency-retainer-capacity-margin-calculator-2026",
+        "title": "Agency Retainer Margin Math: Stop Over-Servicing in 2026",
+        "tag": "AUTOMATION",
+        "devto_id": 5218548,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/agency-retainer-margin-math-stop-over-servicing-in-2026-1gj6",
+        "canonical_url": "https://deepakbagada.in/journal/content-agency-retainer-capacity-margin-calculator-2026",
+        "published_at": "2026-12-09T07:40:57+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "ai-tools-india-2026",
+        "title": "AI Tools India 2026: 12 Best Picks (Nano Banana Tested)",
+        "tag": "AI NEWS",
+        "devto_id": 5222634,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/ai-tools-india-2026-12-best-picks-nano-banana-tested-468",
+        "canonical_url": "https://deepakbagada.in/journal/ai-tools-india-2026",
+        "published_at": "2026-12-09T17:40:24+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "llamaindex-workflows-1-0-event-driven-engine-2026",
+        "title": "AI Agents 2026: LlamaIndex Workflows 1.0 [Guide]",
+        "tag": "AI DEV",
+        "devto_id": 5222635,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/ai-agents-2026-llamaindex-workflows-10-guide-52fd",
+        "canonical_url": "https://deepakbagada.in/journal/llamaindex-workflows-1-0-event-driven-engine-2026",
+        "published_at": "2026-12-09T17:40:30+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "frontier-ai-models-2026-impact-indian-developers",
+        "title": "Frontier AI Models in 2026: What They Mean for Indian Devs",
+        "tag": "AI DEV",
+        "devto_id": 5222641,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/frontier-ai-models-in-2026-what-they-mean-for-indian-devs-4k9p",
+        "canonical_url": "https://deepakbagada.in/journal/frontier-ai-models-2026-impact-indian-developers",
+        "published_at": "2026-12-09T17:41:10+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "google-ai-overviews-55pct-india-2026-rank-guide",
+        "title": "Google AI Overviews India 2026: 55% Searches Now AI",
+        "tag": "AEO",
+        "devto_id": 5222646,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/google-ai-overviews-india-2026-55-searches-now-ai-199j",
+        "canonical_url": "https://deepakbagada.in/journal/google-ai-overviews-55pct-india-2026-rank-guide",
+        "published_at": "2026-12-09T17:41:31+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "ai-agent-shift-why-mcp-is-replacing-custom-apis",
+        "title": "The 2026 AI Agent Shift: Why MCP Is Replacing Custom APIs",
+        "tag": "AI NEWS",
+        "devto_id": 5222649,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/the-2026-ai-agent-shift-why-mcp-is-replacing-custom-apis-2d4k",
+        "canonical_url": "https://deepakbagada.in/journal/ai-agent-shift-why-mcp-is-replacing-custom-apis",
+        "published_at": "2026-12-09T17:41:54+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "ondc-ai-agents-agentic-commerce-bharat-2026",
+        "title": "ONDC + AI Agents 2026: Agentic Commerce for Bharat",
+        "tag": "AI DEV",
+        "devto_id": 5222653,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/ondc-ai-agents-2026-agentic-commerce-for-bharat-2g90",
+        "canonical_url": "https://deepakbagada.in/journal/ondc-ai-agents-agentic-commerce-bharat-2026",
+        "published_at": "2026-12-09T17:42:18+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "voice-ai-vernacular-india-hindi-gujarati-2026",
+        "title": "Voice AI Vernacular India 2026: Hindi & Gujarati Agents Win",
+        "tag": "AUTOMATION",
+        "devto_id": 5222657,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/voice-ai-vernacular-india-2026-hindi-gujarati-agents-win-23ci",
+        "canonical_url": "https://deepakbagada.in/journal/voice-ai-vernacular-india-hindi-gujarati-2026",
+        "published_at": "2026-12-09T17:42:39+05:30",
+        "status": "published"
+    },
+    {
+        "slug": "github-ai-crisis-9-outages-2-1b-actions-2026",
+        "title": "GitHub AI Crisis 2026: 9 Outages, 2.1B Minutes",
+        "tag": "AI NEWS",
+        "devto_id": 5222662,
+        "devto_url": "https://dev.to/deepak_bagada_f7dd47d64ee/github-ai-crisis-2026-9-outages-21b-minutes-24hc",
+        "canonical_url": "https://deepakbagada.in/journal/github-ai-crisis-9-outages-2-1b-actions-2026",
+        "published_at": "2026-12-09T17:43:02+05:30",
+        "status": "published"
     }
 ]

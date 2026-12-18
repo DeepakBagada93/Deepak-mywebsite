@@ -235,7 +235,9 @@ foreach ($batch as $lead) {
         if ($firstName && ! $subscriber->name) {
             $subscriber->name = $lead['name'];
         }
-        $subscriber->source = $source;
+        if (! $subscriber->source) {
+            $subscriber->source = $source;
+        }
         $subscriber->save();
     }
 
@@ -402,19 +404,25 @@ function render_product_email(string $template, array $product, array $lead, Sub
     }
     $pain = $lead['pain_hypothesis'] ?? $lead['pain'] ?? ($product['pain_points'][0] ?? 'The delivery gap is widening faster than the team can patch it.');
     $outcome = $product['outcome'] ?? $product['tagline'] ?? '';
+    $theme = is_array($product['theme'] ?? null) ? $product['theme'] : [];
+    $proofColor = $theme['proof_color'] ?? '#c9d1d9';
+    $featureLabelColor = $theme['feature_label_color'] ?? '#7d8590';
+    $featureValueColor = $theme['feature_value_color'] ?? '#c9d1d9';
+    $featureBorder = $theme['feature_border'] ?? '#1f2630';
+
     $proof = '';
     foreach (($product['proof_bullets'] ?? []) as $item) {
-        $proof .= '<li style="margin:0 0 6px 0;">'.h($item).'</li>'."\n                ";
+        $proof .= '<li style="margin:0 0 6px 0;color:'.$proofColor.';">'.h($item).'</li>'."\n                ";
     }
     $rows = '';
     foreach (($product['features'] ?? []) as $row) {
         $rows .= '<tr>'
-            .'<td style="padding:12px 0;border-bottom:1px solid #1f2630;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:#7d8590;width:42%;">'.h($row['label'] ?? '').'</td>'
-            .'<td style="padding:12px 0;border-bottom:1px solid #1f2630;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:#c9d1d9;text-align:right;">'.h($row['value'] ?? '').'</td>'
+            .'<td class="feat-label" style="padding:12px 0;border-bottom:1px solid '.$featureBorder.';font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:'.$featureLabelColor.';width:42%;">'.h($row['label'] ?? '').'</td>'
+            .'<td class="feat-value" style="padding:12px 0;border-bottom:1px solid '.$featureBorder.';font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:'.$featureValueColor.';text-align:right;">'.h($row['value'] ?? '').'</td>'
             .'</tr>'."\n                ";
     }
     $bonus = ! empty($product['bonus'])
-        ? '<strong style="color:#c9d1d9;">Included:</strong> '.h($product['bonus'])
+        ? '<strong style="color:'.($theme['bonus_strong_color'] ?? '#c9d1d9').';">Included:</strong> '.h($product['bonus'])
         : 'Includes free updates and direct email support.';
     $guarantee = $product['guarantee'] ?? 'If the first artifact does not save you an hour, reply and I will refund the purchase.';
     $ps = $product['ps'] ?? 'Reply with your current delivery workflow and I will tell you which artifact to run first.';

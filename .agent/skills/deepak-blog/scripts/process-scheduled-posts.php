@@ -316,7 +316,7 @@ foreach ($duePosts as $p) {
         echo "  ✓ [4/5] Appended to memory.md ledger\n";
     }
 
-    // 5. Google Indexing API Notification
+    // 5. GSC Sitemap Ping (Google Indexing API URL_UPDATED is restricted to JobPosting/BroadcastEvent)
     $livePostUrl = "https://deepakbagada.in/journal/{$p->slug}";
     $pythonBin = base_path('.venv/bin/python');
     if (!file_exists($pythonBin)) {
@@ -324,12 +324,27 @@ foreach ($duePosts as $p) {
     }
     $indexingScript = base_path('scripts/google-indexing.py');
     if (file_exists($indexingScript)) {
-        $idxCmd = escapeshellarg($pythonBin) . ' ' . escapeshellarg($indexingScript) . ' --skip-sitemap --url ' . escapeshellarg($livePostUrl);
+        $idxCmd = escapeshellarg($pythonBin) . ' ' . escapeshellarg($indexingScript) . ' --ping-only';
         exec($idxCmd, $idxOut, $idxCode);
         if ($idxCode === 0) {
-            echo "  ✓ [5/5] Google Indexing API: Submitted {$livePostUrl} successfully!\n";
+            echo "  ✓ [5/5] GSC Sitemap: Pinged sitemap.xml for {$livePostUrl}!\n";
         } else {
-            echo "  ⚠️ [5/5] Google Indexing API notice: " . implode(" ", array_slice($idxOut, -1)) . "\n";
+            echo "  ⚠️ [5/5] GSC Sitemap notice: " . implode(" ", array_slice($idxOut, -1)) . "\n";
+        }
+    }
+
+    // 6. Auto-syndicate the daily 06:30 AM IST flagship dispatch to Dev.to (DA 92 backlink)
+    if (str_contains((string) ($p->slot_label ?? ''), '06:30 AM')) {
+        $devtoScript = __DIR__ . '/syndicate-to-devto.php';
+        if (file_exists($devtoScript)) {
+            $phpBin = defined('PHP_BINARY') && PHP_BINARY ? PHP_BINARY : '/opt/homebrew/bin/php';
+            $devtoCmd = escapeshellarg($phpBin) . ' ' . escapeshellarg($devtoScript) . ' --slug=' . escapeshellarg($p->slug) . ' 2>&1';
+            exec($devtoCmd, $devtoOut, $devtoCode);
+            if ($devtoCode === 0) {
+                echo "  ✓ [6/6] Dev.to Flagship Syndication completed for {$p->slug}\n";
+            } else {
+                echo "  ⚠️ [6/6] Dev.to syndication notice: " . implode(" ", array_slice($devtoOut, -2)) . "\n";
+            }
         }
     }
 

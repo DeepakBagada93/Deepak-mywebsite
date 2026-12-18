@@ -103,52 +103,46 @@ def ping_sitemap():
 
 
 def submit_urls(urls):
-    quota_used = get_daily_quota_used()
-    quota_remaining = max(0, MAX_DAILY_QUOTA - quota_used)
-    print(f"📊 Daily Quota: {quota_used}/{MAX_DAILY_QUOTA} used ({quota_remaining} remaining today)")
+    """
+    Google Indexing API (indexing/v3 URL_UPDATED) is strictly restricted to
+    JobPosting and BroadcastEvent pages and is disabled for standard site content.
+    Instead, this verifies HTTP 200, refreshes the XML sitemap in Search Console,
+    and inspects the target URL(s) via the read-only URL Inspection API.
+    """
+    print("ℹ️ Google Indexing API (URL_UPDATED) is disabled (only supported for JobPosting / BroadcastEvent).")
+    valid_urls = []
+    for u in urls:
+        if "/public/" in u:
+            print(f"  🛑 Refusing legacy /public/ URL: {u}")
+            continue
+        if not verify_http_200(u):
+            print(f"  ⚠️ Skipping non-200 URL: {u}")
+            continue
+        valid_urls.append(u)
 
-    if quota_remaining <= 0:
-        print(f"⚠️ Daily quota reached. Skipping Google Indexing API submission.")
+    if not valid_urls:
         return 0
 
-    to_submit = urls[:quota_remaining]
+    ping_sitemap()
+
     try:
-        creds_idx = service_account.Credentials.from_service_account_file(
+        creds_sc = service_account.Credentials.from_service_account_file(
             KEY_PATH,
-            scopes=["https://www.googleapis.com/auth/indexing"]
+            scopes=["https://www.googleapis.com/auth/webmasters.readonly"]
         )
-        service_idx = build("indexing", "v3", credentials=creds_idx)
-        success = 0
-
-        for i, u in enumerate(to_submit, 1):
-            if "/public/" in u:
-                print(f"  [{i}/{len(to_submit)}] 🛑 Refusing to submit legacy /public/ URL: {u}")
-                continue
-            if not verify_http_200(u):
-                print(f"  [{i}/{len(to_submit)}] ⚠️ Skipping non-200 URL: {u}")
-                continue
-            try:
-                body = {"url": u, "type": "URL_UPDATED"}
-                service_idx.urlNotifications().publish(body=body).execute()
-                print(f"  [{i}/{len(to_submit)}] ✓ Submitted: {u}")
-                success += 1
-                record_quota_used(1)
-                time.sleep(0.1)
-            except HttpError as he:
-                if he.resp.status == 429:
-                    print(f"  [{i}/{len(to_submit)}] 🛑 Google 429 Rate limit reached. Stopping batch.")
-                    record_quota_used(MAX_DAILY_QUOTA)
-                    break
-                else:
-                    print(f"  [{i}/{len(to_submit)}] ✗ Error: {u} -> {he}")
-            except Exception as e:
-                print(f"  [{i}/{len(to_submit)}] ✗ Error: {u} -> {e}")
-
-        print(f"✅ Successfully notified Google for {success}/{len(to_submit)} URLs.")
-        return success
+        service_sc = build("searchconsole", "v1", credentials=creds_sc)
+        for u in valid_urls:
+            r = service_sc.urlInspection().index().inspect(body={
+                "inspectionUrl": u,
+                "siteUrl": f"{SITE_URL}/"
+            }).execute().get("inspectionResult", {}).get("indexStatusResult", {})
+            verdict = r.get("verdict", "UNKNOWN")
+            cov = r.get("coverageState", "UNKNOWN")
+            print(f"  🔍 Inspected: {u} -> {verdict} ({cov})")
     except Exception as e:
-        print(f"Indexing API Error: {e}")
-        return 0
+        print(f"  ⚠️ URL Inspection notice: {e}")
+
+    return len(valid_urls)
 
 
 def fetch_sitemap_urls():

@@ -36,6 +36,9 @@ const BANNED_PHRASES = [
   'circle back', 'touch base', 'world-class', 'best-in-class', 'unlock the power',
 ];
 
+const ctaPrefix = opt('cta-prefix', 'https://deepakbagada.in/products/');
+const allowLight = flag('allow-light');
+
 const manifestFile = opt('manifest');
 let files = [];
 let subjects = [];
@@ -94,14 +97,15 @@ for (const item of files) {
   const unresolved = html.match(/\{\{[A-Z_]+\}\}/g);
   if (unresolved) fails.push(`unresolved_placeholders:${[...new Set(unresolved)].join('|')}`);
 
-  if (!/#07090d|#0a0c10|#0b0d10|#0e1117/i.test(html)) fails.push('dark_palette_missing');
+  if (!allowLight && !/#07090d|#0a0c10|#0b0d10|#0e1117/i.test(html)) fails.push('dark_palette_missing');
   if (!/max-width:\s*600px/i.test(html)) fails.push('container_width_not_600');
   if (/<img\b/i.test(html)) fails.push('image_tag_found');
   if (/<script\b/i.test(html)) fails.push('script_tag_found');
   if (/<link[^>]+rel=["']stylesheet/i.test(html)) fails.push('external_stylesheet_found');
   if (/@import\s+url/i.test(html)) fails.push('css_import_found');
   if (!/display\s*:\s*none/i.test(html)) fails.push('preheader_hidden_missing');
-  if (!/href="https:\/\/deepakbagada\.in\/products\//i.test(html)) fails.push('product_cta_missing');
+  const ctaPattern = new RegExp('href="' + ctaPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  if (!ctaPattern.test(html)) fails.push('product_cta_missing');
   if (!/[$₹]/.test(html)) fails.push('price_missing');
   if (!/unsubscribe/i.test(html)) fails.push('unsubscribe_missing');
   if (!/junagadh/i.test(html) || !/362001/.test(html)) fails.push('physical_address_missing');

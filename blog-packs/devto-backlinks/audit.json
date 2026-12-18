@@ -1,0 +1,27 @@
+[
+  {
+    "file": "fastmcp-langgraph-multi-agent-swarm-2026.md",
+    "checks": 15,
+    "failed": 0
+  },
+  {
+    "file": "nextjs-15-image-compression-sub-10ms-webassembly-2026.md",
+    "checks": 15,
+    "failed": 0
+  },
+  {
+    "file": "pydantic-ai-vs-langgraph-5-benchmark-showdowns-2026.md",
+    "checks": 15,
+    "failed": 0
+  },
+  {
+    "file": "why-we-killed-kubernetes-microservices-monolith-2026.md",
+    "checks": 15,
+    "failed": 0
+  },
+  {
+    "file": "why-we-migrated-aws-to-vps-45k-monthly-cut-2026.md",
+    "checks": 15,
+    "failed": 0
+  }
+]

@@ -264,20 +264,20 @@ if (file_exists($memoryFile)) {
     echo "  ✓ Logged to memory.md.\n";
 }
 
-// ─── Step 5: Google Indexing API Notification ────────────────────────────────
-echo "⏳ [5/5] Submitting URL to Google Indexing API...\n";
+// ─── Step 5: GSC Sitemap Ping (No Indexing API URL_UPDATED for blog posts) ───
+echo "⏳ [5/5] Pinging sitemap in Google Search Console...\n";
 $pythonBin = base_path('.venv/bin/python');
 if (!file_exists($pythonBin)) {
     $pythonBin = 'python3';
 }
 $indexingScript = base_path('scripts/google-indexing.py');
 if (file_exists($indexingScript)) {
-    $idxCmd = escapeshellarg($pythonBin) . ' ' . escapeshellarg($indexingScript) . ' --url ' . escapeshellarg($liveUrl);
+    $idxCmd = escapeshellarg($pythonBin) . ' ' . escapeshellarg($indexingScript) . ' --ping-only';
     exec($idxCmd, $idxOut, $idxCode);
     if ($idxCode === 0) {
-        echo "  ✓ Google Indexing API: Submitted {$liveUrl} successfully!\n";
+        echo "  ✓ GSC Sitemap: Refreshed sitemap.xml for {$liveUrl}!\n";
     } else {
-        echo "  ⚠️ Google Indexing API notice: " . implode(" ", array_slice($idxOut, -1)) . "\n";
+        echo "  ⚠️ GSC Sitemap notice: " . implode(" ", array_slice($idxOut, -1)) . "\n";
     }
 }
 

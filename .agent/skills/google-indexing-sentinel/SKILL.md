@@ -19,15 +19,15 @@ description: >
 > - **Week 2–4**: Maintain daily 80-URL rotation to index new journal dispatches, library additions, and product pages with strict 190/day quota protection.
 >
 > **CORE MISSION & ARCHITECTURAL GUARDRAILS**:
-> 1. **Zero 429 Errors**: Google Indexing API enforces a hard ceiling of **200 publish requests/day per project**. This sentinel enforces a safe local counter buffer (max 190/day) and automatically halts before hitting Google's rate limiter.
-> 2. **HTTP 200 Preflight Gate**: Never notify Google about a URL without verifying it responds with HTTP 200. Submitting 404s damages site crawl quality scores in Google Search Console.
+> 1. **Zero Google Indexing API (`URL_UPDATED`) Abuse**: Google's Indexing API (`indexing/v3`) is **strictly restricted** by Google to `JobPosting` and `BroadcastEvent` (inside `VideoObject`) pages. Do **NOT** submit journal posts, digital products, tools, library pages, or service pages to the Indexing API. Instead, rely on **XML Sitemap submission** (`searchconsole/v1` Sitemaps API), **read-only URL Inspection API** (`urlInspection`), **internal link equity**, and **IndexNow** (for Bing/Yandex).
+> 2. **HTTP 200 Preflight Gate**: Never include or link a URL without verifying it responds with HTTP 200. Submitting 404s damages site crawl quality scores in Google Search Console.
 > 3. **The Anti-Crawl Waste Shield**: 
 >    - **Zero `/public/` Leakage**: Never generate, link, or submit URLs containing `/public/`. The web server enforces 1-hop HTTP 301 redirects to clean URLs, and `robots.txt` explicitly disallows `/public/` to prevent crawl budget depletion.
 >    - **Canonical Parameter Hygiene**: All filter URLs (`?category=...`, `?page=...`) must carry self-referential or base-hub canonical tags (e.g., `<link rel="canonical" href="https://deepakbagada.in/products">`) so Google categorizes them cleanly as "Alternate page with proper canonical tag" without diluting PageRank.
 > 4. **The Anti-Deletion Guard**: NEVER delete a URL simply because its status is `"Discovered - currently not indexed"` or `"Crawled - currently not indexed"`.
 >    - *"Discovered"* means Google added the URL to its pending crawl schedule, but Googlebot has not visited yet (`lastCrawlTime = None`). Deleting it creates 404 dead links when Googlebot visits, damaging domain trust.
 >    - *"Crawled"* means Google visited but requires stronger internal authority. Resolve by injecting internal cross-links from high-PageRank indexed pillar articles.
-> 5. **Weekly & Event-Driven Sitemap Resubmission**: XML sitemaps must reflect exact published canonical URLs with accurate `lastmod` timestamps.
+> 5. **Weekly & Event-Driven Sitemap Resubmission**: XML sitemaps must reflect exact published canonical URLs with accurate `lastmod` timestamps, pinged via Search Console Sitemaps API.
 
 ---
 
@@ -48,11 +48,11 @@ The sentinel comes with dedicated automation scripts located at [sentinel.py](fi
 # 4. Generate Safe 301 Consolidation Map for stale/404 content (Zero 404s):
 .venv/bin/python3 .agent/skills/google-indexing-sentinel/scripts/sentinel.py --consolidate
 
-# 5. Submit a specific newly published URL to Google Indexing API:
+# 5. Verify HTTP 200 + inspect a specific URL via Search Console URL Inspection API (no Indexing API push):
 .venv/bin/python3 .agent/skills/google-indexing-sentinel/scripts/sentinel.py --url https://deepakbagada.in/products/<slug>
 
-# 6. Execute compliant daily rotation batch (80 URLs with anti-burst 300ms pacing):
-.venv/bin/python3 scripts/run_compliant_indexing_cron.py --batch-size=80
+# Note: Do NOT use Indexing API (URL_UPDATED) batch scripts for blog/product/tool URLs.
+# Use --sitemap on publish and --rescue for internal linking.
 ```
 
 ---
@@ -228,6 +228,9 @@ flowchart TD
 ### Phase 4: Multi-Platform Authority & Autonomous Sentinel (Days 8–10)
 - **Day 8: High-DA Backlink Syndication**
   - Syndicate 1–2 flagship articles to Dev.to (DA 92) with verified `canonical_url` pointing to `https://deepakbagada.in/journal/...` to accelerate Googlebot re-crawl and external trust flow.
+  - **Automated pack**: `python3 .agent/skills/google-indexing-sentinel/scripts/devto_backlink_builder.py --out blog-packs/devto-backlinks` pulls 5 flagship posts, converts them to Dev.to markdown, absolutises every internal link and writes `canonical_url` front matter.
+  - **Audit gate**: `python3 .agent/skills/google-indexing-sentinel/scripts/audit_devto_backlinks.py` must exit 0 (canonical match, no relative links, no page chrome, balanced fences, ≥600 words).
+  - **Publish**: `DEVTO_API_KEY=... python3 .agent/skills/google-indexing-sentinel/scripts/publish_devto.py --all --publish` (draft by default; `--publish` to go live). See `blog-packs/devto-backlinks/README.md` for the cadence and manual fallback.
 - **Day 9: Full URL Inspection Audit**
   - Run `sentinel.py --audit` across a 50-URL representative sample.
   - Confirm indexation pass rate remains > 95%.

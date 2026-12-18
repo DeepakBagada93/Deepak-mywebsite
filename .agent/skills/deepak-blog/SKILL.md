@@ -62,9 +62,9 @@ description: >
 > - **Step 2 — Anti-Duplication & Live DB Collision Pre-Check**: Run `php .agent/skills/deepak-blog/scripts/check-collision.php "<Keyword or Slug>"`. Prohibit duplicate numeric suffixes (`-[0-9]+` like `-2`, `-3` strictly banned; year `2026` allowed).
 > - **Step 3 — Write 1 High-Value Dispatch Payload**: (1,400–2,000+ words, clean high-CTR bracket-free title, front-loaded keyword, first-person Deepak Bagada voice, AEO 40–60 word direct answer block, Key Takeaways box, visual architecture diagram via Mermaid or clean SVG/ASCII, runnable multi-file code, comparison/pricing table, "When NOT to Use This" section, **mandatory Contextual Product Monetization Box**, 2–4 authoritative external citations, 3–5 internal cluster links including `/tools/*` utilities, 4 FAQs).
 > - **Step 4 — Pre-Publish Audit**: Run `node .agent/skills/deepak-blog/scripts/audit-blog.mjs` to ensure 0 FAIL (checks title length 50-60 chars, zero brackets, AEO answer block, takeaways, visual architecture, comparison table, word count, product monetization bridge, no generic stock photos, no speculative tool versions, anti-slop).
-> - **Step 5 — Direct Push to Live DB + Frontend**: Run `php .agent/skills/deepak-blog/scripts/publish-single-post.php` to insert/upsert directly into Hostinger Live MySQL DB (`posts` table), update `data/posts.php`, clear application cache, log to `memory.md`, and **automatically dispatch the URL to the Google Indexing API**.
+> - **Step 5 — Direct Push to Live DB + Frontend**: Run `php .agent/skills/deepak-blog/scripts/publish-single-post.php` to insert/upsert directly into Hostinger Live MySQL DB (`posts` table), update `data/posts.php`, clear application cache, log to `memory.md`, and **ping the XML sitemap in Google Search Console** (no Google Indexing API `URL_UPDATED`, which is restricted to `JobPosting` and `BroadcastEvent`).
 > - **Step 6 — Live URL Quality Audit**: Script automatically verifies `https://deepakbagada.in/journal/<slug>` for HTTP 200, SEO title, meta description, H1, content formatting, and visual architecture layout.
-> - **Step 7 — Google Indexing API & GSC Sitemaps Dispatch**: Handled natively in step 5 via `scripts/google-indexing.py --url <liveUrl>`. Triggers real-time Googlebot crawl notification (`URL_UPDATED`) protected by the `google-indexing-sentinel` quota engine (HTTP 200 preflight check, daily 190 cap, and graceful 429 handling). Sitemap submission pings full XML sitemap.
+> - **Step 7 — GSC Sitemaps Dispatch**: Handled natively in step 5 via `scripts/google-indexing.py --ping-only` (or `sentinel.py --sitemap`). Refreshes `https://deepakbagada.in/sitemap.xml` in Google Search Console without misusing the `URL_UPDATED` Indexing API.
 > - **Step 7B — Flagship Multi-Platform Syndication & High-DA Backlink Push (Dev.to DA 92)**: For each daily publishing session, syndicate the primary Flagship Dispatch (or pass `--syndicate-devto` during publish) to Dev.to via `php .agent/skills/deepak-blog/scripts/syndicate-to-devto.php --slug=<slug>`. Automatically sets `<link rel="canonical" href="https://deepakbagada.in/journal/<slug>">`, converts internal relative paths to absolute backlinks, and embeds the contextual author bridge linking to `deepakbagada.in`, `/products`, and `/tools` to pass PageRank and elevate domain authority.
 > - **Step 8 — Advance to Next Dispatch**: Proceed to the next topic only after current is verified live (up to the current phase quota: 7/day in Phase 3).
 > - **ZERO GIT PUSH NEEDED**: Publishing goes directly into the live database and updates local files. Zero git commits/pushes protects search engine indexing stability.
@@ -210,12 +210,12 @@ Match your article topic to the exact right product from Deepak Bagada's store:
 | **Free Lead Magnet (Universal)** | **AI Project Kickoff Skills Kit** | `/products/ai-project-kickoff-skills-kit` | **FREE (₹0)** | Free scoping, intake, and risk assessment skill for developers. |
 | **High-Ticket Custom Builds** | **Deepak Bagada Systems Advisory** | `/#contact` / `/services/ai-development` | **₹3L–₹25L** | Full custom AI agent engineering, enterprise RAG, and high-speed web apps. |
 
-### Mandatory Mid-Article Product Callout Box:
+### Mandatory Bottom Implementation Resources Box (75/25 Citable-vs-Conversion Split):
 
-Every published post MUST include a visual, high-converting product callout box placed right after the primary technical blueprint or architecture diagram:
+To maximize AI citation rates across Perplexity, ChatGPT Search, Claude, and Google AI Overviews, **never place commercial `₹` product pitches inside the top or mid-article technical answer chunks**. Keep the top 75% (Quick Answer, Definitions, Architecture Diagram, Benchmarks, and Code) strictly neutral and reference-grade, and place the contextual product callout box in the bottom **Implementation Resources** section (after `When NOT to Use This Architecture` and before `Frequently Asked Questions`):
 
 ```markdown
-> ⚡ **Production Toolkit & Commercial Architecture:**  
+> ⚡ **Implementation Resources & Commercial Architecture:**  
 > Looking to deploy this without weeks of trial-and-error? Download the **[Product Title](/products/<slug>)** (₹<price> — includes production-grade CLI, deterministic test suite, and commercial client license) or grab all 4 core toolkits in **[The AI Systems Master Bundle](/products/agent-skills-master-bundle)**. For custom enterprise deployments (₹3L–₹25L), schedule an engineering review at **[Deepak Bagada Systems Advisory](/#contact)**.
 ```
 
@@ -368,6 +368,9 @@ To rank #1 and defeat Google Helpful Content Updates:
 4. **Runnable Multi-File Code**: Complete, non-toy implementations with clear language tags and file paths (`# app/agents/router.py`).
 5. **Visual Architecture Diagram**: Clean Mermaid flowchart (` ```mermaid ... ``` `) illustrating data flows, state machines, or worker queues to cut bounce rates below 40%.
 6. **Zero Speculative Versions**: Target production-stable frameworks only (Next.js 15, Laravel 11/12, Claude 3.5/3.7, DeepSeek R1, Python 3.12/3.13). Never invent Next.js 16+, Laravel 13+, GPT-6.
+7. **Zero Shared Boilerplate**: Every article's operational runbook, failure-mode checklist, and deployment notes MUST be uniquely authored for that topic's stack. Reusing identical generic checklists or rollout paragraphs across dispatches is strictly banned.
+8. **1,400+ Word & Zero-Warning Gate**: Target **1,400–2,000+ words** with a **40–60 word high-density Quick Answer** block after the entity definition, explicit `"I built..."` first-person proof, and **3–5 relevant internal links**.
+9. **Schedule Runway Governance**: Maintain at least **5–7 days** of future dispatches queued in `scheduled_posts` via `save-scheduled-posts.php`, verified daily with `audit-daily-cadence.php`.
 
 ---
 
@@ -456,15 +459,13 @@ Run this strict closed loop for each article up to today's phase quota (Phase 1:
 
 To maximize organic search footprint without exhausting Googlebot crawl budget or triggering "Discovered - currently not indexed" backlogs, `deepak-blog` adheres to strict Google Webmaster & Indexing Guidelines:
 
-### 1. Dual-Track Indexing Architecture:
-* **Track 1: Google Indexing API (`URL_UPDATED`)**:
-  - Automatically fired on publication via `scripts/google-indexing.py --url <url>`.
-  - Bypasses days-long passive crawl delays; queues immediate render & indexing.
-  - Quota & Preflight Governance (via `google-indexing-sentinel`): Preflights URL for HTTP 200 (prevents 404 indexing), tracks daily project quota in `.agent/indexing_quota.json` (ceiling 190/day), and catches 429 rate limit exceptions gracefully without failing blog dispatches.
-  - Phase 2 dispatches (5 posts/day) consume only **2.5% of the daily quota**, keeping a massive safety margin.
-* **Track 2: Clean Dynamic XML Sitemap (`https://deepakbagada.in/sitemap.xml`)**:
-  - Automatically pings GSC Sitemaps API upon batch completions.
+### 1. Sitemap-First & Internal-Link Indexing Architecture:
+* **Track 1: Clean Dynamic XML Sitemap (`https://deepakbagada.in/sitemap.xml`)**:
+  - Automatically pings GSC Sitemaps API (`scripts/google-indexing.py --ping-only`) upon publication/batch completions.
+  - **No Google Indexing API (`URL_UPDATED`)**: Google restricts `indexing/v3` to `JobPosting` and `BroadcastEvent` pages; blog posts must never be pushed via `URL_UPDATED`.
   - **Thin Post Crawl Protection**: Posts with word count < 900 words, duplicate variant slugs, and 410 gone slugs are automatically filtered out of the sitemap in `App\Http\Controllers\SitemapController`. This forces Googlebot to focus 100% of its crawl budget exclusively on substantial, monetizable assets.
+* **Track 2: Internal Link Equity & High-DA Syndication**:
+  - Every new article is cross-linked from relevant pillar pages and `/journal` hubs, and flagship posts are syndicated to Dev.to with `canonical_url` pointing back to `deepakbagada.in`.
 
 ### 2. Search Console Driven Content Strategies (Validated October 2026):
 Empirical Search Console analytics reveal clear high-performing topical clusters:
@@ -492,6 +493,9 @@ All scripts are located in `.agent/skills/deepak-blog/scripts/`:
 | `scripts/audit-live-url.mjs` | Live URL audit (HTTP 200, title, meta description, H1, word count, visual architecture, JSON-LD) |
 | `scripts/trend-research.mjs` | Scaffolds viral topic queue with automated phase detection (`--preset phase-2` / `--count 5`) |
 | `scripts/publish-queue.mjs` | Multi-item sequential runner that calls `publish-single-post.php` item-by-item (supports `--limit 5`) |
+| `scripts/save-scheduled-posts.php` | Inserts/updates upcoming dispatches into Hostinger `scheduled_posts` table with IST slots |
+| `scripts/process-scheduled-posts.php` | Cron-driven auto-publisher that promotes due `scheduled_posts` to live `posts` and pings GSC sitemap |
+| `scripts/audit-daily-cadence.php` | Audits today's quota, upcoming schedule quality gate, calendar runway, DB latency, and heartbeat |
 
 ---
 
@@ -502,7 +506,9 @@ All scripts are located in `.agent/skills/deepak-blog/scripts/`:
 - ❌ **No Missing Product Monetization Bridges**: Articles must contextually cross-sell a digital product (`/products/*`) or consulting advisory (`/#contact`).
 - ❌ **No Git Pushes for Publishing**: Content is served dynamically from the remote MySQL database.
 - ❌ **No Batch Writing**: Writing all articles at once without publishing and auditing one-by-one is strictly forbidden.
-- ❌ **Never Exceed Current Phase Quota**: In Phase 2 (Oct 12 – Nov 10, 2026), strictly limit output to 5 dispatches per batch/run.
+- ❌ **Never Exceed Current Phase Quota**: Respect the active date-driven quota (Phase 1: 3/day, Phase 2: 5/day, Phase 3: 7/day, Phase 4: 10/day).
+- ❌ **No Shared Boilerplate Padding**: Never copy-paste identical runbooks, rollout checklists, or regional sizing paragraphs across articles.
+- ❌ **No Sub-1,400-Word Thin Dispatches**: Every scheduled or published dispatch must pass `audit-blog.mjs` at ≥1,400 words with 0 FAILs.
 - ❌ **No Numeric Suffix Slugs**: Slugs ending in `-2`, `-3`, `-v2` are banned.
 - ❌ **No Generic Stock Photos**: Banned. Technical Mermaid flowcharts, SVG system diagrams, and terminal code blocks only.
 - ❌ **No Speculative or Hallucinated Framework Versions**: Banned (Next.js 16+, Laravel 13+, GPT-6). Ground all tutorials in active production-stable frameworks.

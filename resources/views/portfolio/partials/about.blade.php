@@ -9,7 +9,9 @@
         <div class="about__grid">
             <figure class="about__figure reveal" data-reveal>
                 <picture>
-                    <source srcset="/images/about-portrait.webp" type="image/webp">
+                    <source srcset="/images/about-portrait-480.webp 480w, /images/about-portrait-720.webp 720w, /images/about-portrait.webp 1122w"
+                            sizes="(max-width: 767px) 92vw, 440px"
+                            type="image/webp">
                     <img src="/images/about-portrait.png" 
                          alt="Deepak Bagada — Best AI Expert, AI Developer & AI Agent Architect in Junagadh Gujarat India" 
                          title="Deepak Bagada — Best AI Expert in Junagadh, Gujarat, India"
@@ -106,8 +108,8 @@
                 <li class="timeline__entry reveal" data-reveal>
                     <p class="timeline__year">2024</p>
                     <div class="timeline__body">
-                        <h3 class="timeline__title">Launched Curro: GEO &amp; AI Citation Engine</h3>
-                        <p>Shipped Curro, India's #1 Generative Engine Optimization (GEO/AEO) platform tracking live brand citations across ChatGPT Search, Perplexity, and Google AI Overviews.</p>
+                        <h3 class="timeline__title">Launched Curro: Remote Brand Brain MCP</h3>
+                        <p>Shipped Curro, a Remote Streamable HTTP MCP server for brand Taste DNA, source-linked RAG, India compliance guardrails, social distribution, and Google/Meta Ads inside Claude, ChatGPT, and Cursor.</p>
                     </div>
                 </li>
                 <li class="timeline__entry reveal" data-reveal>

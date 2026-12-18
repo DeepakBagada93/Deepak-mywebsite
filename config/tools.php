@@ -58,7 +58,33 @@ return [
         'name' => 'Image Compressor',
         'slug' => 'image-compressor',
         'icon' => '📉',
+        'seo_title' => 'Free Image Compressor Online: JPG, PNG, WebP | Deepak',
+        'seo_description' => 'Compress JPG, PNG, and WebP images up to 80% smaller right in your browser with zero server uploads. Boost Core Web Vitals and LCP scores instantly.',
         'description' => 'Compress JPG, PNG, and WebP images instantly in your browser to speed up your website.',
+        'long_description' => 'Large, unoptimized images are the #1 cause of slow Largest Contentful Paint (LCP) and high bounce rates. This client-side Image Compressor uses HTML5 Canvas encoding to shrink JPG, PNG, and WebP payloads locally in your browser memory—no file ever touches a remote server, making it safe for client assets, product mockups, and private screenshots.',
+        'use_cases' => [
+            'Optimize hero banners and product thumbnails to pass Google Core Web Vitals (LCP < 2.5s).',
+            'Shrink blog and documentation screenshots before uploading to CMS or Git repositories.',
+            'Batch-reduce heavy mobile photos for faster WhatsApp, email, and landing page delivery.',
+        ],
+        'faq' => [
+            [
+                'q' => 'How much file size reduction can I expect with this Image Compressor?',
+                'a' => 'Typical JPG and WebP photos compress by 50% to 80% at 75%–85% quality with virtually no visible degradation on retina or mobile screens.',
+            ],
+            [
+                'q' => 'Are my images uploaded to a server during compression?',
+                'a' => 'No. All decoding and re-encoding happens 100% locally inside your browser using HTML5 Canvas APIs, so sensitive client or product assets never leave your device.',
+            ],
+            [
+                'q' => 'Which image formats are supported?',
+                'a' => 'You can compress JPG/JPEG, PNG, and WebP images, adjust target quality, preview before-and-after file sizes, and download the optimized file immediately.',
+            ],
+            [
+                'q' => 'Does compressing images remove transparency in PNGs?',
+                'a' => 'When exporting as PNG or WebP, alpha transparency is preserved. Exporting as JPG flattens transparent areas onto a solid background.',
+            ],
+        ],
         'keywords' => 'image compressor online, compress image free, reduce image size, local image compression',
         'category' => 'Image Tools',
         'category_slug' => 'image',
@@ -108,7 +134,33 @@ return [
         'name' => 'JPG to PNG',
         'slug' => 'jpg-to-png',
         'icon' => '🔃',
+        'seo_title' => 'JPG to PNG Converter Online — Lossless & Free | Deepak',
+        'seo_description' => 'Convert JPG and JPEG photos to lossless PNG format 100% locally in your browser. Zero uploads, zero watermarks, instant high-resolution download.',
         'description' => 'Convert standard JPG/JPEG photos into PNG format seamlessly right in your browser.',
+        'long_description' => 'When you need lossless pixel fidelity for UI mockups, sharp text overlays, print workflows, or subsequent alpha-channel editing, converting JPG to PNG prevents generational JPEG compression artifacts. Everything runs client-side via native browser Canvas rendering—no queues, no file size paywalls, and no server storage.',
+        'use_cases' => [
+            'Prepare crisp lossless PNG assets before importing into Figma, Canva, or Photoshop.',
+            'Convert JPEG screenshots with UI text or diagrams into PNG to stop further compression blur.',
+            'Generate standard PNG files required by legacy CMS, e-commerce, or print uploaders.',
+        ],
+        'faq' => [
+            [
+                'q' => 'Does converting JPG to PNG improve the original photo quality?',
+                'a' => 'Converting to PNG preserves every existing pixel losslessly so no additional JPEG artifacts are introduced during future edits or re-saves.',
+            ],
+            [
+                'q' => 'Why is the converted PNG file larger than the original JPG?',
+                'a' => 'JPG uses lossy compression while PNG uses lossless DEFLATE compression, which keeps exact pixel data intact and naturally produces a larger file for photographic scenes.',
+            ],
+            [
+                'q' => 'Is there a limit on how many JPG files I can convert?',
+                'a' => 'No. Because conversion runs locally on your own CPU/browser without server bandwidth, there are zero daily caps or watermarks.',
+            ],
+            [
+                'q' => 'Does this converter upload my photos to the cloud?',
+                'a' => 'Never. Your JPG files stay strictly inside your browser tab memory and are discarded as soon as you close or refresh the page.',
+            ],
+        ],
         'keywords' => 'JPG to PNG converter, convert JPEG to PNG online, free image tools',
         'category' => 'Image Tools',
         'category_slug' => 'image',
@@ -120,7 +172,33 @@ return [
         'name' => 'JSON Formatter',
         'slug' => 'json-formatter',
         'icon' => '{}',
+        'seo_title' => 'JSON Formatter & Validator Online — Zero Upload | Deepak',
+        'seo_description' => 'Format, beautify, minify, and validate JSON payloads locally in your browser. Catch syntax errors with line numbers without leaking API data.',
         'description' => 'Format, beautify, and validate JSON data online. A fast, free, no-upload tool for developers.',
+        'long_description' => 'Pasting production API responses, JWT payloads, or webhook logs into random third-party JSON formatters risks leaking API keys and customer PII. This JSON Formatter parses, validates, pretty-prints (2 or 4 spaces), and minifies JSON 100% locally in JavaScript—with instant syntax error diagnostics and zero network requests.',
+        'use_cases' => [
+            'Inspect and pretty-print minified REST, GraphQL, or MCP tool-call JSON payloads.',
+            'Validate JSON config files (package.json, tsconfig.json, n8n workflows) for trailing commas or syntax errors.',
+            'Minify structured JSON before embedding into environment variables or API test requests.',
+        ],
+        'faq' => [
+            [
+                'q' => 'Is it safe to paste production API responses or tokens here?',
+                'a' => 'Yes. Validation and formatting run strictly in your local browser JavaScript engine with zero external API calls or logging.',
+            ],
+            [
+                'q' => 'What JSON syntax errors can this validator catch?',
+                'a' => 'It catches missing or trailing commas, unquoted keys, single-quoted strings, unclosed brackets/braces, and invalid escape sequences.',
+            ],
+            [
+                'q' => 'Can I both beautify and minify JSON?',
+                'a' => 'Yes—switch between formatted (indented) output for readability and minified single-line output for compact storage or HTTP payloads.',
+            ],
+            [
+                'q' => 'Does it support large nested JSON payloads?',
+                'a' => 'Yes. Because it uses native browser JSON.parse and JSON.stringify, multi-megabyte nested payloads format in milliseconds.',
+            ],
+        ],
         'keywords' => 'JSON formatter, JSON beautifier, validate JSON online, free developer tools',
         'category' => 'Developer Tools',
         'category_slug' => 'developer',

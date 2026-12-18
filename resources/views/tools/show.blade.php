@@ -92,6 +92,44 @@
             </div>
         </div>
 
+        {{-- Tool-Specific Overview & Use Cases --}}
+        @if (! empty($tool['long_description']) || ! empty($tool['use_cases']))
+        <div class="tool-page__howto" data-reveal>
+            <h2 class="tool-page__h2">About {{ $tool['name'] }}</h2>
+            @if (! empty($tool['long_description']))
+                <p class="tool-page__desc" style="max-width:74ch;margin-bottom:1.25rem;">{{ $tool['long_description'] }}</p>
+            @endif
+            @if (! empty($tool['use_cases']))
+                <div class="tool-page__steps">
+                    @foreach ($tool['use_cases'] as $idx => $useCase)
+                    <div class="tool-page__step">
+                        <span class="mono tool-page__step-num">0{{ $idx + 1 }}</span>
+                        <div>
+                            <h3 class="tool-page__step-title">Use Case {{ $idx + 1 }}</h3>
+                            <p class="tool-page__step-desc">{{ $useCase }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+        @endif
+
+        {{-- Tool-Specific FAQs (matches FAQPage JSON-LD) --}}
+        @if (! empty($tool['faq']))
+        <div class="tool-page__howto" data-reveal>
+            <h2 class="tool-page__h2">{{ $tool['name'] }} — Frequently Asked Questions</h2>
+            <div class="tool-page__features">
+                @foreach ($tool['faq'] as $item)
+                <div class="tool-page__feature">
+                    <h3>{{ $item['q'] }}</h3>
+                    <p>{{ $item['a'] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
         {{-- Related Tools --}}
         @if (count($relatedTools) > 0)
         <div class="tool-page__related" data-reveal>
@@ -113,56 +151,6 @@
             </div>
         </div>
         @endif
-
-        {{-- Schema Markup --}}
-        @php
-            $schema = [
-                '@context' => 'https://schema.org',
-                '@graph' => [
-                    [
-                        '@type' => 'WebApplication',
-                        'name' => $tool['name'],
-                        'url' => config('site.url') . '/tools/' . $tool['slug'],
-                        'applicationCategory' => 'Utility',
-                        'operatingSystem' => 'Web Browser',
-                        'offers' => [
-                            '@type' => 'Offer',
-                            'price' => '0',
-                            'priceCurrency' => 'INR',
-                        ],
-                        'author' => [
-                            '@type' => 'Person',
-                            'name' => 'Deepak Bagada',
-                            'url' => 'https://deepakbagada.in',
-                        ],
-                    ],
-                    [
-                        '@type' => 'BreadcrumbList',
-                        'itemListElement' => [
-                            [
-                                '@type' => 'ListItem',
-                                'position' => 1,
-                                'name' => 'Tools',
-                                'item' => config('site.url') . '/tools',
-                            ],
-                            [
-                                '@type' => 'ListItem',
-                                'position' => 2,
-                                'name' => $tool['category'],
-                                'item' => route('tools.category', ['category' => $tool['category_slug']]),
-                            ],
-                            [
-                                '@type' => 'ListItem',
-                                'position' => 3,
-                                'name' => $tool['name'],
-                                'item' => config('site.url') . '/tools/' . $tool['slug'],
-                            ],
-                        ],
-                    ],
-                ],
-            ];
-        @endphp
-        <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
     </div>
 </section>
 @endsection

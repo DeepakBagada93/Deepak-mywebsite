@@ -496,8 +496,6 @@ code { font-family: var(--mono); font-size: 0.85em; }
     font-weight: 700;
     font-family: var(--mono);
 }
-    font-family: var(--mono);
-}
 
 /* Primary Desktop CTA */
 .doc-cta-btn {

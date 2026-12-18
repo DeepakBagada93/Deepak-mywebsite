@@ -4494,3 +4494,1108 @@
   - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/why-multi-agent-swarms-fail-on-step-12-the-valkey-fix-4o8b with canonical tag pointing to `https://deepakbagada.in/journal/why-multi-agent-swarms-fail-valkey-checkpoint-fix-2026`
 
   - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/valkey-vs-redis-100k-qps-agent-queue-benchmarks-2026-3g23 with canonical tag pointing to `https://deepakbagada.in/journal/valkey-vs-redis-agent-queue-benchmarks-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/vibe-coding-at-scale-cursor-20-claude-code-2026-73i with canonical tag pointing to `https://deepakbagada.in/journal/vibe-coding-cursor-claude-code-multi-repo-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/gemini-20-flash-vs-claude-35-haiku-2026-agent-benchmark-4fpj with canonical tag pointing to `https://deepakbagada.in/journal/gemini-2-flash-vs-claude-3-5-haiku-2026-agent-benchmark`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/why-llm-function-calling-fails-the-18k-schema-leak-2026-oam with canonical tag pointing to `https://deepakbagada.in/journal/why-llm-function-calling-fails-18k-schema-leak-2026`
+
+
+## Scheduled Dispatches: November 19–22, 2026 (Phase 3: 28 Dispatches)
+
+- **AI & ML Development Surat, Gujarat: 2026 Cost Guide**
+  - Slug: `ai-ml-development-surat-gujarat-2026-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-19 06:30:00`
+  - Words: 1499
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Pillar: Authority Money Target & Regional GEO Economics
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Cursor vs Windsurf in India: 2026 AI IDE Benchmark**
+  - Slug: `cursor-vs-windsurf-india-2026-ai-ide-benchmark`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-19 08:45:00`
+  - Words: 1495
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Pillar: High-CTR Head-to-Head Comparison Showdown
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **LangGraph Multi-Agent Router in India: 2026 DAG Guide**
+  - Slug: `langgraph-multi-agent-router-2026-state-recovery-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-19 11:15:00`
+  - Words: 1500
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Pillar: AI Agents & Autonomous Swarms
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **FastMCP Protocol in India: 2026 Sub-25ms Execution Guide**
+  - Slug: `fastmcp-protocol-2026-sub-25ms-tool-execution-guide`
+  - Tag: `AI NEWS`
+  - Scheduled For: `2026-11-19 13:45:00`
+  - Words: 1415
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Pillar: Frontier AI Breakthroughs & Developer Tooling
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Next.js 15 Client Base64 Engine: 2026 Web Crypto Guide**
+  - Slug: `nextjs-15-client-base64-engine-2026-web-crypto-guide`
+  - Tag: `WEB DEV`
+  - Scheduled For: `2026-11-19 16:00:00`
+  - Words: 1456
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Pillar: High-Performance Web Dev & Free Tool Recirculation
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Why Monolithic SQLite Beat Postgres: ₹48K Junagadh Story**
+  - Slug: `why-monolithic-sqlite-beat-postgres-junagadh-story-2026`
+  - Tag: `MY STORY`
+  - Scheduled For: `2026-11-19 18:30:00`
+  - Words: 1464
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Pillar: Founder Reality & Contrarian Production War Story
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI & ML Services Gandhinagar, Gujarat: 2026 Cost Guide**
+  - Slug: `ai-ml-services-gandhinagar-2026-enterprise-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-19 21:00:00`
+  - Words: 1441
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Pillar: Regional & Metro Commercial Service Anchor
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI Development Services in Jamnagar: 2026 Cost Guide**
+  - Slug: `ai-development-services-jamnagar-2026-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-20 06:30:00`
+  - Words: 1548
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Pillar: Authority Money Target & Regional GEO Economics
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **ClickHouse vs PostgreSQL in India: 2026 Analytics Showdown**
+  - Slug: `clickhouse-vs-postgresql-2026-analytics-showdown-india`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-20 08:45:00`
+  - Words: 1415
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Pillar: High-CTR Head-to-Head Comparison Showdown
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Pydantic-AI Agent Swarms in India: 2026 FastMCP Guide**
+  - Slug: `pydantic-ai-agent-swarms-2026-fastmcp-workflow-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-20 11:15:00`
+  - Words: 1443
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Pillar: AI Agents & Autonomous Swarms
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Claude 3.7 vs Qwen 2.5 Coder: 2026 Local Benchmark in India**
+  - Slug: `qwen-2-5-coder-vs-claude-3-7-2026-local-benchmark-india`
+  - Tag: `AI NEWS`
+  - Scheduled For: `2026-11-20 13:45:00`
+  - Words: 1474
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Pillar: Frontier AI Breakthroughs & Developer Tooling
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Next.js 15 Client Regex Engine: 2026 WebAssembly Guide**
+  - Slug: `nextjs-15-client-regex-engine-2026-webassembly-guide`
+  - Tag: `WEB DEV`
+  - Scheduled For: `2026-11-20 16:00:00`
+  - Words: 1464
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Pillar: High-Performance Web Dev & Free Tool Recirculation
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Why We Replaced Redis with Valkey: 2026 Junagadh Lab Story**
+  - Slug: `why-we-replaced-redis-with-valkey-junagadh-story-2026`
+  - Tag: `MY STORY`
+  - Scheduled For: `2026-11-20 18:30:00`
+  - Words: 1488
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Pillar: Founder Reality & Contrarian Production War Story
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI & ML Services Ahmedabad, Gujarat: 2026 Cost Guide**
+  - Slug: `ai-ml-services-ahmedabad-2026-enterprise-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-20 21:00:00`
+  - Words: 1533
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Pillar: Regional & Metro Commercial Service Anchor
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI Agent Development in Pune, India: 2026 Cost Guide**
+  - Slug: `ai-agent-development-pune-2026-enterprise-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-21 06:30:00`
+  - Words: 1533
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Pillar: Authority Money Target & Regional GEO Economics
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Supabase vs Neon Postgres in India: 2026 DB Benchmark**
+  - Slug: `supabase-vs-neon-postgres-2026-serverless-db-benchmark`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-21 08:45:00`
+  - Words: 1420
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Pillar: High-CTR Head-to-Head Comparison Showdown
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Temporal vs LangGraph Swarms: 2026 Workflow Guide in India**
+  - Slug: `temporal-vs-langgraph-swarms-2026-resilience-benchmark`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-21 11:15:00`
+  - Words: 1403
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Pillar: AI Agents & Autonomous Swarms
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **DeepSeek R1 Prompt Caching: 2026 Token Cost Guide in India**
+  - Slug: `deepseek-r1-prompt-caching-2026-token-cost-guide-india`
+  - Tag: `AI NEWS`
+  - Scheduled For: `2026-11-21 13:45:00`
+  - Words: 1400
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Pillar: Frontier AI Breakthroughs & Developer Tooling
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Next.js 15 Client Markdown Engine: 2026 WASM Parser Guide**
+  - Slug: `nextjs-15-client-markdown-engine-2026-wasm-parser-guide`
+  - Tag: `WEB DEV`
+  - Scheduled For: `2026-11-21 16:00:00`
+  - Words: 1422
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Pillar: High-Performance Web Dev & Free Tool Recirculation
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **How We Cut Cloud Bills by ₹1.2L: 2026 Junagadh Lab Story**
+  - Slug: `how-we-cut-cloud-bills-junagadh-lab-story-2026`
+  - Tag: `MY STORY`
+  - Scheduled For: `2026-11-21 18:30:00`
+  - Words: 1459
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Pillar: Founder Reality & Contrarian Production War Story
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI & ML Development Surat: 2026 Textile AI Cost Guide**
+  - Slug: `ai-ml-development-surat-2026-textile-ai-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-21 21:00:00`
+  - Words: 1567
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Pillar: Regional & Metro Commercial Service Anchor
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Best AI Expert in Gujarat: 2026 Enterprise Cost Guide**
+  - Slug: `best-ai-expert-gujarat-2026-enterprise-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-22 06:30:00`
+  - Words: 1568
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Pillar: Authority Money Target & Regional GEO Economics
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Milvus vs pgvector in India: 2026 10M Vector Benchmark**
+  - Slug: `milvus-vs-pgvector-2026-10m-vector-latency-benchmark`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-22 08:45:00`
+  - Words: 1479
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Pillar: High-CTR Head-to-Head Comparison Showdown
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **FastMCP Enterprise Swarms in India: 2026 Security Guide**
+  - Slug: `fastmcp-enterprise-swarms-2026-production-security-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-22 11:15:00`
+  - Words: 1466
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Pillar: AI Agents & Autonomous Swarms
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Ollama vs llama.cpp in India: 2026 Token Latency Benchmark**
+  - Slug: `ollama-vs-llamacpp-india-2026-token-latency-benchmark`
+  - Tag: `AI NEWS`
+  - Scheduled For: `2026-11-22 13:45:00`
+  - Words: 1443
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Pillar: Frontier AI Breakthroughs & Developer Tooling
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Next.js 15 Client JSON Parser: 2026 Streaming WASM Guide**
+  - Slug: `nextjs-15-client-json-parser-2026-streaming-wasm-guide`
+  - Tag: `WEB DEV`
+  - Scheduled For: `2026-11-22 16:00:00`
+  - Words: 1401
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Pillar: High-Performance Web Dev & Free Tool Recirculation
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **Why Microservices Bleed Money: 2026 Junagadh Monolith Story**
+  - Slug: `why-microservices-bleed-money-junagadh-monolith-story-2026`
+  - Tag: `MY STORY`
+  - Scheduled For: `2026-11-22 18:30:00`
+  - Words: 1453
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Pillar: Founder Reality & Contrarian Production War Story
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+- **AI & ML Services Bengaluru, India: 2026 Cost Guide**
+  - Slug: `ai-ml-services-bengaluru-2026-enterprise-cost-guide`
+  - Tag: `AI DEV`
+  - Scheduled For: `2026-11-22 21:00:00`
+  - Words: 1462
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Pillar: Regional & Metro Commercial Service Anchor
+  - Status: Scheduled in Live MySQL `scheduled_posts` table (100% Audit PASS)
+
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-jwt-decoder-zero-server-privacy-in-2026-4kb9 with canonical tag pointing to `https://deepakbagada.in/journal/nextjs-15-client-jwt-decoder-web-crypto-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/deepseek-r1-quantization-run-671b-locally-in-2026-1kg0 with canonical tag pointing to `https://deepakbagada.in/journal/deepseek-r1-quantization-run-locally-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/ai-ml-services-bhavnagar-2026-enterprise-cost-guide-24cb with canonical tag pointing to `https://deepakbagada.in/journal/ai-ml-services-bhavnagar-enterprise-cost-guide-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/why-monolithic-llm-wrappers-bleed-12k-the-valkey-fix-2jpe with canonical tag pointing to `https://deepakbagada.in/journal/why-monolithic-llm-wrappers-bleed-valkey-fix-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-webp-converter-webassembly-in-2026-49gl with canonical tag pointing to `https://deepakbagada.in/journal/nextjs-15-client-webp-converter-webassembly-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/why-we-killed-kubernetes-monolith-saves-62k-in-2026-4l1e with canonical tag pointing to `https://deepakbagada.in/journal/why-we-killed-kubernetes-microservices-monolith-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-pdf-compressor-webassembly-2026-4544 with canonical tag pointing to `https://deepakbagada.in/journal/nextjs-15-client-pdf-compressor-webassembly-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/why-we-migrated-from-aws-to-vps-the-45k-monthly-cut-2026-1m1c with canonical tag pointing to `https://deepakbagada.in/journal/why-we-migrated-aws-to-vps-45k-monthly-cut-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-client-pdf-splitter-sub-10ms-webassembly-2026-4255 with canonical tag pointing to `https://deepakbagada.in/journal/nextjs-15-client-pdf-splitter-webassembly-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/nextjs-15-image-compression-sub-10ms-webassembly-2026-2i7d with canonical tag pointing to `https://deepakbagada.in/journal/nextjs-15-image-compression-sub-10ms-webassembly-2026`
+
+- **Laravel 12 Octane with FrankenPHP: 4,200 RPS Setup**
+  - Slug: `laravel-12-octane-frankenphp-2026-rps-benchmark`
+  - Tag: `WEB DEV`
+  - Published: `2026-11-28 16:00:00`
+  - Words: 1215
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why RAG Pipelines Fail at 500k Docs: Junagadh Lab Fix**
+  - Slug: `why-rag-pipelines-fail-500k-docs-junagadh-lab-fix`
+  - Tag: `MY STORY`
+  - Published: `2026-11-28 18:30:00`
+  - Words: 1224
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Automation Agency Pune: 2026 Build Costs & Stack**
+  - Slug: `ai-automation-agency-pune-2026-build-costs-stack`
+  - Tag: `AI DEV`
+  - Published: `2026-11-28 21:00:00`
+  - Words: 1234
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/ai-automation-agency-pune-2026-build-costs-stack-4k4a with canonical tag pointing to `https://deepakbagada.in/journal/ai-automation-agency-pune-2026-build-costs-stack`
+
+- **Next.js 15 Client PDF Merge: Sub-20ms WebAssembly 2026**
+  - Slug: `nextjs-15-wasm-pdf-merge-sub-20ms-browser-guide`
+  - Tag: `WEB DEV`
+  - Published: `2026-11-30 16:00:00`
+  - Words: 1396
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why AI Wrappers Bleed ₹18K Monthly: Junagadh Lab Fix**
+  - Slug: `why-ai-wrappers-bleed-18k-monthly-junagadh-lab-fix`
+  - Tag: `MY STORY`
+  - Published: `2026-11-30 18:30:00`
+  - Words: 1306
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Agent Development Mumbai: 2026 Fintech Cost Guide**
+  - Slug: `ai-agent-development-mumbai-2026-fintech-cost-guide`
+  - Tag: `AI DEV`
+  - Published: `2026-11-30 21:00:00`
+  - Words: 1335
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Custom RAG Chatbot Cost India: 2026 DPDP Architecture**
+  - Slug: `custom-rag-chatbot-cost-india-2026-dpdp-architecture`
+  - Tag: `AI DEV`
+  - Published: `2026-12-01 06:30:00`
+  - Words: 1366
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/custom-rag-chatbot-cost-india-2026-dpdp-architecture-2pck with canonical tag pointing to `https://deepakbagada.in/journal/custom-rag-chatbot-cost-india-2026-dpdp-architecture`
+
+- **Valkey 8 vs Redis 7: 1M RPS & P99 Latency Benchmark**
+  - Slug: `valkey-8-vs-redis-7-throughput-p99-latency-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-01 08:45:00`
+  - Words: 1255
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Autonomous CRM Lead Triage Swarm: LangGraph 2026 Guide**
+  - Slug: `autonomous-crm-lead-triage-swarm-langgraph-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-01 11:15:00`
+  - Words: 1320
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Qwen 2.5 Coder Local Setup: 24GB GPU Latency Benchmark**
+  - Slug: `qwen-3-8-coder-local-gpu-vram-latency-benchmark`
+  - Tag: `AI DEV`
+  - Published: `2026-12-01 13:45:00`
+  - Words: 1235
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel 12 GST Invoice Engine: 30% Faster Hydration**
+  - Slug: `laravel-12-gst-invoice-engine-chunkbyid-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-01 16:00:00`
+  - Words: 1293
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why Pure Vector Search Fails: Hybrid BM25 Junagadh Fix**
+  - Slug: `why-vector-dbs-fail-hybrid-search-junagadh-war-story`
+  - Tag: `MY STORY`
+  - Published: `2026-12-01 18:30:00`
+  - Words: 1262
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Hire MCP Server Developer India: 2026 Scope & Rates**
+  - Slug: `hire-mcp-server-developer-india-2026-scope-rates`
+  - Tag: `AI DEV`
+  - Published: `2026-12-02 06:30:00`
+  - Words: 1259
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/hire-mcp-server-developer-india-2026-scope-rates-41d2 with canonical tag pointing to `https://deepakbagada.in/journal/hire-mcp-server-developer-india-2026-scope-rates`
+
+- **pgvector HNSW vs Qdrant Rust: 10M Vectors Cost Test**
+  - Slug: `pgvector-hnsw-vs-qdrant-rust-10m-vectors-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-02 08:45:00`
+  - Words: 1229
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Idempotent Payment Agents: Razorpay + Valkey 8 Guide**
+  - Slug: `idempotent-payment-agent-razorpay-valkey-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-02 11:15:00`
+  - Words: 1207
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Partial Prerendering: 60% Faster LCP 2026**
+  - Slug: `nextjs-15-ppr-streaming-lcp-60-percent-faster-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-02 13:45:00`
+  - Words: 1248
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **TypeScript GST Calculator: Zero-Float Precision Guide**
+  - Slug: `client-side-gst-calculator-typescript-decimal-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-02 16:00:00`
+  - Words: 1369
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why 429 Rate Limits Kill Swarms: The Valkey DLQ Fix**
+  - Slug: `why-429-rate-limits-kill-agent-swarms-dlq-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-02 18:30:00`
+  - Words: 1305
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Development Hyderabad: 2026 Enterprise SaaS Costs**
+  - Slug: `ai-development-company-hyderabad-2026-saas-costs`
+  - Tag: `AI DEV`
+  - Published: `2026-12-02 21:00:00`
+  - Words: 1203
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Claude 3.7 vs DeepSeek R1: 2026 Coding Cost Benchmark**
+  - Slug: `anthropic-claude-3-7-sonnet-vs-deepseek-r1-coding-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-03 06:30:00`
+  - Words: 1696
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/claude-37-vs-deepseek-r1-2026-coding-cost-benchmark-3dbp with canonical tag pointing to `https://deepakbagada.in/journal/anthropic-claude-3-7-sonnet-vs-deepseek-r1-coding-2026`
+
+- **MCP Server OAuth2 PKCE: 2026 Production Security Guide**
+  - Slug: `mcp-server-oauth2-pkce-production-security-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-03 08:45:00`
+  - Words: 1579
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AEO Services Ahmedabad: 2026 AI Search Citation Playbook**
+  - Slug: `aeo-services-ahmedabad-ai-search-citation-guide-2026`
+  - Tag: `AI OPS`
+  - Published: `2026-12-03 11:15:00`
+  - Words: 1449
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Server Actions: Valkey Rate Limiting 2026**
+  - Slug: `nextjs-15-server-actions-rate-limiting-valkey-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-03 13:45:00`
+  - Words: 1574
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel 12 Horizon vs Database Queue: 2026 Throughput**
+  - Slug: `laravel-12-queue-horizon-vs-database-driver-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-03 16:00:00`
+  - Words: 1459
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Playwright AI Scraping: 2026 Anti-Bot & Proxy Guide**
+  - Slug: `browser-use-playwright-ai-scraping-anti-bot-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-03 18:30:00`
+  - Words: 1477
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Consulting Surat: 2026 Textile & Diamond ROI Guide**
+  - Slug: `ai-consulting-surat-gujarat-roi-case-study-2026`
+  - Tag: `AI OPS`
+  - Published: `2026-12-03 21:00:00`
+  - Words: 1455
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **LangGraph vs CrewAI vs AutoGen: 2026 Latency & Cost**
+  - Slug: `langgraph-vs-crewai-vs-autogen-production-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-04 06:30:00`
+  - Words: 1510
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/langgraph-vs-crewai-vs-autogen-2026-latency-cost-25ke with canonical tag pointing to `https://deepakbagada.in/journal/langgraph-vs-crewai-vs-autogen-production-2026`
+
+- **PostgreSQL 17 JSONB vs MongoDB: 2026 Query Benchmark**
+  - Slug: `postgres-17-jsonb-gin-index-vs-mongodb-2026`
+  - Tag: `DATA`
+  - Published: `2026-12-04 08:45:00`
+  - Words: 1438
+  - Scheduled Slot: `08:45 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **FastAPI Pydantic v2: 2026 LLM Streaming SSE Blueprint**
+  - Slug: `fastapi-pydantic-v2-streaming-sse-llm-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-04 13:45:00`
+  - Words: 1425
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Razorpay Webhook HMAC: 2026 Replay Attack Guard Guide**
+  - Slug: `razorpay-webhook-signature-hmac-replay-guard-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-04 16:00:00`
+  - Words: 1463
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **SQLite WAL vs Turso libSQL: 2026 Edge SaaS Benchmark**
+  - Slug: `sqlite-wal-mode-turso-libsql-edge-saas-2026`
+  - Tag: `DATA`
+  - Published: `2026-12-04 18:30:00`
+  - Words: 1427
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Agent Development Bengaluru: 2026 Cost & Timeline**
+  - Slug: `custom-ai-agent-development-bengaluru-cost-2026`
+  - Tag: `AI OPS`
+  - Published: `2026-12-04 21:00:00`
+  - Words: 1429
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **GST E-Invoice IRN API: 2026 PHP Retry Queue Blueprint**
+  - Slug: `gst-e-invoice-irn-api-retry-queue-php-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-05 16:00:00`
+  - Words: 1469
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **vLLM vs Ollama: 2026 24GB GPU Concurrency Benchmark**
+  - Slug: `vllm-vs-ollama-concurrent-inference-24gb-gpu-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-05 18:30:00`
+  - Words: 1444
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **DPDP Act 2026 AI SaaS: PII Redaction Pipeline Guide**
+  - Slug: `dpdp-act-2026-ai-saas-pii-redaction-pipeline`
+  - Tag: `SECURITY`
+  - Published: `2026-12-05 21:00:00`
+  - Words: 1474
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **DeepSeek V4 vs Claude Sonnet: Coding Cost & Latency 2026**
+  - Slug: `deepseek-v4-vs-claude-sonnet-coding-cost-latency-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-08 13:45:00`
+  - Words: 1338
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 & Laravel 12 API Contracts: Zero-Drift Guide**
+  - Slug: `nextjs-15-laravel-13-json-api-contract-validation-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-08 16:00:00`
+  - Words: 1209
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Creator Brand Deals in India: GST & TDS 194J/194R Playbook**
+  - Slug: `indian-creator-brand-deal-gst-tds-194j-194r-guide-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-08 18:30:00`
+  - Words: 1434
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Agent Development in Mumbai & Pune: 2026 Pricing Guide**
+  - Slug: `ai-agent-development-mumbai-pune-enterprise-pricing-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-08 21:00:00`
+  - Words: 1200
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Agency Retainer Margin Math: Stop Over-Servicing in 2026**
+  - Slug: `content-agency-retainer-capacity-margin-calculator-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-09 06:30:00`
+  - Words: 1277
+  - Scheduled Slot: `06:30 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/agency-retainer-margin-math-stop-over-servicing-in-2026-1gj6 with canonical tag pointing to `https://deepakbagada.in/journal/content-agency-retainer-capacity-margin-calculator-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/ai-tools-india-2026-12-best-picks-nano-banana-tested-468 with canonical tag pointing to `https://deepakbagada.in/journal/ai-tools-india-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/ai-agents-2026-llamaindex-workflows-10-guide-52fd with canonical tag pointing to `https://deepakbagada.in/journal/llamaindex-workflows-1-0-event-driven-engine-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/frontier-ai-models-in-2026-what-they-mean-for-indian-devs-4k9p with canonical tag pointing to `https://deepakbagada.in/journal/frontier-ai-models-2026-impact-indian-developers`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/google-ai-overviews-india-2026-55-searches-now-ai-199j with canonical tag pointing to `https://deepakbagada.in/journal/google-ai-overviews-55pct-india-2026-rank-guide`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/the-2026-ai-agent-shift-why-mcp-is-replacing-custom-apis-2d4k with canonical tag pointing to `https://deepakbagada.in/journal/ai-agent-shift-why-mcp-is-replacing-custom-apis`
+
+- **n8n Lead Scoring with Slack Approval: Safe Automation**
+  - Slug: `n8n-dry-run-lead-scoring-human-in-the-loop-slack-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-09 11:15:00`
+  - Words: 1263
+  - Scheduled Slot: `11:15 AM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Podcast Repurposing Guide 2026: 1 Episode to 24 Posts**
+  - Slug: `one-podcast-to-24-native-posts-hinglish-repurposing-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-09 13:45:00`
+  - Words: 1227
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **WebP Image Compression 2026: Cut Laravel LCP Under 1.2s**
+  - Slug: `webp-image-compression-core-web-vitals-laravel-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-09 16:00:00`
+  - Words: 1191
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/ondc-ai-agents-2026-agentic-commerce-for-bharat-2g90 with canonical tag pointing to `https://deepakbagada.in/journal/ondc-ai-agents-agentic-commerce-bharat-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/voice-ai-vernacular-india-2026-hindi-gujarati-agents-win-23ci with canonical tag pointing to `https://deepakbagada.in/journal/voice-ai-vernacular-india-hindi-gujarati-2026`
+
+  - **Dev.to Syndication (DA 92 Backlink)**: Published to https://dev.to/deepak_bagada_f7dd47d64ee/github-ai-crisis-2026-9-outages-21b-minutes-24hc with canonical tag pointing to `https://deepakbagada.in/journal/github-ai-crisis-9-outages-2-1b-actions-2026`
+
+- **AI Automation Consulting in Surat & Vadodara: 2026 ROI**
+  - Slug: `ai-automation-consulting-surat-vadodara-roi-guide-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-09 21:00:00`
+  - Words: 1239
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Claude Code vs Cursor Composer: 2026 SWE-Bench Test**
+  - Slug: `claude-code-vs-cursor-composer-swe-bench-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-10 13:45:00`
+  - Words: 1265
+  - Scheduled Slot: `01:45 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel 12 Horizon vs Redis Streams: 10K Job Benchmark**
+  - Slug: `laravel-12-horizon-vs-redis-streams-benchmark-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-10 16:00:00`
+  - Words: 1275
+  - Scheduled Slot: `04:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why 30K-Token MCP Schemas Bleed ₹18K: Gateway Fix 2026**
+  - Slug: `mcp-schema-token-bloat-gateway-routing-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-10 18:30:00`
+  - Words: 1253
+  - Scheduled Slot: `06:30 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Best AI Agent Developer Gujarat: 2026 ₹85K Build Guide**
+  - Slug: `best-ai-agent-developer-gujarat-cost-guide-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-10 21:00:00`
+  - Words: 1247
+  - Scheduled Slot: `09:00 PM IST (Phase 3)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Google ADK vs OpenAI Agents SDK: 2026 Multi-Agent Test**
+  - Slug: `google-adk-vs-openai-agents-sdk-benchmark-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-11 07:45:00`
+  - Words: 1211
+  - Scheduled Slot: `07:45 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Valkey vs Redis 7.4: 2026 Agent Queue P99 Latency Test**
+  - Slug: `valkey-vs-redis-agent-queue-p99-latency-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-11 09:30:00`
+  - Words: 1207
+  - Scheduled Slot: `09:30 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **MCP Server OAuth 2.1 Security: 13-Point Audit Guide**
+  - Slug: `mcp-server-oauth-security-audit-checklist-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-11 11:15:00`
+  - Words: 1214
+  - Scheduled Slot: `11:15 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **DeepSeek R1 vs Qwen 32B: Self-Hosted 24GB GPU Test 2026**
+  - Slug: `deepseek-r1-vs-qwen-32b-24gb-gpu-benchmark-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-11 13:00:00`
+  - Words: 1205
+  - Scheduled Slot: `01:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Vercel AI SDK vs Mastra: 2026 TypeScript Agent Stack**
+  - Slug: `vercel-ai-sdk-vs-mastra-typescript-agents-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-11 14:45:00`
+  - Words: 1207
+  - Scheduled Slot: `02:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Server Actions vs tRPC: 2026 Latency Test**
+  - Slug: `nextjs-15-server-actions-vs-trpc-latency-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-11 16:30:00`
+  - Words: 1217
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **PostgreSQL 17 RLS Multi-Tenant SaaS: Zero-Leak Guide**
+  - Slug: `postgresql-17-rls-multi-tenant-saas-guide-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-11 18:15:00`
+  - Words: 1200
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why LangChain Wrappers Failed 500 Users: Lab Fix 2026**
+  - Slug: `why-langchain-wrappers-failed-production-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-11 20:00:00`
+  - Words: 1200
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Automation Agency Delhi NCR: 2026 ₹3L–₹15L Guide**
+  - Slug: `ai-automation-agency-delhi-ncr-cost-guide-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-11 21:45:00`
+  - Words: 1200
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **LangGraph Checkpointer: PostgreSQL vs SQLite WAL 2026**
+  - Slug: `langgraph-checkpointer-postgres-vs-sqlite-wal-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-12 07:45:00`
+  - Words: 1218
+  - Scheduled Slot: `07:45 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **CrewAI Flows vs Temporal: 2026 Durable Agent Benchmark**
+  - Slug: `crewai-flows-vs-temporal-durable-agents-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-12 09:30:00`
+  - Words: 1212
+  - Scheduled Slot: `09:30 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+---
+
+## 2026-12-13 — Phase 4 Batch Scheduled (10 Dispatches)
+
+- **MCP Workload Identity Federation: Retire Agent Keys 2026**
+  - Slug: `mcp-workload-identity-federation-agent-keys`
+  - Tag: `AI NEWS`
+  - Scheduled: `2026-12-13 06:00:00`
+  - Slot: `06:00 AM IST (Phase 4)`
+  - Words: 1542 | Status: scheduled (audit 0 FAIL)
+
+- **MCP Tasks Extension: 45-Min Agents Without Timeouts 2026**
+  - Slug: `mcp-tasks-extension-async-agents`
+  - Tag: `AI NEWS`
+  - Scheduled: `2026-12-13 07:45:00`
+  - Slot: `07:45 AM IST (Phase 4)`
+  - Words: 1517 | Status: scheduled (audit 0 FAIL)
+
+- **MCP Servers 2.8.0 Security: Fetch 64KiB Cap & Git Trust**
+  - Slug: `mcp-servers-2-8-0-fetch-security`
+  - Tag: `AI NEWS`
+  - Scheduled: `2026-12-13 09:30:00`
+  - Slot: `09:30 AM IST (Phase 4)`
+  - Words: 1442 | Status: scheduled (audit 0 FAIL)
+
+- **Skills Over MCP: Progressive Tool Disclosure Guide 2026**
+  - Slug: `skills-over-mcp-progressive-disclosure`
+  - Tag: `AI DEV`
+  - Scheduled: `2026-12-13 11:15:00`
+  - Slot: `11:15 AM IST (Phase 4)`
+  - Words: 1426 | Status: scheduled (audit 0 FAIL)
+
+- **Next.js Remote Cache: 82% Cold Start Cut Benchmark 2026**
+  - Slug: `nextjs-remote-cache-cold-start`
+  - Tag: `WEB DEV`
+  - Scheduled: `2026-12-13 13:00:00`
+  - Slot: `01:00 PM IST (Phase 4)`
+  - Words: 1416 | Status: scheduled (audit 0 FAIL)
+
+- **Laravel Agent Kit vs Converse: Slack Bot in 2 Hours**
+  - Slug: `laravel-agent-kit-converse-slack`
+  - Tag: `WEB DEV`
+  - Scheduled: `2026-12-13 14:45:00`
+  - Slot: `02:45 PM IST (Phase 4)`
+  - Words: 1441 | Status: scheduled (audit 0 FAIL)
+
+- **PostgreSQL 19 Agent Memory: JSONB vs pgvector Index**
+  - Slug: `postgresql-19-agent-memory-jsonb-pgvector`
+  - Tag: `WEB DEV`
+  - Scheduled: `2026-12-13 16:30:00`
+  - Slot: `04:30 PM IST (Phase 4)`
+  - Words: 1411 | Status: scheduled (audit 0 FAIL)
+
+- **Neon Software Factory: Issues to Pull Requests in 2026**
+  - Slug: `neon-software-factory-issues-pull-requests`
+  - Tag: `AUTOMATION`
+  - Scheduled: `2026-12-13 18:15:00`
+  - Slot: `06:15 PM IST (Phase 4)`
+  - Words: 1481 | Status: scheduled (audit 0 FAIL)
+
+- **AI Automation Agency Jaipur 2026: ₹2.5L–₹12L Guide**
+  - Slug: `ai-automation-agency-jaipur-cost-2026`
+  - Tag: `LOCAL SEO`
+  - Scheduled: `2026-12-13 20:00:00`
+  - Slot: `08:00 PM IST (Phase 4)`
+  - Words: 1474 | Status: scheduled (audit 0 FAIL)
+
+- **Why Our Agent Bill Hit ₹2.4L: 2026 Token Ledger Fix**
+  - Slug: `agent-token-bill-2-4-lakh-ledger`
+  - Tag: `MY STORY`
+  - Scheduled: `2026-12-13 21:45:00`
+  - Slot: `09:45 PM IST (Phase 4)`
+  - Words: 1406 | Status: scheduled (audit 0 FAIL)
+
+
+- **AI Development Company Hyderabad: 2026 ₹4L–₹20L Guide**
+  - Slug: `ai-development-company-hyderabad-cost-guide-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-12 21:45:00`
+  - Words: 1201
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **MCP Workload Identity Federation: Retire Agent Keys 2026**
+  - Slug: `mcp-workload-identity-federation-agent-keys`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-13 06:00:00`
+  - Words: 1542
+  - Scheduled Slot: `06:00 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **MCP Tasks Extension: 45-Min Agents Without Timeouts 2026**
+  - Slug: `mcp-tasks-extension-async-agents`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-13 07:45:00`
+  - Words: 1517
+  - Scheduled Slot: `07:45 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **MCP Servers 2.8.0 Security: Fetch 64KiB Cap & Git Trust**
+  - Slug: `mcp-servers-2-8-0-fetch-security`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-13 09:30:00`
+  - Words: 1442
+  - Scheduled Slot: `09:30 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Skills Over MCP: Progressive Tool Disclosure Guide 2026**
+  - Slug: `skills-over-mcp-progressive-disclosure`
+  - Tag: `AI DEV`
+  - Published: `2026-12-13 11:15:00`
+  - Words: 1426
+  - Scheduled Slot: `11:15 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js Remote Cache: 82% Cold Start Cut Benchmark 2026**
+  - Slug: `nextjs-remote-cache-cold-start`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-13 13:00:00`
+  - Words: 1417
+  - Scheduled Slot: `01:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel Agent Kit vs Converse: Slack Bot in 2 Hours**
+  - Slug: `laravel-agent-kit-converse-slack`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-13 14:45:00`
+  - Words: 1441
+  - Scheduled Slot: `02:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **PostgreSQL 19 Agent Memory: JSONB vs pgvector Index**
+  - Slug: `postgresql-19-agent-memory-jsonb-pgvector`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-13 16:30:00`
+  - Words: 1411
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Neon Software Factory: Issues to Pull Requests in 2026**
+  - Slug: `neon-software-factory-issues-pull-requests`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-13 18:15:00`
+  - Words: 1481
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Automation Agency Jaipur 2026: ₹2.5L–₹12L Guide**
+  - Slug: `ai-automation-agency-jaipur-cost-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-13 20:00:00`
+  - Words: 1474
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why Our Agent Bill Hit ₹2.4L: 2026 Token Ledger Fix**
+  - Slug: `agent-token-bill-2-4-lakh-ledger`
+  - Tag: `MY STORY`
+  - Published: `2026-12-13 21:45:00`
+  - Words: 1406
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Microsoft Agent Framework vs LangGraph 1.2: 2026 Audit**
+  - Slug: `microsoft-agent-framework-vs-langgraph-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-16 11:15:00`
+  - Words: 1464
+  - Scheduled Slot: `11:15 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Streaming RSC Cache: P95 42ms Upgrade 2026**
+  - Slug: `nextjs-15-streaming-rsc-cache-upgrade-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-16 13:00:00`
+  - Words: 1405
+  - Scheduled Slot: `01:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel 12 + Valkey 9.2 Queues: 14K Jobs/Min Tuning 2026**
+  - Slug: `laravel-12-valkey-9-queue-worker-tuning-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-16 14:45:00`
+  - Words: 1432
+  - Scheduled Slot: `02:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **FastMCP Multi-Server Gateway: P95 29ms Routing 2026**
+  - Slug: `fastmcp-multi-server-gateway-latency-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-16 16:30:00`
+  - Words: 1439
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Agent Development Mumbai: ₹3L–₹18L Fintech Cost 2026**
+  - Slug: `ai-agent-development-mumbai-fintech-cost-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-16 18:15:00`
+  - Words: 1446
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why Parallel Tool Calls Break Rate Limits: 429 Fix 2026**
+  - Slug: `why-parallel-tool-calls-break-rate-limits-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-16 20:00:00`
+  - Words: 1438
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why RAG Chunking Failed Legal PDFs: Hybrid Fix 2026**
+  - Slug: `rag-chunking-failed-legal-pdfs-hybrid-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-16 21:45:00`
+  - Words: 1450
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **PostgreSQL 18 pgvector HNSW Memory Tuning: 2026 Guide**
+  - Slug: `postgresql-18-pgvector-hnsw-memory-tuning-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-17 13:00:00`
+  - Words: 1433
+  - Scheduled Slot: `01:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Server Actions Idempotency Keys: 2026 Guide**
+  - Slug: `nextjs-15-server-actions-idempotency-keys-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-17 14:45:00`
+  - Words: 1446
+  - Scheduled Slot: `02:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **n8n & Valkey 9.2 Webhook Deduplication: 2026 Blueprint**
+  - Slug: `n8n-valkey-9-webhook-deduplication-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-17 16:30:00`
+  - Words: 1436
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **AI Automation Agency Pune Manufacturing Cost: 2026**
+  - Slug: `ai-automation-agency-pune-manufacturing-cost-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-17 18:15:00`
+  - Words: 1457
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why 1M Context Windows Bleed Latency: Cache Fix 2026**
+  - Slug: `why-1m-context-windows-bleed-latency-cache-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-17 20:00:00`
+  - Words: 1427
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **How We Cut OCR Pipeline Cost 74%: 2026 Architecture**
+  - Slug: `how-we-cut-ocr-pipeline-cost-74-percent-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-17 21:45:00`
+  - Words: 1421
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **PydanticAI Structured Output: 99.4% Retry Guard 2026**
+  - Slug: `pydantic-ai-structured-output-retry-guard-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-18 11:15:00`
+  - Words: 1425
+  - Scheduled Slot: `11:15 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Laravel 12 Read Replicas on Postgres 18: 41ms P95 2026**
+  - Slug: `laravel-12-eloquent-read-replicas-postgres-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-18 13:00:00`
+  - Words: 1426
+  - Scheduled Slot: `01:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Next.js 15 Turbopack CI Cache: 72% Faster Builds 2026**
+  - Slug: `nextjs-15-turbopack-ci-build-cache-2026`
+  - Tag: `WEB DEV`
+  - Published: `2026-12-18 14:45:00`
+  - Words: 1430
+  - Scheduled Slot: `02:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **CrewAI vs Microsoft Agent Framework: 2026 Benchmark**
+  - Slug: `crewai-vs-microsoft-agent-framework-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-18 16:30:00`
+  - Words: 1420
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Hire AI Automation Engineer Ahmedabad: 2026 Cost & Stack**
+  - Slug: `hire-ai-automation-engineer-ahmedabad-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-18 18:15:00`
+  - Words: 1429
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why Naive Agent Retries Double Razorpay Charges: 2026**
+  - Slug: `why-naive-agent-retries-double-razorpay-charges-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-18 20:00:00`
+  - Words: 1429
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Junagadh Lab: Self-Hosted Qwen4 vs Cloud APIs in 2026**
+  - Slug: `junagadh-lab-self-hosted-qwen4-vs-cloud-api-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-18 21:45:00`
+  - Words: 1430
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB

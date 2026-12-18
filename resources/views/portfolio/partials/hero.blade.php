@@ -52,7 +52,9 @@
                 <div class="ep-portrait-card">
                     <div class="ep-portrait-card__media">
                         <picture>
-                            <source srcset="/images/hero-architect.webp" type="image/webp">
+                            <source srcset="/images/hero-architect-480.webp 480w, /images/hero-architect-720.webp 720w, /images/hero-architect.webp 896w"
+                                    sizes="(max-width: 767px) 92vw, 420px"
+                                    type="image/webp">
                             <img src="/images/hero-architect.jpg"
                                  alt="Deepak Bagada — Principal AI Systems Architect & Web Engineer"
                                  width="896"

@@ -109,32 +109,41 @@ class ToolController extends Controller
                 ],
                 [
                     '@type' => 'FAQPage',
-                    'mainEntity' => [
-                        [
+                    'mainEntity' => ! empty($tool['faq'])
+                        ? collect($tool['faq'])->map(static fn (array $item) => [
                             '@type' => 'Question',
-                            'name' => 'Is '.$tool['name'].' completely free to use?',
+                            'name' => $item['q'],
                             'acceptedAnswer' => [
                                 '@type' => 'Answer',
-                                'text' => 'Yes, '.$tool['name'].' is 100% free with no sign-up, no subscriptions, and no hidden usage limits.',
+                                'text' => $item['a'],
+                            ],
+                        ])->values()->all()
+                        : [
+                            [
+                                '@type' => 'Question',
+                                'name' => 'Is '.$tool['name'].' completely free to use?',
+                                'acceptedAnswer' => [
+                                    '@type' => 'Answer',
+                                    'text' => 'Yes, '.$tool['name'].' is 100% free with no sign-up, no subscriptions, and no hidden usage limits.',
+                                ],
+                            ],
+                            [
+                                '@type' => 'Question',
+                                'name' => 'Are my files and data secure?',
+                                'acceptedAnswer' => [
+                                    '@type' => 'Answer',
+                                    'text' => 'Yes, this tool executes 100% client-side in your web browser. Your files and data never touch our servers.',
+                                ],
+                            ],
+                            [
+                                '@type' => 'Question',
+                                'name' => 'Does this tool work on mobile devices?',
+                                'acceptedAnswer' => [
+                                    '@type' => 'Answer',
+                                    'text' => 'Yes, '.$tool['name'].' is fully responsive and works seamlessly across iOS, Android, macOS, Windows, and Linux browsers.',
+                                ],
                             ],
                         ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Are my files and data secure?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Yes, this tool executes 100% client-side in your web browser. Your files and data never touch our servers.',
-                            ],
-                        ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Does this tool work on mobile devices?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Yes, '.$tool['name'].' is fully responsive and works seamlessly across iOS, Android, macOS, Windows, and Linux browsers.',
-                            ],
-                        ],
-                    ],
                 ],
                 [
                     '@type' => 'BreadcrumbList',
@@ -148,10 +157,10 @@ class ToolController extends Controller
         ];
 
         $head = [
-            'title' => $tool['name'].' — Free Online Tool | No Sign-Up | '.$site['name'],
-            'description' => $tool['description'],
+            'title' => $tool['seo_title'] ?? ($tool['name'].' — Free Online Tool | No Sign-Up | '.$site['name']),
+            'description' => $tool['seo_description'] ?? $tool['description'],
             'canonical' => $canonical,
-            'og_title' => $tool['name'].' — Free Online | '.$site['name'],
+            'og_title' => $tool['seo_title'] ?? ($tool['name'].' — Free Online | '.$site['name']),
             'json_ld' => json_encode($jsonLd, JSON_UNESCAPED_SLASHES),
         ];
 

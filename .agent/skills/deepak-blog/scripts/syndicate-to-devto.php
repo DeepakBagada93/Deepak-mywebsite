@@ -168,6 +168,8 @@ $tagMap = [
     'WEB DEV' => ['webdev', 'javascript', 'programming', 'nextjs'],
     'MY STORY' => ['discuss', 'productivity', 'programming', 'startup'],
     'DESIGN' => ['design', 'css', 'webdev', 'ui'],
+    'BENCHMARKS' => ['ai', 'programming', 'productivity', 'webdev'],
+    'AI NEWS' => ['ai', 'programming', 'opensource', 'productivity'],
 ];
 
 $chosenTags = $tagMap[$tag] ?? ['ai', 'webdev', 'programming', 'discuss'];
