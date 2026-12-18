@@ -9,9 +9,10 @@
 
 require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+$app->make(Kernel::class)->bootstrap();
 
 use App\Models\Subscriber;
+use Illuminate\Contracts\Console\Kernel;
 
 $usSources = [
     'us_automation_oct27', 'us_automation_oct27_b2', 'outreach_us_50_2026', 'usdm_10_2026',
