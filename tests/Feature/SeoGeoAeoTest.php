@@ -32,6 +32,8 @@ class SeoGeoAeoTest extends TestCase
         $response->assertSee('SaaSNext');
         $response->assertSee('Build. Deploy. Monitor. Maintain.');
         $response->assertSee('mcp.saasnext.in/mcp');
+        $response->assertSee('TriqFlow');
+        $response->assertSee('https://triqflow.com/', false);
         $response->assertDontSee('markingspeed');
         $response->assertDontSee('Tony Stark zero-risk guarantee');
     }

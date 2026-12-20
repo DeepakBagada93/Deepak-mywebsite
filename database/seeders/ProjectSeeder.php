@@ -34,6 +34,17 @@ class ProjectSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
+                'title' => 'TriqFlow',
+                'slug' => 'triqflow',
+                'summary' => 'Discover. Build. Automate. — Global AI intelligence and automation engineering platform connecting practical AI knowledge with vetted workflows for developers, technical founders, and automation teams.',
+                'description' => 'TriqFlow is a global AI intelligence and automation engineering platform — Discover. Build. Automate. — connecting practical AI knowledge with implementation. Its editorial desk publishes primary-source AI News dispatches, AI Agent architecture guides, MCP and developer-tool tutorials, benchmarks and research, and a weekly Operator\'s Briefing newsletter, with every piece reviewed before publishing. The platform\'s other half is a curated workflow marketplace: free and paid n8n workflows, Make scenarios, MCP servers, Cursor rules and SKILL.md packs, and CrewAI multi-agent packs — including production-ready builds like an n8n webhook idempotency and DLQ starter kit, Stripe failed-payment recovery workflow, read-only GitHub triage MCP server, and a strict Laravel rules pack for Cursor. A human opens every workflow, runs its setup guide, and checks the edge cases before it gets a listing; paid packs ship with a licence key, ten downloads, and a reproducible clean-install guide with no subscription. Built with and operated on SaaSNext infrastructure.',
+                'image' => null,
+                'tags' => 'AI, Automation, Marketplace',
+                'link' => 'https://triqflow.com/',
+                'featured' => true,
+                'sort_order' => 3,
+            ],
+            [
                 'title' => 'DailyAIWorld',
                 'slug' => 'dailyaiworld',
                 'summary' => 'A daily directory of AI tools and workflows — discover, compare, and learn one useful tool at a time, without the hype.',
@@ -42,7 +53,7 @@ class ProjectSeeder extends Seeder
                 'tags' => 'AI, Directory, Content',
                 'link' => 'https://dailyaiworld.com/',
                 'featured' => false,
-                'sort_order' => 3,
+                'sort_order' => 4,
             ],
         ];
 
