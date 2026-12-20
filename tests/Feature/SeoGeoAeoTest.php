@@ -16,9 +16,25 @@ class SeoGeoAeoTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_homepage_emits_saasnext_product_schema_and_metadata(): void
+    public function test_homepage_emits_website_searchaction_and_speakable_schema(): void
     {
         $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('"@type":"WebSite"', false);
+        $response->assertSee('"@type":"SearchAction"', false);
+        $response->assertSee('"@type":"SpeakableSpecification"', false);
+        $response->assertSee('"@type":"FAQPage"', false);
+        $response->assertSee('application/rss+xml', false);
+        $response->assertSee('/images/og-cover.jpg', false);
+        $response->assertSee('/images/hero-architect.webp', false);
+        $response->assertSee('What does Deepak Bagada build and publish?');
+        $response->assertDontSee('Tony Stark zero-risk guarantee');
+    }
+
+    public function test_saasnext_preview_emits_product_schema_and_metadata(): void
+    {
+        $response = $this->get('/saasnext');
 
         $response->assertStatus(200);
         $response->assertSee('"@type":"WebSite"', false);
@@ -39,7 +55,6 @@ class SeoGeoAeoTest extends TestCase
         $response->assertSee('₹1,999');
         $response->assertSee('Curro');
         $response->assertSee('TriqFlow');
-        $response->assertDontSee('Tony Stark zero-risk guarantee');
         $response->assertDontSee('/images/hero-architect.webp');
     }
 

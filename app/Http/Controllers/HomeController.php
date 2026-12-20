@@ -65,11 +65,12 @@ class HomeController extends Controller
 
         $ogImage = $url.'/images/saasnext-og.jpg';
         $logoUrl = $url.'/images/saasnext-logo.png';
+        $canonical = $url.'/saasnext';
 
         $head = [
             'title' => 'SaaSNext — MCP-Native Infrastructure for AI-Built Software',
             'description' => 'Connect Claude, Codex or Antigravity to one MCP endpoint. SaaSNext plans, builds, deploys, and monitors websites, apps, and AI agents on the edge.',
-            'canonical' => $url.'/',
+            'canonical' => $canonical,
             'og_title' => 'SaaSNext — Build. Deploy. Monitor. Maintain.',
             'og_image' => '/images/saasnext-og.jpg',
             'og_image_width' => 1200,
@@ -143,8 +144,8 @@ class HomeController extends Controller
                     ],
                     [
                         '@type' => 'WebPage',
-                        '@id' => $url.'/#webpage',
-                        'url' => $url.'/',
+                        '@id' => $canonical.'/#webpage',
+                        'url' => $canonical,
                         'name' => 'SaaSNext — MCP-Native Infrastructure for AI-Built Software',
                         'isPartOf' => ['@id' => $url.'/#website'],
                         'about' => ['@id' => $url.'/#software'],
