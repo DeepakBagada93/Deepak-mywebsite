@@ -172,10 +172,9 @@ class NewsletterTest extends TestCase
     {
         $home = $this->get('/');
         $home->assertStatus(200);
-        $home->assertSee('newsletter-form');
-        $home->assertSee('Stay Ahead of the Autonomous AI Frontier');
-        $home->assertSee('data-newsletter-trigger');
-        $home->assertSee('newsletter-modal');
+        $home->assertSee('Build. Deploy.');
+        $home->assertSee('curro.in');
+        $home->assertDontSee('newsletter-modal');
 
         $journal = $this->get('/journal');
         $journal->assertStatus(200);
