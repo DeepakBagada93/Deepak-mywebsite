@@ -29,6 +29,10 @@ class SeoGeoAeoTest extends TestCase
         $response->assertSee('/images/og-cover.jpg', false);
         $response->assertSee('/images/hero-architect.webp', false);
         $response->assertSee('What does Deepak Bagada build and publish?');
+        $response->assertSee('SaaSNext');
+        $response->assertSee('Build. Deploy. Monitor. Maintain.');
+        $response->assertSee('mcp.saasnext.in/mcp');
+        $response->assertDontSee('markingspeed');
         $response->assertDontSee('Tony Stark zero-risk guarantee');
     }
 

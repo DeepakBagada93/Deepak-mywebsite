@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Project;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectSeeder extends Seeder
 {
@@ -22,12 +23,12 @@ class ProjectSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'title' => 'SaaS Next',
+                'title' => 'SaaSNext',
                 'slug' => 'saasnext',
-                'summary' => 'Product, marketing, and content engine on Laravel — the stack that tripled organic traffic in six months and powers this portfolio.',
-                'description' => 'SaaS Next is my main product and marketing site: product pages, pricing, launch campaigns, and a content engine, all on one Laravel codebase with no page builders and no plugin sprawl. The constraint I set was markingspeed as a feature — every page ships server-rendered HTML, content-hashed assets cached for a year, images sized and lazy-loaded, and Article plus FAQPage JSON-LD on everything publishable. The content engine is the interesting half: topic research, outline generation with search-intent checks, draft review against a 20-point audit (word count, internal links, FAQ completeness, E-E-A-T signals), and scheduled publishing with XML sitemap refreshes. Running that loop consistently tripled organic traffic in six months, and the same engine now drives the journal on this portfolio. Hosting is a single 4-core VPS with PgBouncer-pooled Postgres and Valkey caching, holding P95 response under 50ms at a few hundred requests per minute for roughly ₹5,000 a month all-in. What I would do differently: I added the measurement ledger in month three instead of day one, so the first quarter of growth is reconstructed from analytics rather than logged. Everything since is row-level provable, which is also why I can quote the numbers above without hedging. Stack: Laravel 13, Blade, Postgres, Valkey, single VPS. Typical client rebuilds on this stack take 2-4 weeks; content engines compound for 6-12 months before traffic triples.',
+                'summary' => 'Build. Deploy. Monitor. Maintain. SaaSNext is the MCP-native infrastructure and operations layer for AI-built software — one endpoint for Claude, Codex, and Antigravity to ship websites, apps, and AI agents to the edge.',
+                'description' => 'SaaSNext is the infrastructure and operations layer for AI-built software. Connect Claude, Codex, or Antigravity to one MCP endpoint (mcp.saasnext.in/mcp) and ship websites, full-stack apps, and AI agents to the edge — with builds, data, backups, domains, and monitoring handled. The agent you already use brings your own model keys at zero markup and composes 27 MCP tools across six infrastructure plugins: deploy_website, deploy_agent, provision_database, attach_storage, attach_queues, and configure_ops. Every build runs in an isolated ephemeral container and customer code never executes in the control plane; destructive, paid, or production-impacting actions stop at an explicit human approval gate; and every operation writes an immutable usage-ledger row with provider cost and SaaSNext charges reported separately. Plan-unlocked enhancement skills audit and upgrade Frontend (Core Web Vitals + WCAG 2.2 AA), SEO, Backend security, and AEO/GEO (llms.txt + FAQPage JSON-LD) directly through MCP. Pricing starts free for life (₹0, one live project and unlimited MCP operations), then Developer ₹499, Builder ₹1,999, and Agency ₹5,999 per month — code, data, and domains stay exportable. SaaSNext powers live platforms including Curro and TriqFlow and offers done-for-you custom website, web app, and managed AI development from ₹4,999 to ₹24,999 per month.',
                 'image' => '/images/projects/project-2.png',
-                'tags' => 'Web, Laravel, SaaS',
+                'tags' => 'MCP, Infrastructure, SaaS',
                 'link' => 'https://saasnext.in/',
                 'featured' => true,
                 'sort_order' => 2,
@@ -45,11 +46,15 @@ class ProjectSeeder extends Seeder
             ],
         ];
 
-        Project::query()->delete();
-
         foreach ($projects as $project) {
-            Project::create($project);
+            Project::updateOrCreate(
+                ['slug' => $project['slug']],
+                $project
+            );
         }
+
+        Cache::forget('site_cache:v3:projects.all');
+        Cache::forget('site_cache:v3:projects.all:stale');
 
         $this->command?->info('Seeded '.count($projects).' projects.');
     }
