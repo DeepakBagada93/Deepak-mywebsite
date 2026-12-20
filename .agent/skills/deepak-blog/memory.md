@@ -5599,3 +5599,59 @@
   - Words: 1430
   - Scheduled Slot: `09:45 PM IST (Phase 4)`
   - Status: Automatically published from scheduled_posts to Live DB
+
+- **Build Autonomous QA Agents: Playwright & MCP Guide 2026**
+  - Slug: `autonomous-qa-testing-agent-playwright-mcp-2026`
+  - Tag: `AUTOMATION`
+  - Published: `2026-12-19 16:30:00`
+  - Words: 1503
+  - Scheduled Slot: `04:30 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Custom AI Copilot Cost in Chennai: 2026 SaaS Guide**
+  - Slug: `custom-ai-copilot-chennai-saas-cost-guide-2026`
+  - Tag: `LOCAL SEO`
+  - Published: `2026-12-19 18:15:00`
+  - Words: 1448
+  - Scheduled Slot: `06:15 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why MCP Stdio Fails in Kubernetes: Streamable Fix 2026**
+  - Slug: `why-mcp-stdio-fails-kubernetes-pods-http-fix-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-19 20:00:00`
+  - Words: 1434
+  - Scheduled Slot: `08:00 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Why Gujarat ERP WhatsApp Voice Agent Failed: ₹4L Fix 2026**
+  - Slug: `gujarat-erp-whatsapp-voice-agent-postmortem-2026`
+  - Tag: `MY STORY`
+  - Published: `2026-12-19 21:45:00`
+  - Words: 1447
+  - Scheduled Slot: `09:45 PM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Qwen4 Max vs Claude 3.7: SQL Generation Benchmark 2026**
+  - Slug: `qwen4-max-vs-claude-3-7-sql-generation-2026`
+  - Tag: `AI NEWS`
+  - Published: `2026-12-20 07:45:00`
+  - Words: 1423
+  - Scheduled Slot: `07:45 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **Temporal vs LangGraph: Long-Running Agents 2026 Guide**
+  - Slug: `temporal-vs-langgraph-long-running-agents-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-20 09:30:00`
+  - Words: 1455
+  - Scheduled Slot: `09:30 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
+
+- **pgvector IVFFlat vs HNSW: 100k Docs Benchmark 2026**
+  - Slug: `pgvector-ivfflat-vs-hnsw-100k-docs-2026`
+  - Tag: `AI DEV`
+  - Published: `2026-12-20 11:15:00`
+  - Words: 1428
+  - Scheduled Slot: `11:15 AM IST (Phase 4)`
+  - Status: Automatically published from scheduled_posts to Live DB
