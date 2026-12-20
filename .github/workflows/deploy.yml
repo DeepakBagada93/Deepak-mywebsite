@@ -82,27 +82,61 @@ jobs:
       - name: Install Composer Dependencies
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
-      - name: Setup SSH Key & Deploy to Hostinger
-        id: deploy_ssh
+      - name: Setup isolated SSH key for deepakbagada.in
         env:
           SSH_RAW_OR_B64: ${{ secrets.HOSTINGER_SSH_KEY }}
         run: |
-          mkdir -p ~/.ssh
-          
-          # Decode if base64 or write raw with proper newlines
-          if echo "$SSH_RAW_OR_B64" | grep -q "BEGIN OPENSSH"; then
-            printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
-          else
-            echo "$SSH_RAW_OR_B64" | tr -d '\r ' | base64 -d > ~/.ssh/deploy_key 2>/dev/null || printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
-          fi
-          
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p 65002 -H 86.38.243.124 >> ~/.ssh/known_hosts
+          set -euo pipefail
 
-          # Sync files directly to Hostinger
-          rsync -avz --no-owner --no-group -e "ssh -i ~/.ssh/deploy_key -p 65002 -o StrictHostKeyChecking=no" \
+          # Keep this deploy's key and known_hosts isolated in a per-job temp
+          # directory so it can never collide with ~/.ssh or other sites' keys.
+          SSH_DIR="$RUNNER_TEMP/ssh-deepakbagada"
+          rm -rf "$SSH_DIR"
+          mkdir -p "$SSH_DIR"
+          chmod 700 "$SSH_DIR"
+
+          KEY_FILE="$SSH_DIR/deepakbagada_deploy_key"
+          if printf '%s' "$SSH_RAW_OR_B64" | grep -q "BEGIN OPENSSH"; then
+            printf '%s\n' "$SSH_RAW_OR_B64" > "$KEY_FILE"
+          else
+            printf '%s' "$SSH_RAW_OR_B64" | tr -d '\r\n ' | base64 -d > "$KEY_FILE" 2>/dev/null || printf '%s\n' "$SSH_RAW_OR_B64" > "$KEY_FILE"
+          fi
+          chmod 600 "$KEY_FILE"
+
+          if ! grep -q "PRIVATE KEY" "$KEY_FILE"; then
+            echo "::error::HOSTINGER_SSH_KEY secret is missing or invalid."
+            exit 1
+          fi
+
+          KNOWN_HOSTS="$SSH_DIR/known_hosts"
+          : > "$KNOWN_HOSTS"
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 15 -p 65002 -H 86.38.243.124 >> "$KNOWN_HOSTS" 2>/dev/null && [ -s "$KNOWN_HOSTS" ]; then
+              break
+            fi
+            echo "ssh-keyscan attempt $attempt failed; retrying..."
+            sleep 2
+          done
+          if [ ! -s "$KNOWN_HOSTS" ]; then
+            echo "::warning::Could not pre-fetch the Hostinger host key; accept-new will learn it on first connection."
+            : > "$KNOWN_HOSTS"
+          fi
+          chmod 600 "$KNOWN_HOSTS"
+
+          # Shared SSH options for rsync/ssh. IdentitiesOnly prevents other keys
+          # on the runner from being offered to Hostinger (which may host other sites).
+          echo "DEPLOY_SSH_OPTS=-i $KEY_FILE -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN_HOSTS" >> "$GITHUB_ENV"
+
+      - name: Deploy website to Hostinger
+        id: deploy_ssh
+        run: |
+          set -euo pipefail
+
+          # Sync files only to deepakbagada.in's own public_html directory.
+          rsync -avz --no-owner --no-group -e "ssh $DEPLOY_SSH_OPTS" \
             --exclude='.git' \
             --exclude='.github' \
+            --exclude='.env' \
             --exclude='node_modules' \
             --exclude='storage/logs/*' \
             --exclude='storage/framework/cache/*' \
@@ -117,9 +151,9 @@ jobs:
           # PostSeeder is upsert-only (never deletes), so posts published
           # directly to the live DB survive every deploy.
           SEEDER_SKIPPED=false
-          ssh -i ~/.ssh/deploy_key -p 65002 -o StrictHostKeyChecking=no u775719140@86.38.243.124 \
+          ssh $DEPLOY_SSH_OPTS u775719140@86.38.243.124 \
             "cd domains/deepakbagada.in/public_html && sed -i 's/^STORE_DEFAULT_CURRENCY=.*/STORE_DEFAULT_CURRENCY=USD/' .env 2>/dev/null || true; sed -i 's/^STORE_ENABLED_CURRENCIES=.*/STORE_ENABLED_CURRENCIES=USD,INR/' .env 2>/dev/null || true; chmod -R 775 storage bootstrap/cache && php artisan config:cache && php artisan route:cache && php artisan view:cache"
-          if ! ssh -i ~/.ssh/deploy_key -p 65002 -o StrictHostKeyChecking=no u775719140@86.38.243.124 \
+          if ! ssh $DEPLOY_SSH_OPTS u775719140@86.38.243.124 \
             "cd domains/deepakbagada.in/public_html && php artisan db:seed --class=PostSeeder --force"; then
             echo "::warning::PostSeeder skipped due to transient DB connection limit"
             SEEDER_SKIPPED=true
@@ -128,7 +162,6 @@ jobs:
 
       - name: Verify journal shows latest post
         env:
-          SSH_RAW_OR_B64: ${{ secrets.HOSTINGER_SSH_KEY }}
           SEEDER_SKIPPED: ${{ steps.deploy_ssh.outputs.seeder_skipped }}
         run: |
           if [ "$SEEDER_SKIPPED" = "true" ]; then
@@ -141,13 +174,6 @@ jobs:
             echo "FAIL: Site unhealthy while PostSeeder skipped (home=$HOME_CODE, journal=$JOURNAL_CODE)."
             exit 1
           fi
-          mkdir -p ~/.ssh
-          if echo "$SSH_RAW_OR_B64" | grep -q "BEGIN OPENSSH"; then
-            printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
-          else
-            echo "$SSH_RAW_OR_B64" | tr -d '\r ' | base64 -d > ~/.ssh/deploy_key 2>/dev/null || printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
-          fi
-          chmod 600 ~/.ssh/deploy_key
           LATEST_SLUG=$(php -r '$p=require "data/posts.php"; $tz=new DateTimeZone("Asia/Kolkata"); $now=new DateTimeImmutable("now", $tz); $p=array_values(array_filter($p, fn($x)=>isset($x["published_at"]) && new DateTimeImmutable($x["published_at"], $tz) <= $now)); usort($p, fn($a,$b)=>(strcmp($b["published_at"]??"", $a["published_at"]??"") ?: strcmp($a["slug"]??"", $b["slug"]??""))); foreach($p as $x){ if(!preg_match("/-(variant-\d+|v\d+)$/",$x["slug"])){ echo $x["slug"]; break; }}')
           echo "Expecting latest post on live journal: $LATEST_SLUG"
           for i in 1 2 3; do

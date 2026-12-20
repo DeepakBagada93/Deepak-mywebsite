@@ -16,18 +16,52 @@ jobs:
   sweep:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger scheduler on Hostinger
+      - name: Setup isolated SSH key for deepakbagada.in
         env:
           SSH_RAW_OR_B64: ${{ secrets.HOSTINGER_SSH_KEY }}
         run: |
-          mkdir -p ~/.ssh
-          if echo "$SSH_RAW_OR_B64" | grep -q "BEGIN OPENSSH"; then
-            printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
+          set -euo pipefail
+
+          # Isolated per-run key + known_hosts (no shared ~/.ssh, no other sites' keys).
+          SSH_DIR="$RUNNER_TEMP/ssh-deepakbagada"
+          rm -rf "$SSH_DIR"
+          mkdir -p "$SSH_DIR"
+          chmod 700 "$SSH_DIR"
+
+          KEY_FILE="$SSH_DIR/deepakbagada_deploy_key"
+          if printf '%s' "$SSH_RAW_OR_B64" | grep -q "BEGIN OPENSSH"; then
+            printf '%s\n' "$SSH_RAW_OR_B64" > "$KEY_FILE"
           else
-            echo "$SSH_RAW_OR_B64" | tr -d '\r ' | base64 -d > ~/.ssh/deploy_key 2>/dev/null || printf "%s\n" "$SSH_RAW_OR_B64" > ~/.ssh/deploy_key
+            printf '%s' "$SSH_RAW_OR_B64" | tr -d '\r\n ' | base64 -d > "$KEY_FILE" 2>/dev/null || printf '%s\n' "$SSH_RAW_OR_B64" > "$KEY_FILE"
           fi
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p 65002 -H 86.38.243.124 >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -p 65002 -o StrictHostKeyChecking=no u775719140@86.38.243.124 \
+          chmod 600 "$KEY_FILE"
+
+          if ! grep -q "PRIVATE KEY" "$KEY_FILE"; then
+            echo "::error::HOSTINGER_SSH_KEY secret is missing or invalid."
+            exit 1
+          fi
+
+          KNOWN_HOSTS="$SSH_DIR/known_hosts"
+          : > "$KNOWN_HOSTS"
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 15 -p 65002 -H 86.38.243.124 >> "$KNOWN_HOSTS" 2>/dev/null && [ -s "$KNOWN_HOSTS" ]; then
+              break
+            fi
+            echo "ssh-keyscan attempt $attempt failed; retrying..."
+            sleep 2
+          done
+          if [ ! -s "$KNOWN_HOSTS" ]; then
+            echo "::warning::Could not pre-fetch the Hostinger host key; accept-new will learn it on first connection."
+            : > "$KNOWN_HOSTS"
+          fi
+          chmod 600 "$KNOWN_HOSTS"
+
+          echo "DEPLOY_SSH_OPTS=-i $KEY_FILE -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN_HOSTS" >> "$GITHUB_ENV"
+
+      - name: Trigger scheduler on Hostinger
+        run: |
+          set -euo pipefail
+          # Only runs the scheduler inside deepakbagada.in's own directory.
+          ssh $DEPLOY_SSH_OPTS u775719140@86.38.243.124 \
             "cd domains/deepakbagada.in/public_html && php artisan blog:process-scheduled --quiet >> storage/logs/scheduled-posts.log 2>&1 && php artisan schedule:run >> storage/logs/scheduled-posts.log 2>&1"
 
